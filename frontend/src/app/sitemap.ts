@@ -1,9 +1,17 @@
 import { MetadataRoute } from 'next';
 import { ARTICLES } from '@/data/articles';
+import { SYED_ZADY } from '@/data/syedZadyData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jamiashererabbani.com';
   const currentDate = new Date().toISOString();
+
+  const syedZadyRoutes = SYED_ZADY.map((syed) => ({
+    url: `${baseUrl}/syed-zady/${syed.id}`,
+    lastModified: currentDate,
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
 
   const articleRoutes = ARTICLES.map((article) => ({
     url: `${baseUrl}/articles/${article.slug}`,
@@ -74,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/syed-zady`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/faculty-profile`,
       lastModified: currentDate,
       changeFrequency: 'monthly' as const,
@@ -123,5 +137,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...routes, ...articleRoutes];
+  return [...routes, ...syedZadyRoutes, ...articleRoutes];
 }
