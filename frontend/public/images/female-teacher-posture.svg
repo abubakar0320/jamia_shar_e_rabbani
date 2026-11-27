@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" width="320" height="400" role="img" aria-label="Female Faculty Silhouette">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="55%" stop-color="#062c22" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <radialGradient id="haloGrad" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.5" />
+    </linearGradient>
+    <linearGradient id="hijabMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="65%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="hijabFold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep emerald-to-slate background -->
+  <rect width="320" height="400" fill="url(#bgGrad)" />
+  <rect width="320" height="400" fill="url(#haloGrad)" />
+
+  <!-- Outer subtle rectangular frame -->
+  <rect x="14" y="14" width="292" height="372" rx="18" fill="none" stroke="#fbbf24" stroke-opacity="0.16" stroke-width="1" />
+
+  <!-- Delicate golden Islamic arch border -->
+  <path
+    d="M 42 368 L 42 155 C 42 86, 110 56, 160 36 C 210 56, 278 86, 278 155 L 278 368 Z"
+    fill="#022c22"
+    fill-opacity="0.28"
+    stroke="url(#archGold)"
+    stroke-width="1.75"
+  />
+  <path
+    d="M 52 360 L 52 158 C 52 98, 114 68, 160 49 C 206 68, 268 98, 268 158 L 268 360"
+    fill="none"
+    stroke="#fbbf24"
+    stroke-opacity="0.22"
+    stroke-width="1"
+  />
+
+  <!-- Top finial diamond -->
+  <polygon points="160,22 165,29 160,36 155,29" fill="#fbbf24" fill-opacity="0.45" />
+
+  <!-- Clean, modest faceless hijab / dupatta silhouette -->
+  <g transform="translate(0, 10)">
+    <!-- Soft rear veil drape -->
+    <path
+      d="M 160 112 C 122 112, 98 140, 96 184 C 94 218, 84 252, 74 286 L 246 286 C 236 252, 226 218, 224 184 C 222 140, 198 112, 160 112 Z"
+      fill="url(#hijabFold)"
+      opacity="0.88"
+    />
+
+    <!-- Draped abaya / shoulders base -->
+    <path
+      d="M 62 342 C 66 282, 98 250, 134 242 L 186 242 C 222 250, 254 282, 258 342 Z"
+      fill="url(#hijabMain)"
+    />
+
+    <!-- Left/right shoulder fold contours -->
+    <path
+      d="M 98 260 C 118 278, 138 286, 160 286 C 182 286, 202 278, 222 260 L 236 342 L 84 342 Z"
+      fill="#cbd5e1"
+      opacity="0.35"
+    />
+
+    <!-- Front hijab wrap around head & chest drape (faceless, serene inner tone) -->
+    <path
+      d="M 160 116 C 128 116, 106 140, 106 176 C 106 212, 120 248, 160 272 C 200 248, 214 212, 214 176 C 214 140, 192 116, 160 116 Z"
+      fill="url(#hijabMain)"
+    />
+
+    <!-- Modest inner oval shadow representing veiled profile -->
+    <ellipse cx="160" cy="175" rx="33" ry="42" fill="#0f172a" fill-opacity="0.72" />
+    <path
+      d="M 127 175 C 127 148, 142 133, 160 133 C 178 133, 193 148, 193 175 C 193 160, 179 144, 160 144 C 141 144, 127 160, 127 175 Z"
+      fill="#e2e8f0"
+      opacity="0.9"
+    />
+
+    <!-- Layered dupatta / scarf overlap across neckline -->
+    <path
+      d="M 110 202 C 126 226, 148 238, 184 242 C 198 228, 208 214, 212 198 C 200 226, 178 254, 152 266 C 128 254, 114 230, 110 202 Z"
+      fill="url(#hijabFold)"
+      opacity="0.92"
+    />
+  </g>
+
+  <!-- Minimal geometric accent at bottom frame -->
+  <line x1="76" y1="366" x2="144" y2="366" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1" />
+  <polygon points="160,360 166,366 160,372 154,366" fill="#fbbf24" fill-opacity="0.45" />
+  <line x1="176" y1="366" x2="244" y2="366" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1" />
+</svg>

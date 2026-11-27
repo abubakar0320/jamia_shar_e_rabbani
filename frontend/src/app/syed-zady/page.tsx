@@ -4,11 +4,10 @@ import React, { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import OptimizedImage from '@/components/OptimizedImage';
-import { 
-  Sparkles, Heart, Crown, ShieldCheck, 
-  BookOpen, ChevronLeft, Award, ExternalLink, 
-  Maximize2, X, Phone, Mail, CheckCircle2,
-  Calendar, MapPin
+import {
+  Sparkles, Heart, Crown, ShieldCheck,
+  BookOpen, ChevronLeft, GraduationCap,
+  Maximize2, X, Phone
 } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -115,7 +114,7 @@ export default function SyedZadyPage() {
             <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-amber-500/20 blur-3xl" />
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-xs sm:text-sm text-emerald-300/80 mb-5">
               <Link href="/" className="hover:text-amber-300 transition-colors">ہوم</Link>
@@ -168,158 +167,149 @@ export default function SyedZadyPage() {
         </section>
 
         {/* MAIN SHOWCASE SECTION */}
-        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20">
-          <div className="space-y-8 sm:space-y-12">
+        <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
             {syedZadaList.map((syed, index) => (
               <motion.article
                 key={syed.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.45, delay: index * 0.12 }}
-                className="bg-white rounded-3xl border-2 border-amber-200/80 shadow-xl overflow-hidden hover:border-amber-400 transition-all duration-300"
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.04, duration: 0.35 }}
+                className="flex flex-col sm:flex-row bg-white border border-amber-200/90 shadow-md hover:shadow-xl hover:border-amber-400 rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 group"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                  
-                  {/* PHOTO COLUMN (UNCROPPED, FULL ASPECT RATIO WITH AMBIENT BACKDROP) */}
-                  <div className="lg:col-span-5 bg-gradient-to-b from-slate-950 via-slate-900 to-emerald-950 p-4 sm:p-6 lg:p-7 flex flex-col items-center justify-between relative overflow-hidden group">
+                {/* Portrait Column (Uncropped Complete Photo with Ambient Glow, matching Faculty Cards) */}
+                <div
+                  onClick={() => setSelectedImage({ src: syed.image, title: syed.name, subtitle: syed.title })}
+                  className="w-full sm:w-[210px] md:w-[230px] lg:w-[220px] xl:w-[245px] aspect-[4/5] sm:aspect-auto sm:min-h-[340px] overflow-hidden relative bg-slate-950 shrink-0 flex items-center justify-center cursor-pointer"
+                >
+                  {/* Ambient matching soft background */}
+                  <OptimizedImage
+                    src={syed.image}
+                    alt=""
+                    fill
+                    className="object-cover blur-xl opacity-35 scale-110 pointer-events-none"
+                    aria-hidden
+                  />
 
-                    {/* Top Badges over Photo */}
-                    <div className="w-full flex items-center justify-between gap-2 z-10 mb-3">
-                      <span className="text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 backdrop-blur-md">
-                        {syed.badge}
+                  {/* Crisp Uncropped Complete Original Photo */}
+                  <OptimizedImage
+                    src={syed.image}
+                    alt={syed.name}
+                    fill
+                    preload={index === 0}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 280px, 245px"
+                    className="object-contain p-2 z-10 drop-shadow-md group-hover:scale-102 transition-transform duration-300"
+                  />
+
+                  {/* Top Badge & Full Photo Trigger */}
+                  <div className="absolute top-2.5 sm:top-3 right-2.5 sm:right-3 left-2.5 sm:left-3 flex items-center justify-between gap-1.5 z-20">
+                    <span className="text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-md bg-amber-100 text-amber-900 border border-amber-300 leading-normal pointer-events-none">
+                      {syed.badge}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedImage({ src: syed.image, title: syed.name, subtitle: syed.title });
+                      }}
+                      className="p-1.5 rounded-lg bg-black/55 hover:bg-black/75 text-white border border-white/25 backdrop-blur-xs transition-colors cursor-pointer"
+                      title="مکمل تصویر دیکھیں"
+                    >
+                      <Maximize2 size={13} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Information Body */}
+                <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 text-right bg-white">
+                  <div>
+                    {/* Nisbat Pill */}
+                    <div className="mb-2">
+                      <span className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-md border inline-block leading-normal max-w-full truncate ${syed.badgeColor}`}>
+                        {syed.nisbat}
                       </span>
+                    </div>
+
+                    {/* Name */}
+                    <h2 className="text-base sm:text-lg xl:text-xl font-black text-slate-900 mb-1 leading-[1.8] group-hover:text-amber-800 transition-colors">
+                      {syed.name}
+                    </h2>
+
+                    {/* Title / Role */}
+                    <p className="text-xs sm:text-sm font-bold text-amber-800 mb-2.5 leading-normal">
+                      {syed.title}
+                    </p>
+
+                    {/* Compact Bio */}
+                    <p className="bg-amber-50/50 border-r-3 border-amber-500 rounded-xl p-2.5 sm:p-3 mb-3 text-slate-700 text-[11px] sm:text-xs leading-[2]">
+                      {syed.bio}
+                    </p>
+
+                    {/* Credentials Boxes */}
+                    <div className="grid grid-cols-1 gap-2 mb-3.5 text-xs">
+                      <div className="bg-amber-50/40 p-2.5 rounded-xl border border-amber-200/70">
+                        <span className="font-bold text-slate-900 flex items-center gap-1.5 mb-0.5 text-[11px]">
+                          <GraduationCap size={13} className="text-amber-700 shrink-0" />
+                          <span>تعلیمی و روحانی اسناد:</span>
+                        </span>
+                        <span className="text-slate-600 block leading-relaxed text-[11px] sm:text-xs">
+                          {syed.education}
+                        </span>
+                      </div>
+
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        <span className="font-bold text-slate-900 flex items-center gap-1.5 mb-0.5 text-[11px]">
+                          <BookOpen size={13} className="text-emerald-700 shrink-0" />
+                          <span>تخصص و خدمات:</span>
+                        </span>
+                        <span className="text-slate-600 block leading-relaxed text-[11px] sm:text-xs">
+                          {syed.specialization}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Action Bar */}
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <Link
+                        href={`tel:${syed.contact || '03144081516'}`}
+                        className="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-800 transition-colors"
+                        title="رابطہ کریں"
+                      >
+                        <Phone size={15} />
+                      </Link>
                       <button
                         type="button"
                         onClick={() => setSelectedImage({ src: syed.image, title: syed.name, subtitle: syed.title })}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                        className="p-2 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer"
                         title="بڑی تصویر دیکھیں"
                       >
-                        <Maximize2 size={13} />
-                        <span>مکمل تصویر</span>
+                        <Maximize2 size={15} />
                       </button>
                     </div>
 
-                    {/* UNCROPPED PHOTO CONTAINER */}
-                    <div 
-                      onClick={() => setSelectedImage({ src: syed.image, title: syed.name, subtitle: syed.title })}
-                      className="w-full relative rounded-2xl overflow-hidden border-2 border-amber-400/30 bg-slate-900/80 shadow-2xl p-2 sm:p-3 cursor-pointer group-hover:border-amber-400 transition-all flex items-center justify-center min-h-[380px] sm:min-h-[460px] lg:min-h-[500px]"
-                    >
-                      <OptimizedImage
-                        src={syed.image}
-                        alt={syed.name}
-                        width={600}
-                        height={750}
-                        preload={index === 0}
-                        loading={index === 0 ? 'eager' : 'lazy'}
-                        fetchPriority={index === 0 ? 'high' : 'auto'}
-                        sizes="(max-width: 1024px) 90vw, 450px"
-                        className="w-full h-auto max-h-[520px] object-contain rounded-xl drop-shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
-
-                    {/* Bottom Caption */}
-                    <div className="w-full text-center mt-3 z-10">
-                      <p className="text-xs text-amber-200/90 font-medium">
-                        تصویر پر کلک کر کے اصل سائز میں ملاحظہ فرمائیں
-                      </p>
-                    </div>
+                    {syed.facultyId ? (
+                      <Link
+                        href={`/faculty-profile?id=${syed.facultyId}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-xs hover:shadow-md transition-all active:scale-95"
+                      >
+                        <span>پروفائل دیکھیں</span>
+                        <ChevronLeft size={13} />
+                      </Link>
+                    ) : (
+                      <Link
+                        href="/faculty"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs hover:shadow-md transition-all active:scale-95"
+                      >
+                        <span>فیکلٹی دیکھیں</span>
+                        <ChevronLeft size={13} />
+                      </Link>
+                    )}
                   </div>
-
-                  {/* DETAILS COLUMN */}
-                  <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-right">
-                    <div>
-                      {/* Lineage & Nisbat */}
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className={`text-xs font-bold px-3 py-1 rounded-full border ${syed.badgeColor}`}>
-                          {syed.nisbat}
-                        </span>
-                        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                          {syed.lineage}
-                        </span>
-                      </div>
-
-                      {/* Name */}
-                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 leading-[1.6] mb-2">
-                        {syed.name}
-                      </h2>
-
-                      {/* Title / Role */}
-                      <p className="text-sm sm:text-base font-bold text-amber-800 leading-[1.8] mb-4">
-                        {syed.title}
-                      </p>
-
-                      {/* Bio */}
-                      <div className="bg-amber-50/50 border-r-4 border-amber-500 rounded-xl p-4 sm:p-5 mb-5 text-slate-700 text-xs sm:text-sm leading-[2.3]">
-                        {syed.bio}
-                      </div>
-
-                      {/* Key Attributes / Highlights */}
-                      <div className="mb-5">
-                        <h3 className="text-xs sm:text-sm font-bold text-slate-900 mb-2.5 flex items-center gap-1.5">
-                          <Sparkles size={14} className="text-amber-600" />
-                          <span>خصوصیات و نسبتِ مبارکہ:</span>
-                        </h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {syed.highlights.map((item, hIdx) => (
-                            <div key={hIdx} className="flex items-start gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-xs text-slate-800 leading-[1.9]">
-                              <CheckCircle2 size={14} className="text-emerald-600 mt-1 shrink-0" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Education & Specialization Box */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs border-t border-slate-200 pt-4">
-                        <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                          <span className="font-bold text-slate-900 block mb-1">تعلیمی و روحانی اسناد:</span>
-                          <span className="text-slate-600 leading-[1.8]">{syed.education}</span>
-                        </div>
-                        <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                          <span className="font-bold text-slate-900 block mb-1">تخصص و خدمات:</span>
-                          <span className="text-slate-600 leading-[1.8]">{syed.specialization}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom Action Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-slate-200 mt-6">
-                      <div className="flex items-center gap-2">
-                        {syed.facultyId ? (
-                          <Link
-                            href={`/faculty-profile?id=${syed.facultyId}`}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-800 text-white font-bold text-xs sm:text-sm shadow-md hover:from-emerald-800 hover:to-teal-900 transition-all"
-                          >
-                            <span>مکمل فیکلٹی پروفائل دیکھیں</span>
-                            <ChevronLeft size={16} />
-                          </Link>
-                        ) : (
-                          <Link
-                            href="/faculty"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-800 text-white font-bold text-xs sm:text-sm shadow-md hover:from-emerald-800 hover:to-teal-900 transition-all"
-                          >
-                            <span>جامعہ کی فیکلٹی دیکھیں</span>
-                            <ChevronLeft size={16} />
-                          </Link>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedImage({ src: syed.image, title: syed.name, subtitle: syed.title })}
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs transition-colors cursor-pointer"
-                        >
-                          <Maximize2 size={14} />
-                          <span>بڑی تصویر</span>
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
-                        <Phone size={13} className="text-emerald-700" />
-                        <span className="font-mono text-slate-700 font-bold" dir="ltr">{syed.contact || '03144081516'}</span>
-                      </div>
-                    </div>
-                  </div>
-
                 </div>
               </motion.article>
             ))}
@@ -327,7 +317,7 @@ export default function SyedZadyPage() {
         </section>
 
         {/* BOTTOM CALL TO ACTION / SPIRITUAL RESPECT */}
-        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 text-right">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 text-right">
           <div className="bg-gradient-to-r from-amber-50 via-emerald-50 to-amber-50 border-2 border-amber-300/80 rounded-3xl p-6 sm:p-10 shadow-md">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">

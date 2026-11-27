@@ -25,6 +25,7 @@ const Header = () => {
     { label: 'تصویری گیلری', href: '/gallery', color: '#f43f5e' }, // Rose Pink - Gallery
     { label: 'علمی مضامین', href: '/articles', color: '#10b981' }, // Emerald - Articles
     { label: 'اساتذہ کرام', href: '/faculty', color: '#c084fc' }, // Violet Purple
+    { label: 'معلمات (شعبہ بنات)', href: '/female-teachers', color: '#ec4899' }, // Rose Pink - Female Teachers
     { label: 'سید زادے', href: '/syed-zady', color: '#f59e0b' }, // Amber - Syed Zady
     { label: 'خبریں و اعلانات', href: '/news', color: '#60a5fa' }, // Royal Blue
     { label: 'نتائج وفاق المدارس', href: '/wafaq-results', color: '#fb923c' }, // Bright Orange
