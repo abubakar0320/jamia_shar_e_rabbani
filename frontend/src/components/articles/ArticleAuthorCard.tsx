@@ -62,15 +62,15 @@ export default function ArticleAuthorCard({
     );
   }
 
-  // Default: Elegant and minimal author information card
+  // Default: Elegant and colorful author information card
   return (
     <div 
-      className={`bg-gradient-to-r from-emerald-50/70 via-slate-50 to-white rounded-2xl p-5 sm:p-6 border border-emerald-200/80 shadow-xs text-right font-urdu ${className}`} 
+      className={`bg-gradient-to-r from-indigo-50 via-purple-50/80 to-teal-50 rounded-2xl p-5 sm:p-6 border-2 border-indigo-200 shadow-sm text-right font-urdu ${className}`} 
       dir="rtl"
     >
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-4">
-          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-emerald-600/60 shadow-md shrink-0 bg-slate-800">
+          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-md shrink-0 bg-slate-800">
             <Image 
               src={authorImg} 
               alt={OFFICIAL_AUTHOR.name} 
@@ -81,27 +81,27 @@ export default function ArticleAuthorCard({
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-200">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-2xs">
                 مضمون نگار و محقق
               </span>
               <h3 className="text-base sm:text-xl font-black text-slate-900 leading-tight">
                 {`مصنف: ${OFFICIAL_AUTHOR.name}`}
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-indigo-900 font-bold leading-relaxed">
               {OFFICIAL_AUTHOR.designation}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 shadow-2xs">
-            <ShieldCheck size={15} className="text-emerald-700" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-indigo-900 shadow-2xs">
+            <ShieldCheck size={15} className="text-emerald-600" />
             <span>جامعہ شیرِ ربانی مانانوالہ</span>
           </div>
           <Link
             href="/faculty-profile?id=3"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-xs transition-colors"
           >
             <span>پروفائل دیکھیں</span>
             <ChevronLeft size={13} />

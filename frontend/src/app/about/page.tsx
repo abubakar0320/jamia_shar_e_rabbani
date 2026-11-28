@@ -190,8 +190,8 @@ export default function About() {
       <Header />
       <main className="flex-1 bg-white text-slate-900 selection:bg-emerald-100 selection:text-emerald-900">
         
-        {/* --- 1. HERO SECTION (اردو تعارف - Noori Nastaleeq) --- */}
-        <section className="relative py-16 md:py-24 bg-gradient-to-b from-emerald-50/50 via-white to-slate-50/60 border-b border-slate-100 overflow-hidden">
+        {/* --- 1. HERO SECTION (اردو تعارف - Deep Sapphire, Indigo & Cyan) --- */}
+        <section className="relative py-16 md:py-24 bg-gradient-to-br from-blue-950 via-indigo-900 to-cyan-900 text-white border-b-4 border-amber-400 overflow-hidden">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
@@ -199,33 +199,33 @@ export default function About() {
               transition={{ duration: 0.5 }}
               className="space-y-4"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold shadow-2xs font-urdu">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 text-xs sm:text-sm font-bold shadow-sm font-urdu">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                 <span>جامعہ شیرِ ربانی مانانوالہ • سَنِ تاسیس 1992ء</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.3] font-urdu">
-                ہمارا تعارف اور <span className="text-emerald-700">تاریخی سفر</span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.3] font-urdu">
+                ہمارا تعارف اور <span className="text-amber-300">تاریخی سفر</span>
               </h1>
               
-              <p className="text-lg sm:text-xl md:text-2xl font-bold text-emerald-800 max-w-3xl mx-auto leading-relaxed font-urdu">
+              <p className="text-lg sm:text-xl md:text-2xl font-bold text-cyan-200 max-w-3xl mx-auto leading-relaxed font-urdu">
                 ایمان، علم اور خدمت کا تابناک سفر (A Journey of Faith, Knowledge, and Service)
               </p>
               
-              <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-loose text-justify sm:text-center font-urdu">
+              <p className="text-blue-100/95 text-sm sm:text-base max-w-2xl mx-auto leading-loose text-justify sm:text-center font-urdu">
                 قرآن و سنت کی تعلیمات کے فروغ، طلبہ کی روحانی تربیت اور اسلامی اقدار کے تحفظ کے لیے قائم کیا گیا اہل سنت کا مستند اور باوقار دینی و تعلیمی ادارہ۔
               </p>
 
               <div className="pt-4 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/admissions"
-                  className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base rounded-full shadow-md shadow-emerald-700/20 transition-all font-urdu"
+                  className="px-6 py-3 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-bold text-sm sm:text-base rounded-full shadow-lg transition-all font-urdu"
                 >
                   آن لائن داخلہ فارم
                 </Link>
                 <Link
                   href="/courses"
-                  className="px-6 py-3 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base rounded-full border border-slate-200 shadow-2xs transition-all font-urdu"
+                  className="px-6 py-3 bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base rounded-full border border-white/30 shadow-md transition-all font-urdu"
                 >
                   تعلیمی شعبہ جات دیکھیں
                 </Link>
@@ -235,72 +235,72 @@ export default function About() {
         </section>
 
         {/* --- 2. ہمارا وژن اور رہنماء اصول (Our Vision & Principles - Noori Nastaleeq) --- */}
-        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
+        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-sky-100/75 via-indigo-50/60 to-purple-100/70 border-b border-indigo-200">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
               
               {/* ہمارا وژن (Vision Card) */}
-              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-white shadow-xl flex flex-col justify-between relative overflow-hidden" dir="rtl">
-                <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-700/20 rounded-full blur-3xl pointer-events-none -ml-16 -mt-16" />
+              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-purple-950 via-fuchsia-950 to-rose-950 text-white border-2 border-amber-400/45 shadow-2xl flex flex-col justify-between relative overflow-hidden" dir="rtl">
+                <div className="absolute top-0 left-0 w-64 h-64 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none -ml-16 -mt-16" />
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-700/70 text-amber-300 text-xs font-bold mb-4 border border-emerald-600/40 font-urdu">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-4 border border-amber-300/40 font-urdu">
                     <Target className="w-3.5 h-3.5" />
                     <span>ہمارا وژن • Our Vision</span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black mb-4 leading-snug text-white font-urdu">
                     ہمارا بنیادی وژن اور مقدس مقصد
                   </h2>
-                  <blockquote className="text-xl sm:text-2xl font-bold leading-loose text-emerald-100 border-r-4 border-amber-400 pr-4 py-2 my-4 bg-emerald-900/40 rounded-l-xl font-urdu">
+                  <blockquote className="text-xl sm:text-2xl font-bold leading-loose text-purple-100 border-r-4 border-amber-400 pr-4 py-2 my-4 bg-white/10 rounded-l-xl font-urdu">
                     "علم، کردار سازی اور روحانی تربیت کے ذریعے قرآن، سنت، اسلامی علوم اور انسانیت کی مسلسل خدمت کرنا۔"
                   </blockquote>
                 </div>
-                <div className="pt-6 border-t border-emerald-700/60 mt-6 flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-200 font-urdu">
+                <div className="pt-6 border-t border-white/15 mt-6 flex items-center justify-between text-xs sm:text-sm font-bold text-pink-200 font-urdu">
                   <span>جامعہ شیرِ ربانی مانانوالہ</span>
                   <span className="text-amber-300">سنت و قرآن کی روشنی</span>
                 </div>
               </div>
 
               {/* رہنماء اقدار: تقویٰ، صبر اور خدمت */}
-              <div className="p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col justify-between" dir="rtl">
+              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-amber-100/85 via-orange-50/70 to-yellow-50/80 border-2 border-amber-300 shadow-lg flex flex-col justify-between" dir="rtl">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-4 font-urdu">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs font-bold mb-4 shadow-xs font-urdu">
                     <HeartHandshake className="w-3.5 h-3.5" />
                     <span>رہنماء اصول • Core Values</span>
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-3 font-urdu">
                     تقویٰ، صبر اور خدمت
                   </h3>
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 font-urdu">
+                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-6 font-urdu">
                     جامعہ شیرِ ربانی کا تعلیمی و تربیتی نظام تین سنہری نبوی اصولوں پر استوار ہے جو ہمارے ہر طالب علم اور فارغ التحصیل عالم کے کردار کی پہچان ہیں:
                   </p>
                   <div className="space-y-3.5">
-                    <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-slate-100 shadow-2xs">
-                      <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm flex-shrink-0 font-urdu">
+                    <div className="flex items-start gap-3.5 p-3.5 bg-white/90 rounded-xl border border-emerald-200 shadow-xs">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-black text-sm flex-shrink-0 shadow-xs font-urdu">
                         تقویٰ
                       </div>
                       <div>
                         <h4 className="text-base font-bold text-slate-900 font-urdu">تقویٰ (Taqwa)</h4>
-                        <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed font-urdu">ہر علم و عمل کو خالصتاً رضائے الٰہی، اخلاص اور قرآن و سنت کے احکامات کے تابع رکھنا۔</p>
+                        <p className="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed font-urdu">ہر علم و عمل کو خالصتاً رضائے الٰہی، اخلاص اور قرآن و سنت کے احکامات کے تابع رکھنا۔</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-slate-100 shadow-2xs">
-                      <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm flex-shrink-0 font-urdu">
+                    <div className="flex items-start gap-3.5 p-3.5 bg-white/90 rounded-xl border border-indigo-200 shadow-xs">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-black text-sm flex-shrink-0 shadow-xs font-urdu">
                         صبر
                       </div>
                       <div>
                         <h4 className="text-base font-bold text-slate-900 font-urdu">صبر (Sabr)</h4>
-                        <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed font-urdu">دینی علوم کے حصول، روحانی ریاضت اور حق کی ترویج میں ثابت قدمی اور استقامت اختیار کرنا۔</p>
+                        <p className="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed font-urdu">دینی علوم کے حصول، روحانی ریاضت اور حق کی ترویج میں ثابت قدمی اور استقامت اختیار کرنا۔</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-slate-100 shadow-2xs">
-                      <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm flex-shrink-0 font-urdu">
+                    <div className="flex items-start gap-3.5 p-3.5 bg-white/90 rounded-xl border border-rose-200 shadow-xs">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-rose-600 to-pink-600 text-white flex items-center justify-center font-black text-sm flex-shrink-0 shadow-xs font-urdu">
                         خدمت
                       </div>
                       <div>
                         <h4 className="text-base font-bold text-slate-900 font-urdu">خدمت (Khidmat)</h4>
-                        <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed font-urdu">امتِ مسلمہ اور انسانیت کی بھلائی کے لیے بغیر کسی لالچ کے بے لوث خدمت اور رہنمائی فراہم کرنا۔</p>
+                        <p className="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed font-urdu">امتِ مسلمہ اور انسانیت کی بھلائی کے لیے بغیر کسی لالچ کے بے لوث خدمت اور رہنمائی فراہم کرنا۔</p>
                       </div>
                     </div>
                   </div>
@@ -312,21 +312,21 @@ export default function About() {
         </section>
 
         {/* --- 3. تاریخی سفر (Our Journey Timeline in Urdu - Noori Nastaleeq) --- */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/70 border-b border-slate-100">
+        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-amber-100/75 via-orange-50/50 to-rose-100/65 border-b border-amber-200">
           <div className="max-w-5xl mx-auto">
             
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-3 font-urdu">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-600 text-white text-xs font-bold mb-3 shadow-sm font-urdu">
                 <History className="w-4 h-4" />
                 <span>تاریخی ارتقاء • Historical Milestones</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.3] font-urdu">
                 جامعہ شیرِ ربانی کا تاریخی و تعلیمی سفر
               </h2>
-              <p className="text-emerald-800 font-bold text-base sm:text-lg mt-2 font-urdu">
+              <p className="text-rose-800 font-bold text-base sm:text-lg mt-2 font-urdu">
                 ایمان، علم اور خدمت کا سفر (1992ء تا حال)
               </p>
-              <p className="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed font-urdu">
+              <p className="text-slate-700 text-sm sm:text-base mt-2 leading-relaxed font-urdu">
                 جامعہ شیرِ ربانی کے اس سفر کا آغاز 1992ء میں ہوا، جب مولانا مولوی منظور احمد نقشبندی مجددی صاحب نے اسلامی تعلیمات کے فروغ، دینی اقدار اور روحانی نشوونما کے وژن کے ساتھ اس کی بنیاد رکھی۔
               </p>
             </div>
@@ -470,17 +470,17 @@ export default function About() {
         </section>
 
         {/* --- 4. ادارہ جاتی قیادت (Leadership in Urdu - Noori Nastaleeq) --- */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-100/75 via-fuchsia-50/55 to-indigo-100/70 border-b border-purple-200">
           <div className="max-w-7xl mx-auto">
             
             <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="text-xs px-3.5 py-1 rounded-full font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 font-urdu">
+              <span className="text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-wider bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-sm font-urdu">
                 ادارہ جاتی قیادت • Institutional Leadership
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 font-urdu">
                 جامعہ شیرِ ربانی کی مخلص قیادت و رہنمائی
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-2 font-urdu">
+              <p className="text-slate-700 text-sm sm:text-base mt-2 font-urdu">
                 اکابرینِ اہلِ سنت کی فکری سرپرستی، چانسلر و وائس چانسلر کی رہنمائی اور مستحکم انتظامی ٹیم
               </p>
             </div>
@@ -701,21 +701,21 @@ export default function About() {
         </section>
 
         {/* --- 5. باقاعدہ الحاق و سرکاری اسناد (Official Accreditations & Affiliation Certificates - Noori Nastaleeq) --- */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/80 border-b border-slate-200/80">
+        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-100/80 via-cyan-50/70 to-emerald-100/75 border-b border-teal-200">
           <div className="max-w-7xl mx-auto">
             
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-3 font-urdu">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xs font-bold mb-3 shadow-sm font-urdu">
+                <ShieldCheck className="w-4 h-4 text-amber-300" />
                 <span>قانونی توثیق و باقاعدہ الحاق • Accreditations & Affiliations</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.3] font-urdu">
                 جامعہ شیرِ ربانی کی باضابطہ اسنادِ الحاق و رجسٹریشن
               </h2>
-              <p className="text-emerald-800 font-bold text-base sm:text-lg mt-2 font-urdu">
+              <p className="text-teal-900 font-bold text-base sm:text-lg mt-2 font-urdu">
                 وفاقِ وزارتِ تعلیم، حکومتِ پاکستان اور وفاق المدارس الاسلامیہ الرضویہ پاکستان سے منظور شدہ
               </p>
-              <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed font-urdu">
+              <p className="text-slate-700 text-sm sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed font-urdu">
                 جامعہ شیرِ ربانی مانانوالہ ایک قانونی، مستند اور منظور شدہ دینی و تعلیمی ادارہ ہے۔ ہمارے تمام تعلیمی درجات، امتحانات اور اسنادِ فراغت قومی دینی وفاق اور وفاقی وزارتِ تعلیم سے باقاعدہ تسلیم شدہ ہیں۔
               </p>
             </div>
@@ -941,22 +941,22 @@ export default function About() {
         </section>
 
         {/* --- 6. اہم اعداد و شمار (Stats - Noori Nastaleeq) --- */}
-        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-emerald-800 text-white">
+        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-indigo-950 via-purple-900 to-rose-950 text-white border-t-4 border-amber-400">
           <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 text-center">
-            <div>
+            <div className="p-4 rounded-2xl bg-amber-400/15 border border-amber-300/35">
               <div className="text-3xl sm:text-5xl font-black text-amber-300 mb-1 font-mono">1992ء</div>
-              <div className="text-xs sm:text-sm font-bold text-emerald-100 font-urdu">سَنِ تاسیس • Founded</div>
+              <div className="text-xs sm:text-sm font-bold text-amber-100 font-urdu">سَنِ تاسیس • Founded</div>
             </div>
-            <div>
-              <div className="text-3xl sm:text-5xl font-black text-amber-300 mb-1 font-mono">500+</div>
-              <div className="text-xs sm:text-sm font-bold text-emerald-100 font-urdu">زیرِ تعلیم طلبہ • Current Students</div>
+            <div className="p-4 rounded-2xl bg-cyan-400/15 border border-cyan-300/35">
+              <div className="text-3xl sm:text-5xl font-black text-cyan-300 mb-1 font-mono">500+</div>
+              <div className="text-xs sm:text-sm font-bold text-cyan-100 font-urdu">زیرِ تعلیم طلبہ • Current Students</div>
             </div>
-            <div>
-              <div className="text-3xl sm:text-5xl font-black text-amber-300 mb-1 font-mono">2,000+</div>
-              <div className="text-xs sm:text-sm font-bold text-emerald-100 font-urdu">فارغ التحصیل علماء • Graduates</div>
+            <div className="p-4 rounded-2xl bg-pink-400/15 border border-pink-300/35">
+              <div className="text-3xl sm:text-5xl font-black text-pink-300 mb-1 font-mono">2,000+</div>
+              <div className="text-xs sm:text-sm font-bold text-pink-100 font-urdu">فارغ التحصیل علماء • Graduates</div>
             </div>
-            <div>
-              <div className="text-3xl sm:text-5xl font-black text-amber-300 mb-1 font-mono">12+</div>
+            <div className="p-4 rounded-2xl bg-emerald-400/15 border border-emerald-300/35">
+              <div className="text-3xl sm:text-5xl font-black text-emerald-300 mb-1 font-mono">12+</div>
               <div className="text-xs sm:text-sm font-bold text-emerald-100 font-urdu">شعبہ جات • Specialized Programs</div>
             </div>
           </div>

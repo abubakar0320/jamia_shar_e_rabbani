@@ -69,27 +69,27 @@ export default function InternshipCertificatePage() {
       <main className="flex-1 pb-16">
         
         {/* Header */}
-        <div className="bg-white border-b border-[#edebe9]">
+        <div className="bg-gradient-to-r from-cyan-950 via-sky-900 to-indigo-950 text-white border-b-4 border-amber-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               
               <div className="flex items-start gap-6">
                 {/* Profile Square Initials */}
-                <div className="w-20 h-20 bg-emerald-700 text-white text-3xl font-bold flex items-center justify-center shrink-0 shadow-md rounded-2xl">
+                <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 text-3xl font-black flex items-center justify-center shrink-0 shadow-lg rounded-2xl">
                    {profile.name.charAt(0)}
                 </div>
                 
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200 mb-3 leading-[2.0]">
-                    <CheckCircle2 size={14} /> تصدیق شدہ پروفائل (Verified Profile)
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/25 text-emerald-200 text-xs font-bold rounded-full border border-emerald-400/40 mb-3 leading-[2.0]">
+                    <CheckCircle2 size={14} className="text-emerald-300" /> تصدیق شدہ پروفائل (Verified Profile)
                   </div>
-                  <h1 className="text-3xl font-bold text-[#323130] leading-tight mb-1">{profile.name}</h1>
-                  <p className="text-[#605e5c] text-lg leading-[2.0]">{profile.domain} انٹرن شپ</p>
+                  <h1 className="text-3xl font-bold text-white leading-tight mb-1">{profile.name}</h1>
+                  <p className="text-cyan-100 text-lg leading-[2.0]">{profile.domain} انٹرن شپ</p>
                 </div>
               </div>
               
               <div className="flex items-center gap-3">
-                <button onClick={() => window.print()} className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors flex items-center gap-2 rounded-md shadow-md leading-[2.0]">
+                <button onClick={() => window.print()} className="px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-sm font-black transition-colors flex items-center gap-2 rounded-xl shadow-md leading-[2.0]">
                    <Download size={16} /> پی ڈی ایف محفوظ کریں
                 </button>
               </div>

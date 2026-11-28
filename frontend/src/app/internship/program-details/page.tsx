@@ -79,16 +79,16 @@ export default function ProgramDetailsPage() {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <div className="bg-white border-b border-[#edebe9] pt-20 pb-16">
+        <div className="bg-gradient-to-br from-cyan-950 via-sky-900 to-indigo-950 text-white border-b-4 border-amber-400 pt-20 pb-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#f3f2f1] text-[#605e5c] text-sm font-bold mb-6 rounded-full leading-[2.0]">
-              <Target size={16} className="text-emerald-700" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-sm font-bold mb-6 rounded-full leading-[2.0]">
+              <Target size={16} className="text-amber-400" />
               جامعہ شیرِ ربانی - خصوصی انٹرن شپ پروگرام
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#323130] mb-6 tracking-tight leading-[2.1]">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight leading-[2.1]">
               انٹرن شپ پروگرام کی مکمل تفصیلات و شعبہ جات
             </h1>
-            <p className="text-lg md:text-xl text-[#605e5c] max-w-3xl mx-auto leading-[2.3]">
+            <p className="text-lg md:text-xl text-cyan-100/90 max-w-3xl mx-auto leading-[2.3]">
               ہمارے انٹرن شپ پروگرام کے مختلف شعبہ جات کا جائزہ لیں۔ اپنی دلچسپی اور مستقبل کے اہداف کے مطابق مناسب ترین شعبہ منتخب کریں۔
             </p>
           </div>
@@ -97,8 +97,8 @@ export default function ProgramDetailsPage() {
         {/* Info Cards */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 border border-[#edebe9] shadow-sm flex items-center gap-4 rounded-xl">
-              <div className="w-12 h-12 bg-emerald-50 flex items-center justify-center shrink-0 text-emerald-700 rounded-lg">
+            <div className="bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-6 border-2 border-emerald-200 shadow-sm flex items-center gap-4 rounded-2xl">
+              <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0 text-white rounded-xl shadow-sm">
                 <Clock />
               </div>
               <div>
@@ -106,8 +106,8 @@ export default function ProgramDetailsPage() {
                 <p className="text-sm text-[#605e5c] leading-[2.0]">۳ سے ۶ ماہ</p>
               </div>
             </div>
-            <div className="bg-white p-6 border border-[#edebe9] shadow-sm flex items-center gap-4 rounded-xl">
-              <div className="w-12 h-12 bg-blue-50 flex items-center justify-center shrink-0 text-blue-700 rounded-lg">
+            <div className="bg-gradient-to-br from-indigo-50 via-white to-blue-50 p-6 border-2 border-indigo-200 shadow-sm flex items-center gap-4 rounded-2xl">
+              <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shrink-0 text-white rounded-xl shadow-sm">
                 <Users />
               </div>
               <div>
@@ -115,8 +115,8 @@ export default function ProgramDetailsPage() {
                 <p className="text-sm text-[#605e5c] leading-[2.0]">یونیورسٹی اور دینی مدارس کے طلبہ و طالبات</p>
               </div>
             </div>
-            <div className="bg-white p-6 border border-[#edebe9] shadow-sm flex items-center gap-4 rounded-xl">
-              <div className="w-12 h-12 bg-amber-50 flex items-center justify-center shrink-0 text-amber-700 rounded-lg">
+            <div className="bg-gradient-to-br from-amber-50 via-white to-orange-50 p-6 border-2 border-amber-200 shadow-sm flex items-center gap-4 rounded-2xl">
+              <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shrink-0 text-white rounded-xl shadow-sm">
                 <Target />
               </div>
               <div>

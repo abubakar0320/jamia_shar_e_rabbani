@@ -65,9 +65,9 @@ export default function AdmissionScheduleModal({ onClose, schedule, onUpdate }: 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
       <div className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
-        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-           <h2 className="text-xl font-black text-slate-800 flex items-center gap-2"><Calendar className="text-emerald-600"/> Admission Fee Schedule</h2>
-           <button onClick={onClose} className="text-slate-400 hover:text-slate-800"><X size={24}/></button>
+        <div className="p-6 border-b-4 border-amber-400 flex justify-between items-center bg-gradient-to-r from-indigo-950 via-purple-900 to-teal-900 text-white">
+           <h2 className="text-xl font-black text-white flex items-center gap-2"><Calendar className="text-amber-400"/> Admission Fee Schedule</h2>
+           <button onClick={onClose} className="text-white/70 hover:text-white"><X size={24}/></button>
         </div>
         
         <div className="p-6 flex-1 overflow-y-auto bg-slate-50 space-y-8">

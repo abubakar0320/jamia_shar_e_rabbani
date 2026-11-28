@@ -404,9 +404,9 @@ export default function RecordsPortalPage() {
   // ----------------------------------------------------
   if (!isUnlocked) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 flex items-center justify-center p-4 font-sans">
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl max-w-md w-full p-8 border border-white/20 text-center animate-in fade-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner">
+      <div className="min-h-screen bg-gradient-to-br from-rose-950 via-purple-950 to-indigo-950 flex items-center justify-center p-4 font-sans">
+        <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl max-w-md w-full p-8 border-2 border-amber-400/60 text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 bg-gradient-to-br from-rose-500 to-amber-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
             <Lock size={32} />
           </div>
 
@@ -430,9 +430,9 @@ export default function RecordsPortalPage() {
                   placeholder="••••"
                   value={pin}
                   onChange={e => setPin(e.target.value)}
-                  className="w-full text-center text-3xl tracking-[0.5em] font-mono font-black py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:outline-none focus:border-emerald-600 focus:bg-white text-slate-900 transition-all shadow-inner"
+                  className="w-full text-center text-3xl tracking-[0.5em] font-mono font-black py-4 bg-rose-50/50 border-2 border-rose-200 rounded-2xl focus:outline-none focus:border-rose-600 focus:bg-white text-slate-900 transition-all shadow-inner"
                 />
-                <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+                <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 text-rose-400" size={20} />
               </div>
             </div>
 
@@ -446,7 +446,7 @@ export default function RecordsPortalPage() {
             <button
               type="submit"
               disabled={pinLoading || !pin}
-              className="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white rounded-2xl font-black text-sm uppercase tracking-widest transition-all shadow-lg shadow-emerald-700/30 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-4 bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600 hover:from-rose-700 hover:to-indigo-700 text-white rounded-2xl font-black text-sm uppercase tracking-widest transition-all shadow-lg shadow-rose-700/30 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {pinLoading ? <RefreshCw size={18} className="animate-spin" /> : <Unlock size={18} />}
               {pinLoading ? 'تصدیق ہو رہی ہے...' : 'ریکارڈز کھولیں (Unlock Portal)'}
@@ -455,7 +455,7 @@ export default function RecordsPortalPage() {
 
           <div className="mt-6 pt-6 border-t border-slate-200/70 text-slate-500 text-[11px]">
             <p className="font-medium">
-              💡 <span className="font-bold">Initial Default PIN:</span> <code className="bg-slate-100 px-2 py-0.5 rounded font-mono font-bold text-slate-800">7860</code> (PIN tabdeel karne ke baad sirf aap ka naya PIN kaam karega).
+              💡 <span className="font-bold">Initial Default PIN:</span> <code className="bg-amber-100 px-2 py-0.5 rounded font-mono font-bold text-amber-900">7860</code> (PIN tabdeel karne ke baad sirf aap ka naya PIN kaam karega).
             </p>
           </div>
         </div>
@@ -467,21 +467,21 @@ export default function RecordsPortalPage() {
   // UNLOCKED RECORDS PORTAL VIEW
   // ----------------------------------------------------
   return (
-    <div className="min-h-screen bg-slate-100 font-sans text-slate-900 pb-20">
+    <div className="min-h-screen bg-gradient-to-b from-rose-50/40 via-slate-50 to-indigo-50/40 font-sans text-slate-900 pb-20">
       
       {/* Top Navbar */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md print:hidden">
+      <header className="bg-gradient-to-r from-rose-950 via-purple-950 to-indigo-950 text-white border-b-4 border-amber-400 sticky top-0 z-30 shadow-md print:hidden">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 relative bg-white/10 rounded-xl p-1 shrink-0">
+            <div className="w-10 h-10 relative bg-white/10 rounded-xl p-1 shrink-0 border border-amber-400/40">
               <Image src="/logo.jpeg" alt="Jamia Logo" fill className="object-contain rounded-lg" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base md:text-lg font-black tracking-tight text-white">جامعہ شیرِ ربانی • مرکزِ ریکارڈز</h1>
-                <span className="bg-emerald-600 text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full">Live Portal</span>
+                <span className="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full">Live Portal</span>
               </div>
-              <p className="text-[11px] font-medium text-emerald-300">All Classes Student Records & Management</p>
+              <p className="text-[11px] font-medium text-amber-300">All Classes Student Records & Management</p>
             </div>
           </div>
 
@@ -491,27 +491,27 @@ export default function RecordsPortalPage() {
                 setDocFile(null);
                 setShowAddModal(true);
               }}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-700/20 transition-all cursor-pointer"
+              className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-700/20 transition-all cursor-pointer"
             >
               <Plus size={16} /> + نیا طالب علم داخل کریں
             </button>
             <button
               onClick={() => window.print()}
-              className="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+              className="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border border-white/15"
               title="Print Register"
             >
               <Printer size={15} /> پرنٹ
             </button>
             <button
               onClick={handleExportCSV}
-              className="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+              className="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border border-white/15"
               title="Download Excel CSV"
             >
               <Download size={15} /> ایکسل (CSV)
             </button>
             <button
               onClick={() => setShowPinModal(true)}
-              className="p-2 text-slate-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-amber-300 hover:text-white rounded-lg transition-colors cursor-pointer"
               title="Change PIN Code"
             >
               <KeyRound size={17} />
@@ -521,7 +521,7 @@ export default function RecordsPortalPage() {
                 sessionStorage.removeItem('jamia_staff_pin');
                 setIsUnlocked(false);
               }}
-              className="p-2 text-rose-400 hover:text-rose-300 rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-rose-300 hover:text-rose-200 rounded-lg transition-colors cursor-pointer"
               title="Lock Portal"
             >
               <Lock size={17} />
@@ -545,19 +545,19 @@ export default function RecordsPortalPage() {
         
         {/* Live Academic Counters */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 print:hidden">
-          <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">کل طلباء و طالبات</span>
-            <div className="text-2xl md:text-3xl font-black text-slate-900">{stats.total}</div>
+          <div className="bg-gradient-to-br from-amber-50 via-white to-orange-50 p-4 rounded-2xl shadow-sm border-2 border-amber-200">
+            <span className="text-[10px] font-black uppercase tracking-widest text-amber-800 block mb-1">کل طلباء و طالبات</span>
+            <div className="text-2xl md:text-3xl font-black text-amber-950">{stats.total}</div>
           </div>
-          <div className="bg-blue-50/70 p-4 rounded-2xl border border-blue-100">
-            <span className="text-[10px] font-black uppercase tracking-widest text-blue-700 block mb-1">طلباء (بنین / لڑکے)</span>
-            <div className="text-2xl md:text-3xl font-black text-blue-900">{stats.tulba}</div>
+          <div className="bg-gradient-to-br from-indigo-50 via-white to-blue-50 p-4 rounded-2xl border-2 border-indigo-200">
+            <span className="text-[10px] font-black uppercase tracking-widest text-indigo-700 block mb-1">طلباء (بنین / لڑکے)</span>
+            <div className="text-2xl md:text-3xl font-black text-indigo-900">{stats.tulba}</div>
           </div>
-          <div className="bg-purple-50/70 p-4 rounded-2xl border border-purple-100">
+          <div className="bg-gradient-to-br from-purple-50 via-white to-fuchsia-50 p-4 rounded-2xl border-2 border-purple-200">
             <span className="text-[10px] font-black uppercase tracking-widest text-purple-700 block mb-1">طالبات (بنات / لڑکیاں)</span>
             <div className="text-2xl md:text-3xl font-black text-purple-900">{stats.talibat}</div>
           </div>
-          <div className="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-100">
+          <div className="bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 rounded-2xl border-2 border-emerald-200">
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 block mb-1">دستاویزات منسلک</span>
             <div className="text-2xl md:text-3xl font-black text-emerald-900">{stats.withDocs}</div>
           </div>

@@ -144,13 +144,13 @@ export default function GalleryPage() {
 
       <main className="flex-1">
         {/* --- 1. HERO HEADER SECTION --- */}
-        <section className="relative bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white pt-12 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden border-b-4 border-amber-400">
+        <section className="relative bg-gradient-to-br from-purple-950 via-violet-900 to-fuchsia-950 text-white pt-12 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden border-b-4 border-amber-400">
           {/* Subtle Islamic Motif Background */}
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
           
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-2 text-xs sm:text-sm text-emerald-200/80 mb-6 font-sans">
+            <nav className="flex items-center gap-2 text-xs sm:text-sm text-purple-200/80 mb-6 font-sans">
               <Link href="/" className="hover:text-amber-300 transition-colors inline-flex items-center gap-1 font-urdu">
                 <Home size={14} /> ہوم
               </Link>
@@ -159,7 +159,7 @@ export default function GalleryPage() {
             </nav>
 
             <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-800/80 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm font-bold mb-4 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-800/80 border border-fuchsia-400/40 text-fuchsia-200 text-xs sm:text-sm font-bold mb-4 shadow-sm">
                 <Sparkles size={16} className="text-amber-400" />
                 <span>جامعہ شیرِ ربانی کی آفیشل دستاویزی تصویری گیلری</span>
               </div>
@@ -168,22 +168,22 @@ export default function GalleryPage() {
                 جامعہ شیرِ ربانی مانانوالہ کی <span className="text-amber-300 underline decoration-amber-400/50 underline-offset-8">تصویری جھلکیاں</span>
               </h1>
 
-              <p className="text-emerald-100/90 text-sm sm:text-lg leading-[2.3] max-w-3xl mb-8">
+              <p className="text-purple-100/90 text-sm sm:text-lg leading-[2.3] max-w-3xl mb-8">
                 جامعہ شیرِ ربانی مانانوالہ کے اکابرین، مشائخِ عظام، ممتاز مفتیان اور معزز ادارتی قیادت کا باوقار و مستند تصویری البم۔
               </p>
 
               {/* Stat Badges */}
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
-                <div className="bg-emerald-900/90 border border-emerald-500/30 px-4 py-2 rounded-xl text-emerald-100 flex items-center gap-2 font-bold shadow-sm">
-                  <CheckCircle2 size={16} className="text-amber-400 shrink-0" />
+                <div className="bg-amber-500/20 border border-amber-400/40 px-4 py-2 rounded-xl text-amber-100 flex items-center gap-2 font-bold shadow-sm">
+                  <CheckCircle2 size={16} className="text-amber-300 shrink-0" />
                   <span>{GALLERY_ITEMS.length} مستند و ہائی ریزولوشن تصاویر</span>
                 </div>
-                <div className="bg-emerald-900/90 border border-emerald-500/30 px-4 py-2 rounded-xl text-emerald-100 flex items-center gap-2 font-bold shadow-sm">
-                  <CheckCircle2 size={16} className="text-amber-400 shrink-0" />
+                <div className="bg-emerald-500/20 border border-emerald-400/40 px-4 py-2 rounded-xl text-emerald-100 flex items-center gap-2 font-bold shadow-sm">
+                  <CheckCircle2 size={16} className="text-emerald-300 shrink-0" />
                   <span>اکابرین، مشائخ و ادارتی قیادت</span>
                 </div>
-                <div className="bg-emerald-900/90 border border-emerald-500/30 px-4 py-2 rounded-xl text-emerald-100 flex items-center gap-2 font-bold shadow-sm">
-                  <MapPin size={16} className="text-amber-400 shrink-0" />
+                <div className="bg-cyan-500/20 border border-cyan-400/40 px-4 py-2 rounded-xl text-cyan-100 flex items-center gap-2 font-bold shadow-sm">
+                  <MapPin size={16} className="text-cyan-300 shrink-0" />
                   <span>مانانوالہ، ضلع شیخوپورہ، پنجاب</span>
                 </div>
               </div>
@@ -192,32 +192,39 @@ export default function GalleryPage() {
         </section>
 
         {/* --- 2. CONTROLS: CATEGORY TABS & SEARCH BAR --- */}
-        <section className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <section className="bg-gradient-to-r from-purple-50 via-white to-indigo-50 border-b-2 border-purple-200 sticky top-0 z-30 shadow-xs">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
               
               {/* Category Filter Buttons */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-thin">
-                {GALLERY_CATEGORIES.map((cat) => {
+                {GALLERY_CATEGORIES.map((cat, idx) => {
                   const isSelected = selectedCategory === cat.id;
                   const count = categoryCounts[cat.id] || 0;
+                  const tabStyles = [
+                    { active: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-md shadow-purple-700/20', inactive: 'bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200', badge: 'bg-purple-800 text-white' },
+                    { active: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md shadow-amber-700/20', inactive: 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200', badge: 'bg-amber-800 text-white' },
+                    { active: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-700/20', inactive: 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200', badge: 'bg-emerald-800 text-white' },
+                    { active: 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-700/20', inactive: 'bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200', badge: 'bg-indigo-800 text-white' },
+                    { active: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md shadow-rose-700/20', inactive: 'bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200', badge: 'bg-rose-800 text-white' },
+                  ][idx % 5];
                   return (
                     <button
                       key={cat.id}
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                         isSelected
-                          ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20 scale-102'
-                          : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                          ? `${tabStyles.active} scale-102`
+                          : tabStyles.inactive
                       }`}
                     >
-                      <span className={isSelected ? 'text-amber-300' : 'text-slate-500'}>
+                      <span className={isSelected ? 'text-amber-300' : 'opacity-80'}>
                         {renderCategoryIcon(cat.iconName)}
                       </span>
                       <span>{cat.label}</span>
                       <span
                         className={`text-[11px] px-2 py-0.5 rounded-full font-sans font-bold ${
-                          isSelected ? 'bg-emerald-800 text-white' : 'bg-slate-200 text-slate-600'
+                          isSelected ? tabStyles.badge : 'bg-white/80 text-slate-700'
                         }`}
                       >
                         {count}
@@ -234,9 +241,9 @@ export default function GalleryPage() {
                   placeholder="تصویر، عنوان یا شعبہ تلاش کریں..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-11 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-slate-800 font-urdu leading-[1.8] transition-all"
+                  className="w-full pl-10 pr-11 py-2.5 bg-white border-2 border-purple-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 text-slate-800 font-urdu leading-[1.8] transition-all"
                 />
-                <Search size={18} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                <Search size={18} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-purple-500 pointer-events-none" />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
@@ -250,9 +257,9 @@ export default function GalleryPage() {
             </div>
 
             {/* Current Active Filter Indicator */}
-            <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 font-bold">
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-purple-100 text-xs text-slate-600 font-bold">
               <div>
-                دکھائی جانے والی تصاویر: <span className="text-emerald-700 font-black font-sans text-sm">{filteredItems.length}</span> از <span className="font-sans">{GALLERY_ITEMS.length}</span>
+                دکھائی جانے والی تصاویر: <span className="text-purple-700 font-black font-sans text-sm">{filteredItems.length}</span> از <span className="font-sans">{GALLERY_ITEMS.length}</span>
               </div>
               {searchQuery && (
                 <div>
@@ -266,8 +273,8 @@ export default function GalleryPage() {
         {/* --- 3. GALLERY PHOTO GRID --- */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           {filteredItems.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-slate-300 p-8 shadow-xs">
-              <Eye size={48} className="mx-auto text-slate-300 mb-4" />
+            <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-purple-300 p-8 shadow-xs">
+              <Eye size={48} className="mx-auto text-purple-300 mb-4" />
               <h2 className="text-xl sm:text-2xl font-bold text-slate-700 mb-2">کوئی تصویر نہیں ملی</h2>
               <p className="text-slate-500 text-sm max-w-md mx-auto mb-6 leading-[2.1]">
                 آپ کے مطلوبہ لفظ &ldquo;{searchQuery}&rdquo; سے مطابقت رکھنے والی کوئی تصویر دستیاب نہیں ہے۔ براہِ کرم کوئی دوسرا لفظ تلاش کریں۔
@@ -277,21 +284,31 @@ export default function GalleryPage() {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-sm font-bold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl text-sm font-bold shadow-sm transition-colors"
               >
                 تمام تصاویر دیکھیں
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {filteredItems.map((item, index) => (
+              {filteredItems.map((item, index) => {
+                const cardTheme = [
+                  { strip: 'bg-gradient-to-r from-amber-500 to-orange-500', card: 'bg-gradient-to-br from-amber-50/80 via-white to-orange-50/60 border-2 border-amber-200 hover:border-amber-400', title: 'group-hover:text-amber-700', link: 'text-amber-800', icon: 'bg-amber-100 text-amber-800' },
+                  { strip: 'bg-gradient-to-r from-indigo-500 to-blue-500', card: 'bg-gradient-to-br from-indigo-50/80 via-white to-blue-50/60 border-2 border-indigo-200 hover:border-indigo-400', title: 'group-hover:text-indigo-700', link: 'text-indigo-700', icon: 'bg-indigo-100 text-indigo-700' },
+                  { strip: 'bg-gradient-to-r from-emerald-500 to-teal-500', card: 'bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/60 border-2 border-emerald-200 hover:border-emerald-400', title: 'group-hover:text-emerald-700', link: 'text-emerald-700', icon: 'bg-emerald-100 text-emerald-700' },
+                  { strip: 'bg-gradient-to-r from-rose-500 to-pink-500', card: 'bg-gradient-to-br from-rose-50/80 via-white to-pink-50/60 border-2 border-rose-200 hover:border-rose-400', title: 'group-hover:text-rose-700', link: 'text-rose-700', icon: 'bg-rose-100 text-rose-700' },
+                  { strip: 'bg-gradient-to-r from-purple-500 to-fuchsia-500', card: 'bg-gradient-to-br from-purple-50/80 via-white to-fuchsia-50/60 border-2 border-purple-200 hover:border-purple-400', title: 'group-hover:text-purple-700', link: 'text-purple-700', icon: 'bg-purple-100 text-purple-700' },
+                  { strip: 'bg-gradient-to-r from-teal-500 to-cyan-500', card: 'bg-gradient-to-br from-teal-50/80 via-white to-cyan-50/60 border-2 border-teal-200 hover:border-teal-400', title: 'group-hover:text-teal-700', link: 'text-teal-700', icon: 'bg-teal-100 text-teal-700' },
+                ][index % 6];
+                return (
                 <div
                   key={item.id}
                   onClick={() => openLightbox(index)}
-                  className="group bg-white rounded-2xl sm:rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col cursor-pointer"
+                  className={`group rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer ${cardTheme.card}`}
                 >
+                  <div className={`h-2 w-full ${cardTheme.strip}`} />
                   {/* Photo Container: Exact Ratio & Complete Photo (Zero Cropping) */}
-                  <div className="relative aspect-[4/5] w-full bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 overflow-hidden flex items-center justify-center">
+                  <div className="relative aspect-[4/5] w-full bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 overflow-hidden flex items-center justify-center">
                     {/* The Crisp, Uncropped Complete Photo in Exact Ratio */}
                     <Image
                       src={item.image}
@@ -319,7 +336,7 @@ export default function GalleryPage() {
 
                     {/* Center Zoom icon on hover */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100 z-10">
-                      <div className="w-14 h-14 rounded-full bg-emerald-600/90 text-white flex items-center justify-center shadow-xl border-2 border-white/50 backdrop-blur-xs">
+                      <div className="w-14 h-14 rounded-full bg-purple-600/90 text-white flex items-center justify-center shadow-xl border-2 border-white/50 backdrop-blur-xs">
                         <Maximize2 size={24} />
                       </div>
                     </div>
@@ -333,9 +350,9 @@ export default function GalleryPage() {
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-white">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <h2 className="text-base sm:text-lg font-black text-slate-800 group-hover:text-emerald-700 transition-colors leading-[2.1] mb-2 line-clamp-2">
+                      <h2 className={`text-base sm:text-lg font-black text-slate-800 ${cardTheme.title} transition-colors leading-[2.1] mb-2 line-clamp-2`}>
                         {item.title}
                       </h2>
                       <p className="text-slate-600 text-xs sm:text-sm leading-[2.2] line-clamp-3 mb-4">
@@ -344,18 +361,19 @@ export default function GalleryPage() {
                     </div>
 
                     {/* Action Bar */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-emerald-700 font-bold group-hover:text-emerald-800">
+                    <div className={`pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold ${cardTheme.link}`}>
                       <span className="inline-flex items-center gap-1.5">
                         <Eye size={15} />
                         <span>بڑی تصویر و تفصیل دیکھیں</span>
                       </span>
-                      <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-50 text-slate-600 group-hover:text-emerald-700 flex items-center justify-center transition-colors">
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${cardTheme.icon}`}>
                         <ChevronLeft size={16} />
                       </span>
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -462,26 +480,26 @@ export default function GalleryPage() {
         )}
 
         {/* --- 5. CAMPUS VISIT & ADMISSIONS CTA --- */}
-        <section className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-t-4 border-amber-400">
+        <section className="bg-gradient-to-r from-indigo-950 via-teal-900 to-cyan-950 text-white py-14 px-4 sm:px-6 lg:px-8 border-t-4 border-amber-400">
           <div className="max-w-5xl mx-auto text-center">
             <Building2 size={40} className="text-amber-400 mx-auto mb-4" />
             <h2 className="text-2xl sm:text-4xl font-black text-white leading-[2.0] mb-4">
               جامعہ شیرِ ربانی مانانوالہ کے کیمپس کا دورہ فرمائیں
             </h2>
-            <p className="text-emerald-100/90 text-sm sm:text-base leading-[2.3] max-w-3xl mx-auto mb-8">
+            <p className="text-cyan-100/90 text-sm sm:text-base leading-[2.3] max-w-3xl mx-auto mb-8">
               جامعہ شیرِ ربانی میں دینی و عصری علوم کے لیے داخلے جاری ہیں۔ آپ کیمپس تشریف لا کر طلبہ کے ہاسٹل، تدریسی کمروں، کتب خانے اور پرامن تعلیمی ماحول کا خود مشاہدہ کر سکتے ہیں۔
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/admissions"
-                className="px-8 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-black rounded-xl text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
+                className="px-8 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-900 font-black rounded-xl text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
               >
                 آن لائن داخلہ فارم برائے 2024-25
               </Link>
               <Link
                 href="/contact"
-                className="px-8 py-3.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl text-sm sm:text-base shadow-md border border-emerald-500/40 transition-all"
+                className="px-8 py-3.5 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 hover:from-fuchsia-700 hover:to-indigo-700 text-white font-bold rounded-xl text-sm sm:text-base shadow-md border border-fuchsia-400/40 transition-all"
               >
                 کیمپس کی لوکیشن و رابطہ
               </Link>

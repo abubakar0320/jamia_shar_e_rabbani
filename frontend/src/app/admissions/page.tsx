@@ -90,7 +90,7 @@ export default function Admissions() {
       <main className="flex-1 font-urdu text-slate-900 bg-white" dir="rtl">
         
         {/* --- HERO SECTION --- */}
-        <section className="relative pt-24 pb-20 bg-white border-b border-slate-100 bg-cover bg-center" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)), url('/ahmad.webp')", backgroundSize: "cover", backgroundPosition: "center" }}>
+        <section className="relative pt-24 pb-20 bg-gradient-to-br from-indigo-950 via-purple-900 to-teal-950 text-white border-b-4 border-amber-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <div className="max-w-3xl mx-auto">
               <motion.div 
@@ -98,34 +98,34 @@ export default function Admissions() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="inline-block bg-rose-50 border border-rose-200 text-rose-700 rounded-full text-sm font-bold px-5 py-2 mb-6 shadow-sm leading-[2.0]">
+                <div className="inline-block bg-amber-500/20 border border-amber-400/50 text-amber-300 rounded-full text-sm font-bold px-5 py-2 mb-6 shadow-sm leading-[2.0]">
                   تعلیمی سال ۲۰۲۶-۲۷ کے لیے داخلے جاری ہیں
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-[2.1] sm:leading-[2.2]">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-[2.1] sm:leading-[2.2]">
                   علومِ نبویہ کی تحصیل کا مبارک سفر شروع کریں
                 </h1>
-                <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-[2.3]">
+                <p className="text-lg md:text-xl text-purple-100/90 max-w-2xl mx-auto mb-10 leading-[2.3]">
                   جامعہ شیرِ ربانی کے علمی اور روحانی کارواں کا حصہ بنیں۔ آن لائن داخلہ فارم مکمل کریں اور دینی و عصری تعلیم کے اس عظیم الشان مرکز میں داخلہ حاصل کریں۔
                 </p>
                 
                 <div className="flex flex-wrap justify-center gap-4">
-                   <div className="flex items-center gap-2 text-emerald-800 text-base font-bold bg-emerald-50 border border-emerald-200 rounded-full shadow-sm px-6 py-2.5 leading-[2.0]">
-                      <Clock size={18} className="text-emerald-600" /> فوری اور آسان طریقہ کار
+                   <div className="flex items-center gap-2 text-emerald-100 text-base font-bold bg-emerald-500/25 border border-emerald-400/40 rounded-full shadow-sm px-6 py-2.5 leading-[2.0]">
+                      <Clock size={18} className="text-emerald-300" /> فوری اور آسان طریقہ کار
                    </div>
-                   <div className="flex items-center gap-2 text-emerald-800 text-base font-bold bg-emerald-50 border border-emerald-200 rounded-full shadow-sm px-6 py-2.5 leading-[2.0]">
-                      <FileText size={18} className="text-emerald-600" /> آن لائن دستاویزات کی جانچ
+                   <div className="flex items-center gap-2 text-cyan-100 text-base font-bold bg-cyan-500/25 border border-cyan-400/40 rounded-full shadow-sm px-6 py-2.5 leading-[2.0]">
+                      <FileText size={18} className="text-cyan-300" /> آن لائن دستاویزات کی جانچ
                    </div>
                 </div>
 
-                <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <span className="text-slate-600 text-base font-medium leading-[2.0]">کیا آپ پہلے ہی داخلہ کے لیے درخواست جمع کرا چکے ہیں؟</span>
+                <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <span className="text-purple-100 text-base font-medium leading-[2.0]">کیا آپ پہلے ہی داخلہ کے لیے درخواست جمع کرا چکے ہیں؟</span>
                   <a
                     href="/admissions/status"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-all hover:scale-105 leading-[2.0]"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-sm shadow-lg transition-all hover:scale-105 leading-[2.0]"
                   >
-                    <Search size={16} className="text-emerald-400" />
+                    <Search size={16} className="text-slate-900" />
                     <span>درخواست کا اسٹیٹس چیک کریں</span>
-                    <ArrowLeft size={16} className="text-emerald-400 font-bold me-1" />
+                    <ArrowLeft size={16} className="text-slate-900 font-bold me-1" />
                   </a>
                 </div>
               </motion.div>
@@ -134,7 +134,7 @@ export default function Admissions() {
         </section>
 
         {/* --- ADMISSION PROCESS GUIDE --- */}
-        <section className="py-16 bg-slate-50/50 border-b border-slate-100">
+        <section className="py-16 bg-gradient-to-b from-sky-50/70 via-white to-indigo-50/50 border-b border-sky-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 leading-[2.1]">داخلہ حاصل کرنے کا ۴ مرحلہ وار آسان طریقہ کار</h2>
@@ -147,36 +147,40 @@ export default function Admissions() {
                   step: "۰۱", 
                   title: "آن لائن فارم کا اندراج", 
                   desc: "ویب سائٹ پر دیے گئے فارم میں اپنی ذاتی، خاندانی اور تعلیمی معلومات درست طور پر درج کریں۔", 
-                  icon: <FileText className="w-5 h-5 md:w-6 md:h-6" />,
-                  color: "border-rose-100 hover:border-rose-400 bg-rose-50 text-rose-600"
+                  icon: <FileText className="w-5 h-5 md:w-6 md:h-6 text-white" />,
+                  card: "bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 border-2 border-rose-200 hover:border-rose-400",
+                  box: "bg-gradient-to-br from-rose-500 to-pink-600"
                 },
                 { 
                   step: "۰۲", 
                   title: "دستاویزات اپ لوڈ کریں", 
                   desc: "شناختی کارڈ یا ب فارم، تازہ ترین تصاویر اور سابقہ تعلیمی رزلٹ کارڈز کی صاف کاپیاں اپ لوڈ کریں۔", 
-                  icon: <FileText className="w-5 h-5 md:w-6 md:h-6" />,
-                  color: "border-amber-100 hover:border-amber-400 bg-amber-50 text-amber-600"
+                  icon: <FileText className="w-5 h-5 md:w-6 md:h-6 text-white" />,
+                  card: "bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400",
+                  box: "bg-gradient-to-br from-amber-500 to-orange-600"
                 },
                 { 
                   step: "۰۳", 
                   title: "دستاویزات کی جانچ و انٹرویو", 
                   desc: "مجلسِ تعلیم آپ کی درخواست کا جائزہ لے کر داخلہ انٹرویو اور تحریری ٹیسٹ کا شیڈول جاری کرے گی۔", 
-                  icon: <Building2 className="w-5 h-5 md:w-6 md:h-6" />,
-                  color: "border-emerald-100 hover:border-emerald-400 bg-emerald-50 text-emerald-600"
+                  icon: <Building2 className="w-5 h-5 md:w-6 md:h-6 text-white" />,
+                  card: "bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-2 border-emerald-200 hover:border-emerald-400",
+                  box: "bg-gradient-to-br from-emerald-500 to-teal-600"
                 },
                 { 
                   step: "۰۴", 
                   title: "داخلہ کی تصدیق و رول نمبر", 
                   desc: "کامیابی کی صورت میں داخلہ فیس جمع کروائیں، تصدیقی چالان اور جامعہ کا شناختی کارڈ حاصل کریں۔", 
-                  icon: <Award className="w-5 h-5 md:w-6 md:h-6" />,
-                  color: "border-blue-100 hover:border-blue-400 bg-blue-50 text-blue-600"
+                  icon: <Award className="w-5 h-5 md:w-6 md:h-6 text-white" />,
+                  card: "bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 border-2 border-indigo-200 hover:border-indigo-400",
+                  box: "bg-gradient-to-br from-indigo-500 to-blue-600"
                 }
               ].map((item, idx) => (
-                <div key={idx} className="bg-white p-6 md:p-8 border shadow-sm transition-all duration-300 transform hover:-translate-y-1 relative group rounded-2xl">
-                  <div className={`mb-4 w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center shadow-sm border ${item.color}`}>
+                <div key={idx} className={`p-6 md:p-8 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 relative group rounded-2xl ${item.card}`}>
+                  <div className={`mb-4 w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center shadow-md ${item.box}`}>
                     {item.icon}
                   </div>
-                  <div className="absolute top-4 start-4 text-2xl md:text-3xl font-bold text-slate-200 select-none">{item.step}</div>
+                  <div className="absolute top-4 start-4 text-2xl md:text-3xl font-bold text-slate-300 select-none">{item.step}</div>
                   <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-2 leading-[2.0]">{item.title}</h3>
                   <p className="text-sm text-slate-600 leading-[2.2]">{item.desc}</p>
                 </div>

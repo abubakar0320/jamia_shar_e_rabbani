@@ -40,14 +40,14 @@ export default function SyedZadaDetailClient({
 
   return (
     <div
-      className="min-h-screen flex flex-col bg-slate-50/60 font-urdu selection:bg-amber-100 selection:text-amber-950"
+      className="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50 via-amber-50/40 to-indigo-50/50 font-urdu selection:bg-amber-100 selection:text-amber-950"
       dir="rtl"
     >
       <Header />
 
       <main className="flex-1 pb-16 sm:pb-24">
         {/* TOP DARK HEADER / BREADCRUMB */}
-        <section className="bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-900 text-white pt-8 sm:pt-12 pb-16 sm:pb-20 text-right relative overflow-hidden">
+        <section className="bg-gradient-to-br from-emerald-950 via-teal-900 to-indigo-950 border-b-4 border-amber-400 text-white pt-8 sm:pt-12 pb-16 sm:pb-20 text-right relative overflow-hidden">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-emerald-300/80">

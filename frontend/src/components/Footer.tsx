@@ -158,10 +158,16 @@ const Footer = () => {
 
   return (
     <footer 
-      className="bg-white text-slate-700 font-sans mt-auto selection:bg-emerald-500/20 border-t-4 border-transparent shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] print:hidden" 
-      style={{ borderImage: "linear-gradient(to right, #059669, #0d9488, #d97706) 1" }}
+      className="bg-gradient-to-b from-slate-50 via-indigo-50/40 to-teal-50/50 text-slate-700 font-sans mt-auto selection:bg-emerald-500/20 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.06)] print:hidden" 
       dir="rtl"
     >
+      <div
+        className="h-1.5 w-full"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #10b981, #0ea5e9, #8b5cf6, #f59e0b, #f43f5e)',
+        }}
+      />
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 py-10">
         
         {/* Brand & Social Section */}

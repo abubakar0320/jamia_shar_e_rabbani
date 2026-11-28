@@ -221,13 +221,13 @@ function CourseDetailsContent() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white" dir="rtl">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-cyan-50/60 via-purple-50/40 to-amber-50/60" dir="rtl">
       <Header />
       
       <main className="flex-1 font-sans text-slate-900">
         
         {/* --- PROFESSIONAL HERO --- */}
-        <section className="relative h-[45vh] min-h-[380px] flex items-center overflow-hidden bg-slate-900 text-white">
+        <section className="relative h-[45vh] min-h-[380px] flex items-center overflow-hidden bg-gradient-to-br from-teal-950 via-cyan-900 to-blue-950 text-white border-b-4 border-amber-400">
           <div className="absolute inset-0 z-0">
             <OptimizedImage 
               src={course.image || '/images/optimized/hadith.webp'} 
@@ -237,9 +237,9 @@ function CourseDetailsContent() {
               fetchPriority="high"
               sizes="100vw"
               section="course"
-              className="object-cover object-center opacity-30 blur-xs"
+              className="object-cover object-center opacity-25 blur-xs"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/70 to-slate-950" />
+            <div className="absolute inset-0 bg-gradient-to-t from-teal-950 via-cyan-950/75 to-blue-950/90" />
           </div>
           
           <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-6 text-right">
@@ -250,11 +250,11 @@ function CourseDetailsContent() {
             >
               {/* Breadcrumb Navigation */}
               <div className="flex items-center gap-2 mb-4 text-xs font-bold font-urdu flex-wrap">
-                <Link href="/" className="text-emerald-400 hover:text-emerald-300 transition-colors">ہوم</Link>
-                <ChevronLeft size={14} className="text-slate-400 shrink-0" />
-                <Link href="/courses" className="text-emerald-400 hover:text-emerald-300 transition-colors">تعلیمی شعبہ جات</Link>
-                <ChevronLeft size={14} className="text-slate-400 shrink-0" />
-                <span className="text-white px-2.5 py-0.5 rounded bg-emerald-800/80">{displayLevel}</span>
+                <Link href="/" className="text-cyan-300 hover:text-amber-300 transition-colors">ہوم</Link>
+                <ChevronLeft size={14} className="text-cyan-400 shrink-0" />
+                <Link href="/courses" className="text-cyan-300 hover:text-amber-300 transition-colors">تعلیمی شعبہ جات</Link>
+                <ChevronLeft size={14} className="text-cyan-400 shrink-0" />
+                <span className="text-slate-950 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 font-bold">{displayLevel}</span>
               </div>
 
               {/* Course Title */}
@@ -263,7 +263,7 @@ function CourseDetailsContent() {
               </h1>
 
               {/* Course Description */}
-              <p className="text-sm sm:text-base md:text-lg text-slate-200 mb-8 leading-[2.2] md:leading-[2.3] font-urdu max-w-2xl">
+              <p className="text-sm sm:text-base md:text-lg text-cyan-100/95 mb-8 leading-[2.2] md:leading-[2.3] font-urdu max-w-2xl">
                 {displayDesc}
               </p>
 
@@ -271,7 +271,7 @@ function CourseDetailsContent() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link 
                   href={`/admissions?course=${encodeURIComponent(displayTitle)}`} 
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-lg transition-all font-urdu"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-sm font-bold rounded-xl shadow-lg transition-all font-urdu"
                 >
                   <GraduationCap size={18} />
                   <span>آن لائن داخلہ فارم پر کریں</span>
@@ -279,7 +279,7 @@ function CourseDetailsContent() {
 
                 <Link 
                   href="/contact" 
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold rounded-xl transition-all font-urdu backdrop-blur-sm"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-fuchsia-500/80 to-purple-600/80 hover:from-fuchsia-500 hover:to-purple-600 text-white border border-fuchsia-300/40 text-sm font-bold rounded-xl transition-all font-urdu shadow-md"
                 >
                   <Mail size={16} />
                   <span>تعلیمی مشیر سے رابطہ</span>
@@ -297,8 +297,9 @@ function CourseDetailsContent() {
             <div className="lg:col-span-8 space-y-12 text-right">
               
               {/* OVERVIEW */}
-              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-2xs">
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-md mb-3 inline-block font-urdu">
+              <div className="bg-gradient-to-br from-indigo-50/90 via-white to-sky-50/75 p-6 sm:p-8 rounded-2xl border-2 border-indigo-200 shadow-md relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500" />
+                <span className="text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-blue-600 px-3.5 py-1 rounded-full mb-3 inline-block shadow-xs font-urdu">
                   کورس کا تفصیلی تعارف و نصاب
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-4 leading-[2.0] font-urdu">
@@ -594,8 +595,8 @@ function CourseDetailsContent() {
               )}
 
               {/* LEARNING OUTCOMES */}
-              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-2xs">
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-md mb-3 inline-block font-urdu">
+              <div className="bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 p-6 sm:p-8 rounded-2xl border-2 border-rose-200 shadow-md">
+                <span className="text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-pink-600 px-3.5 py-1 rounded-full mb-3 inline-block shadow-xs font-urdu">
                   کامیابی کے اہداف
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-6 leading-relaxed font-urdu">
@@ -603,8 +604,8 @@ function CourseDetailsContent() {
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {defaultOutcomes.map((item, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200/70">
-                      <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-3 p-4 bg-white/90 rounded-xl border border-rose-200/80 shadow-2xs">
+                      <CheckCircle2 size={18} className="text-rose-600 shrink-0 mt-0.5" />
                       <span className="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed font-urdu">{item}</span>
                     </div>
                   ))}
@@ -617,60 +618,60 @@ function CourseDetailsContent() {
             <div className="lg:col-span-4 sticky top-28 space-y-6 text-right">
               
               {/* KEY INFORMATION CARD */}
-              <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden border border-slate-800">
-                <div className="absolute top-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-br-[100px] pointer-events-none" />
-                <h3 className="text-lg font-black mb-6 tracking-tight flex items-center gap-2 font-urdu pb-3 border-b border-slate-800 text-emerald-400">
+              <div className="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden border-2 border-amber-400/40">
+                <div className="absolute top-0 left-0 w-32 h-32 bg-amber-400/15 rounded-br-[100px] pointer-events-none" />
+                <h3 className="text-lg font-black mb-6 tracking-tight flex items-center gap-2 font-urdu pb-3 border-b border-white/15 text-amber-300">
                   <ShieldCheck size={20} />
                   <span>اہم تعلیمی معلومات</span>
                 </h3>
                 
                 <div className="space-y-6">
                   <div className="flex gap-4 items-start">
-                    <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-emerald-400 shrink-0 border border-white/10">
+                    <div className="w-9 h-9 bg-cyan-500/20 rounded-xl flex items-center justify-center text-cyan-300 shrink-0 border border-cyan-400/30">
                        <Clock size={18} />
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 font-urdu mb-0.5">کورس کا دورانیہ</p>
+                      <p className="text-[11px] font-bold text-purple-200 font-urdu mb-0.5">کورس کا دورانیہ</p>
                       <p className="text-sm font-bold text-white font-urdu">{displayDuration}</p>
                     </div>
                   </div>
 
                   <div className="flex gap-4 items-start">
-                    <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-emerald-400 shrink-0 border border-white/10">
+                    <div className="w-9 h-9 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-300 shrink-0 border border-amber-400/30">
                        <Award size={18} />
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 font-urdu mb-0.5">سند و الحاق</p>
+                      <p className="text-[11px] font-bold text-purple-200 font-urdu mb-0.5">سند و الحاق</p>
                       <p className="text-sm font-bold text-white font-urdu">وفاق المدارس الاسلامیہ الرضویہ پاکستان</p>
                     </div>
                   </div>
 
                   <div className="flex gap-4 items-start">
-                    <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-emerald-400 shrink-0 border border-white/10">
+                    <div className="w-9 h-9 bg-pink-500/20 rounded-xl flex items-center justify-center text-pink-300 shrink-0 border border-pink-400/30">
                        <Users size={18} />
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 font-urdu mb-0.5">تعلیمی مرحلہ</p>
+                      <p className="text-[11px] font-bold text-purple-200 font-urdu mb-0.5">تعلیمی مرحلہ</p>
                       <p className="text-sm font-bold text-white font-urdu">{displayLevel}</p>
                     </div>
                   </div>
 
                   <div className="flex gap-4 items-start">
-                    <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-emerald-400 shrink-0 border border-white/10">
+                    <div className="w-9 h-9 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-300 shrink-0 border border-emerald-400/30">
                        <ShieldCheck size={18} />
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 font-urdu mb-0.5">تعلیمی اخراجات</p>
+                      <p className="text-[11px] font-bold text-purple-200 font-urdu mb-0.5">تعلیمی اخراجات</p>
                       <p className="text-sm font-bold text-amber-300 font-urdu">100% مفت تعلیم، رہائش و طعام</p>
                     </div>
                   </div>
 
                   <div className="flex gap-4 items-start">
-                    <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-emerald-400 shrink-0 border border-white/10">
+                    <div className="w-9 h-9 bg-sky-500/20 rounded-xl flex items-center justify-center text-sky-300 shrink-0 border border-sky-400/30">
                        <Mail size={18} />
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-slate-400 font-urdu mb-0.5">ای میل و رابطہ</p>
+                      <p className="text-[11px] font-bold text-purple-200 font-urdu mb-0.5">ای میل و رابطہ</p>
                       <p className="text-xs font-mono font-bold text-slate-200">jamiashererabbani07@gmail.com</p>
                     </div>
                   </div>
@@ -678,17 +679,17 @@ function CourseDetailsContent() {
               </div>
 
               {/* ADMISSIONS CTA */}
-              <div className="bg-emerald-50 p-6 sm:p-8 rounded-3xl border border-emerald-200 text-center">
-                <div className="w-14 h-14 bg-white rounded-full shadow-md flex items-center justify-center text-emerald-700 mx-auto mb-4">
+              <div className="bg-gradient-to-br from-amber-100/90 via-orange-50 to-rose-100/75 p-6 sm:p-8 rounded-3xl border-2 border-amber-300 text-center shadow-lg">
+                <div className="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl shadow-md flex items-center justify-center text-white mx-auto mb-4">
                    <GraduationCap size={28} />
                 </div>
                 <h4 className="text-xl font-black text-slate-900 mb-2 font-urdu">داخلہ تعلیمی سال 2024-25</h4>
-                <p className="text-xs sm:text-sm text-slate-600 mb-6 font-urdu leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-700 mb-6 font-urdu leading-relaxed">
                   جامعہ شیرِ ربانی میں دینی علوم کی تحصیل کے لیے آن لائن داخلہ فارم پر کریں۔
                 </p>
                 <Link 
                   href={`/admissions?course=${encodeURIComponent(displayTitle)}`} 
-                  className="block w-full py-3.5 bg-emerald-700 text-white font-bold rounded-xl shadow-md hover:bg-emerald-800 transition-all font-urdu text-sm"
+                  className="block w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-md transition-all font-urdu text-sm"
                 >
                   آن لائن داخلہ فارم پر کریں
                 </Link>

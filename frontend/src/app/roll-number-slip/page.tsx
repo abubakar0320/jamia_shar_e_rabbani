@@ -46,16 +46,16 @@ export default function RollNumberSlipPage() {
       <Header />
       
       {!student && (
-        <section className="relative pt-24 pb-20 bg-slate-50 border-b border-slate-200 print:hidden bg-cover bg-center" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('/ahmad.webp')", backgroundSize: "cover", backgroundPosition: "center" }}>
+        <section className="relative pt-24 pb-20 bg-gradient-to-br from-indigo-950 via-blue-900 to-cyan-950 text-white border-b-4 border-amber-400 print:hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <div className="max-w-3xl mx-auto">
-              <div className="inline-block bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-4 py-1.5 mb-6 uppercase tracking-wide">
+              <div className="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold px-4 py-1.5 mb-6 uppercase tracking-wide rounded-full">
                 Annual Examination
               </div>
-              <h1 className="text-4xl md:text-5xl font-semibold text-slate-900 mb-6 leading-tight">
-                Roll Number <span className="text-blue-700">Slips</span>
+              <h1 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
+                Roll Number <span className="text-amber-300">Slips</span>
               </h1>
-              <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
+              <p className="text-lg text-cyan-100/90 max-w-2xl mx-auto mb-10">
                 Download and print your official Roll Number Slip for the upcoming annual examinations. This slip is mandatory for entry into the examination hall.
               </p>
             </div>
@@ -67,11 +67,11 @@ export default function RollNumberSlipPage() {
         
         {/* Search Section */}
         {!student && (
-          <div className="max-w-xl mx-auto bg-white border border-slate-200 p-8 shadow-sm">
-            <div className="flex items-center justify-center text-blue-700 mb-6 mx-auto">
+          <div className="max-w-xl mx-auto bg-gradient-to-br from-indigo-50/90 via-white to-sky-50/80 border-2 border-indigo-200 p-8 shadow-xl rounded-3xl">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white mb-6 mx-auto shadow-md">
               <Search size={32} />
             </div>
-            <h2 className="text-2xl font-semibold text-slate-900 text-center mb-2">Find Your Slip</h2>
+            <h2 className="text-2xl font-black text-slate-900 text-center mb-2">Find Your Slip</h2>
             <p className="text-slate-600 text-center text-sm mb-8">Enter your assigned Roll Number or CNIC without dashes.</p>
             
             <form onSubmit={handleSearch} className="space-y-4">
@@ -81,14 +81,14 @@ export default function RollNumberSlipPage() {
                   placeholder="Roll No (e.g. A-102) or CNIC" 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-slate-300 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 transition-colors text-slate-900 uppercase font-bold text-center tracking-widest"
+                  className="w-full px-4 py-3.5 bg-white border-2 border-indigo-200 rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20 transition-colors text-slate-900 uppercase font-bold text-center tracking-widest"
                   required
                 />
               </div>
               <button 
                 type="submit" 
                 disabled={loading}
-                className="w-full py-3 bg-blue-700 hover:bg-blue-800 text-white font-black transition-colors disabled:opacity-70 flex justify-center items-center gap-2 uppercase tracking-widest text-sm rounded-sm"
+                className="w-full py-3.5 bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white font-black transition-all disabled:opacity-70 flex justify-center items-center gap-2 uppercase tracking-widest text-sm rounded-xl shadow-lg"
               >
                 {loading ? 'Searching...' : 'Search Record'}
               </button>

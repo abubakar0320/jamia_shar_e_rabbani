@@ -524,49 +524,49 @@ export default function FemaleTeachersClient() {
 
   return (
     <div
-      className="flex flex-col min-h-screen bg-slate-50/40 font-urdu selection:bg-emerald-100 selection:text-emerald-900"
+      className="flex flex-col min-h-screen bg-gradient-to-b from-rose-50/70 via-purple-50/40 to-amber-50/60 font-urdu selection:bg-rose-100 selection:text-rose-900"
       dir="rtl"
     >
       <Header />
 
       <main className="flex-1 bg-transparent text-slate-900">
-        {/* --- 1. HERO SECTION --- */}
-        <section className="relative pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 border-b border-slate-200 bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-900 text-white overflow-hidden text-right">
-          <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* --- 1. HERO SECTION (Deep Burgundy, Rose & Plum) --- */}
+        <section className="relative pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 border-b-4 border-amber-400 bg-gradient-to-br from-rose-950 via-purple-900 to-fuchsia-950 text-white overflow-hidden text-right">
+          <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-pink-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-emerald-300/80 mb-5">
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-rose-200 mb-5">
               <Link href="/" prefetch={false} className="hover:text-amber-300 transition-colors">
                 ہوم
               </Link>
               <ChevronLeft size={14} />
-              <span className="text-amber-400 font-bold">معلمات (شعبہ بنات)</span>
+              <span className="text-amber-300 font-bold">معلمات (شعبہ بنات)</span>
             </div>
 
             <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-800/60 border border-emerald-400/30 text-amber-300 text-xs sm:text-sm font-bold mb-3 sm:mb-4 shadow-sm">
-                <Sparkles size={14} className="text-amber-400 shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 text-xs sm:text-sm font-bold mb-3 sm:mb-4 shadow-sm">
+                <Sparkles size={14} className="text-amber-300 shrink-0" />
                 <span>شعبہ بنات — جامعہ شیرِ ربانی مانانوالہ (Female Teachers &amp; Wing Leadership)</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white leading-[1.7] mb-3 sm:mb-4">
-                معلمات و انتظامی قیادت <span className="text-amber-400">(شعبہ بنات)</span>
+                معلمات و انتظامی قیادت <span className="text-amber-300">(شعبہ بنات)</span>
               </h1>
 
-              <p className="text-xs sm:text-base md:text-lg text-emerald-100/90 leading-[2.1] max-w-3xl mb-6">
+              <p className="text-xs sm:text-base md:text-lg text-rose-100/95 leading-[2.1] max-w-3xl mb-6">
                 جامعہ شیرِ ربانی مانانوالہ کے شعبہ بنات میں طالبات کی دینی تعلیم، قرآن و سنت کی فہم اور پاکیزہ اخلاقی تربیت کے لیے مامور پرنسپل، نظماء اور معزز معلمات کا تعارف۔
               </p>
 
               {/* Quick Stats Badges */}
-              <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/10">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 text-xs sm:text-sm text-slate-200 border border-white/15">
-                  <ShieldCheck size={14} className="text-amber-400" />
+              <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-white/15">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400/20 text-xs sm:text-sm text-amber-100 border border-amber-300/40">
+                  <ShieldCheck size={14} className="text-amber-300" />
                   <span>۱۳ معلمات و انتظامی قیادت</span>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 text-xs sm:text-sm text-slate-200 border border-white/15">
-                  <Building2 size={14} className="text-emerald-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-pink-400/20 text-xs sm:text-sm text-pink-100 border border-pink-300/40">
+                  <Building2 size={14} className="text-pink-300" />
                   <span>شعبہ بنات — جامعہ شیرِ ربانی</span>
                 </div>
               </div>
@@ -575,7 +575,7 @@ export default function FemaleTeachersClient() {
         </section>
 
         {/* --- 2. STICKY FILTER BAR --- */}
-        <section className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <section className="bg-gradient-to-r from-rose-50 via-white to-purple-50 border-b border-rose-200 sticky top-0 z-30 shadow-sm">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
             <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
               <button
@@ -583,8 +583,8 @@ export default function FemaleTeachersClient() {
                 onClick={() => setSelectedTier('all')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'all'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-purple-600 to-rose-600 text-white shadow-md'
+                    : 'bg-white border border-purple-200 hover:bg-purple-50 text-purple-900'
                 }`}
               >
                 <Layers size={15} />
@@ -596,8 +596,8 @@ export default function FemaleTeachersClient() {
                 onClick={() => setSelectedTier('principal')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'principal'
-                    ? 'bg-amber-700 text-white shadow-md shadow-amber-700/20'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md'
+                    : 'bg-white border border-amber-200 hover:bg-amber-50 text-amber-900'
                 }`}
               >
                 <Crown size={15} />
@@ -609,8 +609,8 @@ export default function FemaleTeachersClient() {
                 onClick={() => setSelectedTier('nazim')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'nazim'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
+                    : 'bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-900'
                 }`}
               >
                 <ShieldCheck size={15} />
@@ -622,8 +622,8 @@ export default function FemaleTeachersClient() {
                 onClick={() => setSelectedTier('teachers')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'teachers'
-                    ? 'bg-rose-700 text-white shadow-md shadow-rose-700/20'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-md'
+                    : 'bg-white border border-rose-200 hover:bg-rose-50 text-rose-900'
                 }`}
               >
                 <BookOpen size={15} />

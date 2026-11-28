@@ -215,28 +215,28 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       </div>
 
       {/* 2. ARTICLE HEADER SECTION */}
-      <header className="bg-white border-b border-slate-200 pt-8 pb-10 px-4 sm:px-6">
+      <header className="bg-gradient-to-br from-indigo-950 via-teal-900 to-purple-950 text-white border-b-4 border-amber-400 pt-10 pb-12 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           {/* Category & Status Badges */}
           <div className="flex flex-wrap items-center gap-2.5 mb-5">
-            <span className="px-3.5 py-1 rounded-full bg-emerald-800 text-white text-xs font-bold shadow-xs">
+            <span className="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-xs font-black shadow-xs">
               {article.categoryTitle}
             </span>
             <span className={`px-3 py-1 rounded-full text-xs font-black shadow-xs ${
               fullContent 
-                ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' 
-                : 'bg-amber-400 text-slate-900'
+                ? 'bg-emerald-500/30 text-emerald-100 border border-emerald-400/50' 
+                : 'bg-fuchsia-500/30 text-fuchsia-100 border border-fuchsia-400/50'
             }`}>
               {fullContent ? fullContent.scholarlyStatus : article.status}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
-              <Clock size={13} className="text-emerald-700" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-cyan-200 border border-white/15 text-xs font-bold">
+              <Clock size={13} className="text-amber-300" />
               <span>مطالعہ: {fullContent ? fullContent.readingTime : article.readTime}</span>
             </span>
           </div>
 
           {/* Main Title */}
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-[1.8] sm:leading-[1.9] md:leading-[2.0] mb-6">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white leading-[1.8] sm:leading-[1.9] md:leading-[2.0] mb-6">
             {article.title}
           </h1>
 
@@ -244,9 +244,9 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           <ArticleAuthorCard className="mb-6" />
 
           {/* Publishing & Academic Attribution Metadata */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 font-bold">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-white/15 text-xs sm:text-sm text-cyan-100 font-bold">
             <div className="flex items-center gap-2">
-              <div className="relative w-6 h-6 rounded-full overflow-hidden border border-emerald-600/40 shrink-0 bg-slate-200">
+              <div className="relative w-6 h-6 rounded-full overflow-hidden border border-amber-400/60 shrink-0 bg-slate-200">
                 <Image 
                   src="/abubakar-latest.jpeg" 
                   alt={OFFICIAL_AUTHOR.name} 
@@ -259,17 +259,17 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             </div>
             <span>•</span>
             <div className="flex items-center gap-2">
-              <Building2 size={16} className="text-emerald-700" />
+              <Building2 size={16} className="text-amber-300" />
               <span>جامعہ شیرِ ربانی مانانوالہ، ضلع شیخوپورہ</span>
             </div>
             <span>•</span>
             <div className="flex items-center gap-2">
-              <FileText size={16} className="text-emerald-700" />
+              <FileText size={16} className="text-emerald-300" />
               <span>شعبہ تصنیف و تحقیق</span>
             </div>
             <span>•</span>
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-amber-500" />
+              <Sparkles size={16} className="text-amber-400" />
               <span>مستند علمی و فکری سلسلہ</span>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         
         {/* Featured Image */}
-        <div className="relative h-72 sm:h-96 md:h-[420px] w-full rounded-2xl overflow-hidden shadow-lg border border-slate-200/90 mb-10 bg-slate-100">
+        <div className="relative h-72 sm:h-96 md:h-[420px] w-full rounded-2xl overflow-hidden shadow-lg border-2 border-indigo-200 mb-10 bg-slate-100">
           <Image
             src={article.image}
             alt={fullContent?.imageAlt || article.imageAlt || article.title}
@@ -291,15 +291,15 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
-          <div className="absolute bottom-4 right-4 bg-slate-900/80 backdrop-blur-xs text-white px-3.5 py-1.5 rounded-lg text-xs font-bold">
+          <div className="absolute bottom-4 right-4 bg-gradient-to-r from-indigo-900/90 to-purple-900/90 backdrop-blur-xs text-white px-3.5 py-1.5 rounded-lg text-xs font-bold border border-white/20">
             {article.categoryTitle} • جامعہ شیرِ ربانی
           </div>
         </div>
 
         {/* Short Executive Summary Callout */}
-        <div className="bg-emerald-50/80 border-r-4 border-emerald-700 rounded-2xl p-6 mb-12 shadow-xs">
-          <div className="flex items-center gap-2 text-emerald-950 font-bold text-base mb-2">
-            <Bookmark size={20} className="text-emerald-700" />
+        <div className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-rose-50/60 border-r-4 border-amber-500 border-2 border-amber-200 rounded-2xl p-6 mb-12 shadow-xs">
+          <div className="flex items-center gap-2 text-amber-950 font-bold text-base mb-2">
+            <Bookmark size={20} className="text-amber-600" />
             <span>خلاصۂ مضمون و موضوعِ بحث:</span>
           </div>
           <p className="text-slate-800 text-base sm:text-lg leading-[2.3]">

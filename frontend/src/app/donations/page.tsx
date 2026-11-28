@@ -81,14 +81,7 @@ export default function Donations() {
       <main className="flex-1 bg-white font-urdu text-slate-900">
         
         {/* --- HERO SECTION --- */}
-        <section 
-          style={{ 
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)), url('/ahmad.webp')", 
-            backgroundSize: "cover", 
-            backgroundPosition: "center" 
-          }} 
-          className="relative pt-24 pb-20 bg-white border-b border-slate-100 text-right"
-        >
+        <section className="relative pt-24 pb-20 bg-gradient-to-br from-emerald-950 via-teal-900 to-amber-950 text-white border-b-4 border-amber-400 text-right">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -96,23 +89,23 @@ export default function Donations() {
               transition={{ duration: 0.5 }}
               className="max-w-4xl mx-auto"
             >
-              <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/80 px-4 py-2 rounded-full text-emerald-800 text-xs sm:text-sm font-bold mb-6 shadow-sm">
-                <Heart className="w-4 h-4 text-emerald-600 fill-emerald-600" />
+              <div className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/50 px-4 py-2 rounded-full text-amber-300 text-xs sm:text-sm font-bold mb-6 shadow-sm">
+                <Heart className="w-4 h-4 text-rose-400 fill-rose-400" />
                 <span>صدقہ و خیرات • آخرت کے لیے بہترین سرمایہ کاری</span>
               </div>
               
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6 leading-[1.9] md:leading-[2.1]">
-                دینی علوم کی ترویج اور <span className="text-emerald-700">طلبہ کی کفالت</span> میں حصہ لیں
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-[1.9] md:leading-[2.1]">
+                دینی علوم کی ترویج اور <span className="text-amber-300 underline decoration-amber-400/50 underline-offset-8">طلبہ کی کفالت</span> میں حصہ لیں
               </h1>
               
-              <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-10 leading-[2.2] md:leading-[2.4]">
+              <p className="text-base sm:text-lg md:text-xl text-emerald-100/90 max-w-3xl mx-auto mb-10 leading-[2.2] md:leading-[2.4]">
                 آپ کے عطیات اور زکوٰۃ سے جامعہ شیرِ ربانی میں زیرِ تعلیم سینکڑوں مستحق طلبہ و طالبات کو ۱۰۰٪ مفت تعلیم، ہاسٹل، طعام اور کتب کی سہولیات باوقار انداز میں فراہم کی جاتی ہیں۔
               </p>
               
               <div className="flex flex-wrap justify-center gap-4">
                 <Link 
                   href="#bank-details" 
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold rounded-xl shadow-lg shadow-emerald-700/25 transition-all transform hover:-translate-y-0.5 text-base"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black rounded-xl shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5 text-base"
                 >
                   <Landmark size={18} />
                   <span>بینک اکاؤنٹ کی تفصیلات دیکھیں</span>
@@ -120,9 +113,9 @@ export default function Donations() {
 
                 <Link 
                   href="/contact" 
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-white border border-slate-300 text-slate-700 hover:border-emerald-700 hover:text-emerald-700 font-bold rounded-xl shadow-sm transition-all text-base"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold rounded-xl shadow-md border border-rose-400/40 transition-all text-base"
                 >
-                  <Heart size={18} className="text-emerald-600" />
+                  <Heart size={18} className="text-amber-200" />
                   <span>شعبہ عطیات سے رابطہ</span>
                 </Link>
               </div>
@@ -131,10 +124,10 @@ export default function Donations() {
         </section>
 
         {/* --- DONATION GRID --- */}
-        <section className="py-20 bg-slate-50/50 border-b border-slate-100">
+        <section className="py-20 bg-gradient-to-b from-amber-50/50 via-white to-teal-50/40 border-b border-amber-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-xs md:text-sm font-semibold tracking-wide inline-block mb-3 px-3.5 py-1 rounded-md text-emerald-800 bg-emerald-50 border border-emerald-200">
+              <span className="text-xs md:text-sm font-semibold tracking-wide inline-block mb-3 px-3.5 py-1 rounded-md text-amber-900 bg-amber-100 border border-amber-300">
                 عطیات کے مختلف شعبہ جات
               </span>
               <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 leading-[1.9] md:leading-[2.1]">
@@ -146,7 +139,14 @@ export default function Donations() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-              {donationCategories.map((item, i) => (
+              {donationCategories.map((item, i) => {
+                const dTheme = [
+                  { strip: 'bg-gradient-to-r from-emerald-500 to-teal-500', card: 'bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-2 border-emerald-200 hover:border-emerald-400', title: 'group-hover:text-emerald-700', link: 'text-emerald-700', icon: 'text-emerald-600' },
+                  { strip: 'bg-gradient-to-r from-amber-500 to-orange-500', card: 'bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400', title: 'group-hover:text-amber-700', link: 'text-amber-800', icon: 'text-amber-600' },
+                  { strip: 'bg-gradient-to-r from-indigo-500 to-blue-500', card: 'bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 border-2 border-indigo-200 hover:border-indigo-400', title: 'group-hover:text-indigo-700', link: 'text-indigo-700', icon: 'text-indigo-600' },
+                  { strip: 'bg-gradient-to-r from-rose-500 to-pink-500', card: 'bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 border-2 border-rose-200 hover:border-rose-400', title: 'group-hover:text-rose-700', link: 'text-rose-700', icon: 'text-rose-600' },
+                ][i % 4];
+                return (
                 <motion.div 
                   key={i}
                   initial={{ opacity: 0, y: 20 }}
@@ -156,8 +156,9 @@ export default function Donations() {
                 >
                   <Link 
                     href={item.link} 
-                    className="flex flex-col group cursor-pointer bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 h-full rounded-2xl overflow-hidden text-right"
+                    className={`flex flex-col group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 h-full rounded-2xl overflow-hidden text-right ${dTheme.card}`}
                   >
+                    <div className={`h-2 w-full ${dTheme.strip}`} />
                     <div className="aspect-[4/3] relative bg-slate-100 overflow-hidden">
                       <OptimizedImage 
                         src={item.img} 
@@ -171,7 +172,7 @@ export default function Donations() {
                     </div>
 
                     <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3 leading-[2.2] group-hover:text-emerald-700 transition-colors">
+                      <h3 className={`text-lg md:text-xl font-black text-slate-900 mb-3 leading-[2.2] ${dTheme.title} transition-colors`}>
                         {item.title}
                       </h3>
 
@@ -179,20 +180,21 @@ export default function Donations() {
                         {item.desc}
                       </p>
 
-                      <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span className="font-bold text-xs md:text-sm text-emerald-700 flex items-center gap-1 group-hover:underline">
+                      <div className="mt-auto pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span className={`font-bold text-xs md:text-sm ${dTheme.link} flex items-center gap-1 group-hover:underline`}>
                           <span>{item.btnText}</span>
                           <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                         </span>
 
-                        <div className="text-slate-400 group-hover:text-emerald-600 transition-colors">
+                        <div className={dTheme.icon}>
                           <Heart className="w-4 h-4" />
                         </div>
                       </div>
                     </div>
                   </Link>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

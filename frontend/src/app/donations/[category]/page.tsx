@@ -147,22 +147,30 @@ export default function DonationPortal() {
         <div className="max-w-5xl mx-auto">
           
           {/* Header Title Section */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12 text-center">
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-4 py-1.5 rounded-full text-emerald-800 text-xs sm:text-sm font-bold mb-4 shadow-sm">
-              <Heart className="w-4 h-4 text-emerald-600 fill-emerald-600" />
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12 text-center bg-gradient-to-br from-emerald-950 via-teal-900 to-indigo-950 text-white p-8 sm:p-12 rounded-3xl border-b-4 border-amber-400 shadow-xl">
+            <div className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/50 px-4 py-1.5 rounded-full text-amber-300 text-xs sm:text-sm font-bold mb-4 shadow-sm">
+              <Heart className="w-4 h-4 text-rose-400 fill-rose-400" />
               <span>{info.badge}</span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-5 leading-[1.9] md:leading-[2.1]">
+            <h1 className="text-3xl md:text-5xl font-black text-white mb-5 leading-[1.9] md:leading-[2.1]">
               {info.title}
             </h1>
 
             <div className="flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm font-bold">
-              {info.features.map((f, i) => (
-                <span key={i} className="bg-white border border-emerald-200/90 text-emerald-800 px-3.5 py-1.5 rounded-xl shadow-xs">
+              {info.features.map((f, i) => {
+                const fChip = [
+                  'bg-emerald-500/25 border border-emerald-400/40 text-emerald-100',
+                  'bg-amber-500/25 border border-amber-400/40 text-amber-100',
+                  'bg-cyan-500/25 border border-cyan-400/40 text-cyan-100',
+                  'bg-purple-500/25 border border-purple-400/40 text-purple-100',
+                ][i % 4];
+                return (
+                <span key={i} className={`${fChip} px-3.5 py-1.5 rounded-xl shadow-xs`}>
                   {f}
                 </span>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
 

@@ -97,22 +97,22 @@ https://jamiashererabbani.com/admissions/status?q=${result.applicationNo}`;
     <main className="flex-1 min-h-screen bg-slate-50 font-urdu pb-20" dir="rtl">
       
       {/* Hero Search Section */}
-      <section className="bg-gradient-to-b from-emerald-900 to-teal-950 text-white pt-24 pb-16 px-4">
+      <section className="bg-gradient-to-br from-indigo-950 via-purple-900 to-teal-950 text-white pt-24 pb-16 px-4 border-b-4 border-amber-400">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <span className="inline-block px-5 py-1.5 bg-emerald-500/20 border border-emerald-400/30 rounded-full text-xs font-bold uppercase tracking-wider text-emerald-200 leading-[2.0]">
+          <span className="inline-block px-5 py-1.5 bg-amber-500/20 border border-amber-400/40 rounded-full text-xs font-bold uppercase tracking-wider text-amber-300 leading-[2.0]">
             طلبہ تصدیق و آن لائن ٹریکنگ پورٹل
           </span>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[2.1]">
             درخواستِ داخلہ کا لائیو اسٹیٹس
           </h1>
-          <p className="text-emerald-100/80 text-base md:text-lg max-w-xl mx-auto leading-[2.2]">
+          <p className="text-purple-100/90 text-base md:text-lg max-w-xl mx-auto leading-[2.2]">
             درخواست نمبر، چالان نمبر، یا قومی شناختی کارڈ نمبر درج کر کے اپنے داخلے یا فیس کا لائیو اسٹیٹس معلوم کریں۔
           </p>
 
           {/* Search Box */}
-          <form onSubmit={handleSubmit} className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2 p-2 bg-white rounded-2xl md:rounded-full shadow-2xl text-slate-800 border border-white/20">
+          <form onSubmit={handleSubmit} className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2 p-2 bg-white rounded-2xl md:rounded-full shadow-2xl text-slate-800 border-2 border-amber-300">
             <div className="relative flex-1 flex items-center px-4">
-              <Search size={20} className="text-slate-400 shrink-0" />
+              <Search size={20} className="text-indigo-500 shrink-0" />
               <input 
                 type="text" 
                 value={query}
@@ -125,7 +125,7 @@ https://jamiashererabbani.com/admissions/status?q=${result.applicationNo}`;
             <button 
               type="submit"
               disabled={loading}
-              className="py-3.5 px-8 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl sm:rounded-full font-bold text-sm tracking-wide transition-all shadow-md shadow-emerald-700/20 flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 leading-[2.0]"
+              className="py-3.5 px-8 bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white rounded-xl sm:rounded-full font-bold text-sm tracking-wide transition-all shadow-md shadow-indigo-700/20 flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 leading-[2.0]"
             >
               {loading ? (
                 <>

@@ -75,9 +75,17 @@ const Header = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm font-sans print:hidden" dir="rtl">
+    <header className="sticky top-0 z-50 bg-white shadow-md font-sans print:hidden" dir="rtl">
+      {/* Vibrant Multi-Color Jewel Ribbon */}
+      <div
+        className="h-1.5 w-full"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #10b981, #0ea5e9, #8b5cf6, #f59e0b, #f43f5e)',
+        }}
+      />
       {/* 1. TOP HEADER: Logo & Name with National / Affiliation Logos - Single clean horizontal line, NEVER wraps */}
-      <div className="bg-white border-b border-slate-100 py-2 sm:py-2.5">
+      <div className="bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/80 border-b border-slate-200/80 py-2 sm:py-2.5">
         <div className="max-w-[1600px] mx-auto px-3 sm:px-6 md:px-8 flex items-center justify-between gap-2 sm:gap-4 flex-nowrap">
           
           {/* Main Institution Logo & Name (Always on RIGHT in RTL) */}
@@ -137,14 +145,14 @@ const Header = () => {
       </div>
 
       {/* 2. NAVBAR: Dedicated bar containing Mobile Sidebar Toggle + ALL options / menu items */}
-      <nav className="bg-emerald-800 text-white shadow-md border-t border-emerald-700/60" dir="rtl">
+      <nav className="bg-gradient-to-r from-emerald-900 via-teal-800 to-indigo-900 text-white shadow-md border-t border-white/10" dir="rtl">
         <div className="max-w-[1600px] mx-auto px-2 sm:px-4 md:px-8">
           <div className="flex items-center justify-between h-12 gap-2">
             
             {/* Mobile Sidebar / Hamburger Toggle Button - Placed directly in the options line */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="xl:hidden flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-900/90 hover:bg-emerald-950 text-white rounded-md text-xs font-bold font-urdu flex-shrink-0 border border-emerald-600/60 shadow-xs transition-colors"
+              className="xl:hidden flex items-center gap-1.5 px-2.5 py-1.5 bg-white/15 hover:bg-white/25 text-white rounded-md text-xs font-bold font-urdu flex-shrink-0 border border-white/20 shadow-xs transition-colors"
               aria-label="مینو کھولیں"
             >
               {isOpen ? <X size={18} className="text-amber-300" /> : <Menu size={18} className="text-amber-300" />}
@@ -162,8 +170,8 @@ const Header = () => {
                     prefetch={false}
                     className={`group relative px-2.5 sm:px-3 pt-1 pb-1.5 flex flex-col items-center justify-center text-[13px] md:text-[14px] font-bold tracking-normal rounded-md transition-all whitespace-nowrap flex-shrink-0 font-urdu ${
                       isActive
-                        ? 'bg-emerald-950/70 text-white'
-                        : 'text-emerald-50 hover:text-white hover:bg-emerald-700/50'
+                        ? 'bg-slate-950/60 text-white shadow-xs'
+                        : 'text-white/95 hover:text-white hover:bg-white/15'
                     }`}
                   >
                     <span className="leading-tight pb-1">{item.label}</span>
@@ -182,18 +190,18 @@ const Header = () => {
               <Link
                 href="/admissions"
                 prefetch={false}
-                className="md:hidden flex-shrink-0 ml-1 px-3.5 py-1 bg-amber-400 hover:bg-amber-300 text-slate-900 text-[12px] font-bold rounded-full shadow-xs whitespace-nowrap font-urdu"
+                className="md:hidden flex-shrink-0 ml-1 px-3.5 py-1 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-[12px] font-bold rounded-full shadow-xs whitespace-nowrap font-urdu"
               >
                 آن لائن داخلہ
               </Link>
             </div>
 
             {/* Desktop / Tablet Right CTA: Apply Now */}
-            <div className="flex-shrink-0 ml-3 pl-3 border-l border-emerald-700/70 hidden md:flex items-center">
+            <div className="flex-shrink-0 ml-3 pl-3 border-l border-white/20 hidden md:flex items-center">
               <Link
                 href="/admissions"
                 prefetch={false}
-                className="px-4 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 text-[13px] font-bold rounded-full shadow-sm hover:shadow transition-all whitespace-nowrap font-urdu"
+                className="px-4 py-1.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-[13px] font-bold rounded-full shadow-sm hover:shadow transition-all whitespace-nowrap font-urdu"
               >
                 آن لائن داخلہ
               </Link>

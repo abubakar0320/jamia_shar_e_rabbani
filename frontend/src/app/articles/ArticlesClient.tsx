@@ -66,8 +66,8 @@ export default function ArticlesClient() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-urdu" dir="rtl">
       
-      {/* 1. HERO SECTION: Islamic Inspired, Elegant Light Palette */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-900 via-emerald-800 to-emerald-900 text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-400">
+      {/* 1. HERO SECTION: Islamic Inspired, Jewel Tone Palette */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-950 via-emerald-900 to-cyan-950 text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-400">
         {/* Subtle Geometric Background Overlay */}
         <div 
           className="absolute inset-0 opacity-10 pointer-events-none"
@@ -79,11 +79,11 @@ export default function ArticlesClient() {
         />
         
         {/* Decorative Top Arch Accent */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-24 bg-gradient-to-b from-emerald-700/40 to-transparent blur-2xl pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-24 bg-gradient-to-b from-cyan-500/30 to-transparent blur-2xl pointer-events-none" />
 
         <div className="relative max-w-5xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-600/60 text-amber-300 text-sm font-bold shadow-inner mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-950/70 border border-cyan-500/50 text-amber-300 text-sm font-bold shadow-inner mb-6">
             <Sparkles size={16} className="text-amber-400" />
             <span>جامعہ شیرِ ربانی کا علمی و تحقیقی اشاعتی مرکز</span>
           </div>
@@ -94,24 +94,22 @@ export default function ArticlesClient() {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg sm:text-xl md:text-2xl text-emerald-100 max-w-3xl mx-auto font-normal leading-[2.1] mb-8">
+          <p className="text-lg sm:text-xl md:text-2xl text-cyan-100 max-w-3xl mx-auto font-normal leading-[2.1] mb-8">
             قرآن و سنت کی روشنی میں علم، تحقیق، اصلاح اور رہنمائی کا ایک علمی پلیٹ فارم۔
           </p>
 
           {/* Key Stats Counter */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 border-t border-emerald-700/60 max-w-2xl mx-auto text-emerald-100 text-sm sm:text-base">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 border-t border-teal-700/60 max-w-2xl mx-auto text-cyan-100 text-sm sm:text-base">
+            <div className="flex items-center gap-2 bg-amber-500/20 border border-amber-400/30 px-3.5 py-1.5 rounded-xl">
               <BookOpen size={18} className="text-amber-300" />
               <span>۲۰ مستند علمی موضوعات</span>
             </div>
-            <div className="hidden sm:block text-emerald-500">•</div>
-            <div className="flex items-center gap-2">
-              <Layers size={18} className="text-amber-300" />
+            <div className="flex items-center gap-2 bg-purple-500/20 border border-purple-400/30 px-3.5 py-1.5 rounded-xl">
+              <Layers size={18} className="text-purple-300" />
               <span>۸ بنیادی علمی شعبہ جات</span>
             </div>
-            <div className="hidden sm:block text-emerald-500">•</div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-amber-300" />
+            <div className="flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 px-3.5 py-1.5 rounded-xl">
+              <CheckCircle2 size={18} className="text-emerald-300" />
               <span>اہلسنت و الجماعت کا معتدل منہج</span>
             </div>
           </div>
@@ -120,7 +118,7 @@ export default function ArticlesClient() {
 
       {/* 2. SEARCH & FILTER SECTION */}
       <section className="relative -mt-8 max-w-5xl mx-auto px-4 sm:px-6 z-20">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-4 sm:p-6 backdrop-blur-sm">
+        <div className="bg-gradient-to-r from-teal-50/90 via-white to-indigo-50/90 rounded-2xl shadow-xl border-2 border-teal-200 p-4 sm:p-6 backdrop-blur-sm">
           {/* Search Bar */}
           <div className="relative">
             <input
@@ -128,9 +126,9 @@ export default function ArticlesClient() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="اپنا مطلوبہ مضمون تلاش کریں۔۔۔"
-              className="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-xl border-2 border-emerald-100 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none text-base sm:text-lg text-slate-800 placeholder-slate-400 transition-all font-urdu leading-normal shadow-xs"
+              className="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-xl border-2 border-teal-200 focus:border-teal-600 focus:ring-4 focus:ring-teal-500/15 outline-none text-base sm:text-lg text-slate-800 placeholder-slate-400 transition-all font-urdu leading-normal shadow-xs bg-white"
             />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-700 pointer-events-none">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-teal-700 pointer-events-none">
               <Search size={22} />
             </div>
             {searchQuery && (
@@ -145,9 +143,9 @@ export default function ArticlesClient() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="mt-5 pt-4 border-t border-slate-100">
-            <div className="flex items-center gap-2 mb-3 text-slate-600 text-sm font-bold">
-              <Filter size={16} className="text-emerald-700" />
+          <div className="mt-5 pt-4 border-t border-teal-100">
+            <div className="flex items-center gap-2 mb-3 text-slate-700 text-sm font-bold">
+              <Filter size={16} className="text-indigo-700" />
               <span>مضامین کی کیٹیگری منتخب کریں:</span>
             </div>
             
@@ -157,35 +155,43 @@ export default function ArticlesClient() {
                 onClick={() => setSelectedCategory('all')}
                 className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
                   selectedCategory === 'all'
-                    ? 'bg-emerald-800 text-white shadow-md shadow-emerald-900/20 scale-[1.02]'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-teal-700 to-emerald-700 text-white shadow-md shadow-teal-900/20 scale-[1.02]'
+                    : 'bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200'
                 }`}
               >
                 <span>تمام مضامین</span>
                 <span className={`px-2 py-0.5 rounded-full text-xs ${
-                  selectedCategory === 'all' ? 'bg-emerald-950 text-amber-300' : 'bg-slate-200 text-slate-600'
+                  selectedCategory === 'all' ? 'bg-teal-950 text-amber-300' : 'bg-white text-teal-800'
                 }`}>
                   {ARTICLES.length}
                 </span>
               </button>
 
               {/* Individual Category Pills */}
-              {ARTICLE_CATEGORIES.map((cat) => {
+              {ARTICLE_CATEGORIES.map((cat, idx) => {
                 const count = ARTICLES.filter((a) => a.categoryId === cat.id).length;
                 const isSelected = selectedCategory === cat.id;
+                const pillTheme = [
+                  { active: 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md', inactive: 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200' },
+                  { active: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-md', inactive: 'bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200' },
+                  { active: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md', inactive: 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200' },
+                  { active: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md', inactive: 'bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200' },
+                  { active: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md', inactive: 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' },
+                  { active: 'bg-gradient-to-r from-sky-600 to-cyan-600 text-white shadow-md', inactive: 'bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200' },
+                ][idx % 6];
                 return (
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
                       isSelected
-                        ? 'bg-emerald-800 text-white shadow-md shadow-emerald-900/20 scale-[1.02]'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                        ? `${pillTheme.active} scale-[1.02]`
+                        : pillTheme.inactive
                     }`}
                   >
                     <span>{cat.title}</span>
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
-                      isSelected ? 'bg-emerald-950 text-amber-300' : 'bg-slate-200 text-slate-600'
+                      isSelected ? 'bg-black/25 text-amber-300' : 'bg-white/80 text-slate-700'
                     }`}>
                       {count}
                     </span>
@@ -378,20 +384,30 @@ export default function ArticlesClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {ARTICLE_CATEGORIES.map((cat) => {
+            {ARTICLE_CATEGORIES.map((cat, idx) => {
               const catArticles = ARTICLES.filter((a) => a.categoryId === cat.id);
+              const catTheme = [
+                'bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-2 border-emerald-200 hover:border-emerald-400',
+                'bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 border-2 border-indigo-200 hover:border-indigo-400',
+                'bg-gradient-to-br from-purple-50/90 via-white to-fuchsia-50/70 border-2 border-purple-200 hover:border-purple-400',
+                'bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400',
+                'bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 border-2 border-rose-200 hover:border-rose-400',
+                'bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border-2 border-sky-200 hover:border-sky-400',
+                'bg-gradient-to-br from-violet-50/90 via-white to-purple-50/70 border-2 border-violet-200 hover:border-violet-400',
+                'bg-gradient-to-br from-teal-50/90 via-white to-emerald-50/70 border-2 border-teal-200 hover:border-teal-400',
+              ][idx % 8];
               return (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-emerald-500 transition-all text-right group flex flex-col justify-between"
+                  className={`rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all text-right group flex flex-col justify-between ${catTheme}`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${cat.badgeColor}`}>
                         {cat.title}
                       </span>
-                      <span className="text-xs text-slate-400 group-hover:text-emerald-700 font-bold transition-colors">
+                      <span className="text-xs text-slate-500 group-hover:text-emerald-700 font-bold transition-colors">
                         {catArticles.length} مضامین
                       </span>
                     </div>
@@ -403,7 +419,7 @@ export default function ArticlesClient() {
                     </p>
                   </div>
                   
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-emerald-800 font-bold">
+                  <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-emerald-800 font-bold">
                     <span>مضامین دیکھیں</span>
                     <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
                   </div>
@@ -464,11 +480,21 @@ export default function ArticlesClient() {
         ) : (
           /* Grid of 20 Articles */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredArticles.map((article) => (
+            {filteredArticles.map((article, idx) => {
+              const artTheme = [
+                { strip: 'bg-gradient-to-r from-indigo-500 to-blue-500', card: 'bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 border-2 border-indigo-200 hover:border-indigo-400', badge: 'bg-gradient-to-r from-indigo-600 to-blue-600', btn: 'bg-indigo-100 text-indigo-800 group-hover:bg-indigo-700 group-hover:text-white' },
+                { strip: 'bg-gradient-to-r from-emerald-500 to-teal-500', card: 'bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-2 border-emerald-200 hover:border-emerald-400', badge: 'bg-gradient-to-r from-emerald-600 to-teal-600', btn: 'bg-emerald-100 text-emerald-800 group-hover:bg-emerald-700 group-hover:text-white' },
+                { strip: 'bg-gradient-to-r from-purple-500 to-fuchsia-500', card: 'bg-gradient-to-br from-purple-50/90 via-white to-fuchsia-50/70 border-2 border-purple-200 hover:border-purple-400', badge: 'bg-gradient-to-r from-purple-600 to-fuchsia-600', btn: 'bg-purple-100 text-purple-800 group-hover:bg-purple-700 group-hover:text-white' },
+                { strip: 'bg-gradient-to-r from-amber-500 to-orange-500', card: 'bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400', badge: 'bg-gradient-to-r from-amber-600 to-orange-600', btn: 'bg-amber-100 text-amber-900 group-hover:bg-amber-700 group-hover:text-white' },
+                { strip: 'bg-gradient-to-r from-rose-500 to-pink-500', card: 'bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 border-2 border-rose-200 hover:border-rose-400', badge: 'bg-gradient-to-r from-rose-600 to-pink-600', btn: 'bg-rose-100 text-rose-800 group-hover:bg-rose-700 group-hover:text-white' },
+                { strip: 'bg-gradient-to-r from-teal-500 to-cyan-500', card: 'bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/70 border-2 border-teal-200 hover:border-teal-400', badge: 'bg-gradient-to-r from-teal-600 to-cyan-600', btn: 'bg-teal-100 text-teal-800 group-hover:bg-teal-700 group-hover:text-white' },
+              ][idx % 6];
+              return (
               <article
                 key={article.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all duration-300 flex flex-col group"
+                className={`rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group ${artTheme.card}`}
               >
+                <div className={`h-2 w-full ${artTheme.strip}`} />
                 {/* Featured Image */}
                 <div className="relative h-52 w-full overflow-hidden bg-slate-100">
                   <Image
@@ -482,7 +508,7 @@ export default function ArticlesClient() {
                   
                   {/* Category Badge */}
                   <div className="absolute top-3.5 right-3.5">
-                    <span className="px-3 py-1 rounded-full bg-emerald-800/90 text-white text-xs font-bold shadow-md backdrop-blur-xs">
+                    <span className={`px-3 py-1 rounded-full ${artTheme.badge} text-white text-xs font-bold shadow-md`}>
                       {article.categoryTitle}
                     </span>
                   </div>
@@ -505,7 +531,7 @@ export default function ArticlesClient() {
                     </div>
 
                     {/* Article Title */}
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-[2.0] mb-3 group-hover:text-emerald-800 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-[2.0] mb-3 group-hover:text-indigo-800 transition-colors">
                       <Link href={`/articles/${article.slug}`}>
                         {article.title}
                       </Link>
@@ -518,7 +544,7 @@ export default function ArticlesClient() {
                   </div>
 
                   {/* Read Article CTA Button */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-4 border-t border-slate-200/70 flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs text-slate-700 font-bold">
                       <div className="relative w-6 h-6 rounded-full overflow-hidden border border-emerald-600/40 shrink-0 bg-slate-200">
                         <Image 
@@ -533,7 +559,7 @@ export default function ArticlesClient() {
                     </div>
                     <Link
                       href={`/articles/${article.slug}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white text-xs sm:text-sm font-bold transition-all duration-200 group-hover:bg-emerald-800 group-hover:text-white shadow-2xs"
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shadow-2xs ${artTheme.btn}`}
                     >
                       <span>مضمون پڑھیں</span>
                       <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
@@ -541,13 +567,14 @@ export default function ArticlesClient() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
 
       {/* 6. RESEARCH & QUALITY PLEDGE FOOTER BANNER */}
-      <section className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-900 text-white py-12 px-4 sm:px-6 lg:px-8 mt-12 border-t-2 border-amber-400">
+      <section className="bg-gradient-to-r from-indigo-950 via-purple-900 to-teal-950 text-white py-12 px-4 sm:px-6 lg:px-8 mt-12 border-t-4 border-amber-400">
         <div className="max-w-4xl mx-auto text-center">
           <BookOpen size={36} className="text-amber-400 mx-auto mb-3" />
           <h3 className="text-2xl sm:text-3xl font-black text-white leading-[2.0] mb-3">

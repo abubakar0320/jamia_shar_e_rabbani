@@ -64,18 +64,18 @@ export default function DeveloperProfilePage() {
       <div className="min-h-screen bg-slate-50 font-urdu text-slate-800 selection:bg-emerald-800 selection:text-white pb-20 overflow-x-hidden" dir="rtl">
 
         {/* 1. TOP BREADCRUMB & BANNER */}
-        <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-900 text-white border-b-4 border-amber-400 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-purple-950 text-white border-b-4 border-amber-400 py-10 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               {/* Institution Breadcrumb */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600/70 text-amber-300 text-xs font-bold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-900/80 border border-indigo-500/70 text-amber-300 text-xs font-bold shadow-xs">
                 <Building2 size={14} className="text-amber-400" />
                 <span>جامعہ شیرِ ربانی مانانوالہ، ضلع شیخوپورہ • شعبہ انفارمیشن ٹیکنالوجی و کمپیوٹر سروسز</span>
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.8] sm:leading-[1.9]">
                 سسٹم ایڈمنسٹریٹر و چیف ویب ڈویلپر
               </h1>
-              <p className="text-emerald-200 text-sm sm:text-base font-normal leading-[2.1] max-w-2xl">
+              <p className="text-indigo-200 text-sm sm:text-base font-normal leading-[2.1] max-w-2xl">
                 جامعہ شیرِ ربانی کا آفیشل ڈیجیٹل انفراسٹرکچر، آن لائن پورٹلز، مقالہ جات اور مرکزی ڈیٹا سسٹمز کی تکنیکی تیاری اور باقاعدہ انتظام۔
               </p>
             </div>
@@ -89,7 +89,7 @@ export default function DeveloperProfilePage() {
               </Link>
               <Link
                 href="/articles"
-                className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-md"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-md"
               >
                 علمی مضامین دیکھیں
               </Link>
@@ -101,9 +101,9 @@ export default function DeveloperProfilePage() {
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
 
           {/* 3. HERO & OFFICIAL PROFILE CARD */}
-          <section className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xl relative overflow-hidden">
+          <section className="bg-gradient-to-br from-indigo-50/70 via-white to-purple-50/60 rounded-3xl p-6 sm:p-10 border-2 border-indigo-200 shadow-xl relative overflow-hidden">
             {/* Top decorative accent */}
-            <div className="absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-emerald-600 via-amber-400 to-emerald-800" />
+            <div className="absolute top-0 right-0 left-0 h-2.5 bg-gradient-to-r from-emerald-500 via-indigo-500 to-rose-500" />
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12 pt-2">
               
@@ -232,8 +232,8 @@ export default function DeveloperProfilePage() {
           </section>
 
           {/* 4. MAJOR MILESTONE: JAMIA SHER-E-RABBANI WEB ARCHITECTURE */}
-          <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 rounded-3xl p-6 sm:p-10 text-white border-2 border-emerald-700 shadow-xl relative overflow-hidden">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-emerald-800">
+          <section className="bg-gradient-to-br from-indigo-950 via-purple-950 to-teal-950 rounded-3xl p-6 sm:p-10 text-white border-2 border-indigo-500/40 shadow-xl relative overflow-hidden">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/15">
               <div className="space-y-1">
                 <span className="text-amber-400 text-xs font-bold tracking-wider flex items-center gap-2">
                   <Sparkles size={16} /> مرکزی ادارتی کارنامہ و پراجیکٹ
@@ -242,12 +242,12 @@ export default function DeveloperProfilePage() {
                   جامعہ شیرِ ربانی کا مکمل آفیشل ویب پلیٹ فارم
                 </h3>
               </div>
-              <div className="px-4 py-2 rounded-xl bg-emerald-800/80 border border-emerald-600 text-xs font-bold text-amber-300">
+              <div className="px-4 py-2 rounded-xl bg-white/10 border border-amber-400/40 text-xs font-bold text-amber-300">
                 مکمل آرکیٹیکچر، سیکیورٹی اور سافٹ ویئر ڈویلپمنٹ
               </div>
             </div>
 
-            <p className="text-emerald-100 text-sm sm:text-base leading-[2.2] mt-6 max-w-4xl">
+            <p className="text-cyan-100 text-sm sm:text-base leading-[2.2] mt-6 max-w-4xl">
               جامعہ شیرِ ربانی کے لیے ایک مکمل کلاؤڈ بیسڈ، جدید اور تیز رفتار ادارتی ویب پلیٹ فارم تیار کیا گیا ہے جو ہزاروں طلبہ، اساتذہ، محققین اور معاونین کو آن لائن تعلیمی سہولیات فراہم کرتا ہے۔ اس پلیٹ فارم کے نمایاں فیچرز درج ذیل ہیں:
             </p>
 
@@ -257,46 +257,58 @@ export default function DeveloperProfilePage() {
                   title: "۲۰ تحقیقی علمی و فکری مقالات کا پورٹل",
                   category: "علمی و تحقیقی اشاعت",
                   desc: "۸ مختلف زمرہ جات پر مشتمل ۲۰ مفصل علمی مقالے، نوری نستعلیق رسم الخط، قرآنی آیات مع اعراب و ترجمہ، مستند کتب سے احادیث کی تخریج اور مصنف کی تصدیق۔",
-                  icon: FileText
+                  icon: FileText,
+                  card: "bg-emerald-500/20 border-emerald-400/40",
+                  box: "bg-gradient-to-br from-emerald-400 to-teal-500 text-white"
                 },
                 {
                   title: "آن لائن داخلہ اور خودکار بینک فیس چالان",
                   category: "تعلیمی داخلہ و فیس",
                   desc: "مکمل آن لائن داخلہ درخواست فارم، ۳ کاپیوں پر مشتمل خودکار بینک فیس چالان جنریشن، پرنٹ ایبل سلپ اور داخلہ اسٹیٹس کی براہ راست ٹریکنگ۔",
-                  icon: Layout
+                  icon: Layout,
+                  card: "bg-indigo-500/20 border-indigo-400/40",
+                  box: "bg-gradient-to-br from-indigo-400 to-blue-500 text-white"
                 },
                 {
                   title: "وفاق المدارس الاسلامیہ الرضویہ کے سالانہ نتائج",
                   category: "امتحانی نتائج سرچ انجن",
                   desc: "درسِ نظامی، حفظ القرآن اور تجوید کے تمام امتحانی درجات کے سالانہ نتائج کی آن لائن اور فوری تلاش کا تیز رفتار سرچ سسٹم۔",
-                  icon: Award
+                  icon: Award,
+                  card: "bg-amber-500/20 border-amber-400/40",
+                  box: "bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950"
                 },
                 {
                   title: "طلبہ، اسناد اور سسٹم ریکارڈز کی تصدیق",
                   category: "محفوظ تصدیقی نظام",
                   desc: "مرکزی ڈیجیٹل ڈیٹابیس کے ذریعے طلبہ کے کوائف، تعلیمی ریکارڈز اور اسناد کی تصدیق کے لیے جدید ایڈمن سسٹم۔",
-                  icon: ShieldCheck
+                  icon: ShieldCheck,
+                  card: "bg-rose-500/20 border-rose-400/40",
+                  box: "bg-gradient-to-br from-rose-400 to-pink-500 text-white"
                 },
                 {
                   title: "انٹرن شپ مینجمنٹ و سپروائزری رابطہ",
                   category: "طلبہ ٹریننگ پروگرام",
                   desc: "کمپیوٹر سائنس کے طلبہ کے لیے باقاعدہ انٹرن شپ پورٹل، سپروائزر رابطہ، رہنمائی اور پروگرام کی تفصیلات۔",
-                  icon: Briefcase
+                  icon: Briefcase,
+                  card: "bg-purple-500/20 border-purple-400/40",
+                  box: "bg-gradient-to-br from-purple-400 to-fuchsia-500 text-white"
                 },
                 {
                   title: "خودکار روزانہ ڈیٹابیس بیک اپ و سیکیورٹی",
                   category: "کلاؤڈ سیکیورٹی و بیک اپ",
                   desc: "روزانہ کی بنیاد پر ڈیٹا کے خودکار کلاؤڈ بیک اپ روٹیشن، ریٹ لمٹنگ، ڈیٹا تحفظ اور سائبر سیکیورٹی مانیٹرنگ۔",
-                  icon: Database
+                  icon: Database,
+                  card: "bg-cyan-500/20 border-cyan-400/40",
+                  box: "bg-gradient-to-br from-cyan-400 to-sky-500 text-white"
                 }
               ].map((feat, idx) => (
                 <div 
                   key={idx}
-                  className="bg-emerald-900/60 border border-emerald-700/80 rounded-2xl p-5 hover:bg-emerald-900/90 transition-colors flex flex-col justify-between"
+                  className={`${feat.card} border-2 rounded-2xl p-5 backdrop-blur-sm transition-all hover:-translate-y-1 flex flex-col justify-between`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
+                      <div className={`w-10 h-10 rounded-xl ${feat.box} flex items-center justify-center font-bold shadow-md`}>
                         <feat.icon size={18} />
                       </div>
                       <span className="text-[11px] font-bold text-amber-300">
@@ -306,7 +318,7 @@ export default function DeveloperProfilePage() {
                     <h4 className="text-base sm:text-lg font-bold text-white mb-2 leading-[1.8]">
                       {feat.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-emerald-100 leading-[2.1] font-normal">
+                    <p className="text-xs sm:text-sm text-white/90 leading-[2.1] font-normal">
                       {feat.desc}
                     </p>
                   </div>
@@ -316,7 +328,7 @@ export default function DeveloperProfilePage() {
           </section>
 
           {/* 5. DIRECT CONTACT & INVITATION SECTION */}
-          <section className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-slate-900 rounded-3xl p-8 sm:p-12 text-white border-2 border-amber-400 text-center space-y-6 shadow-xl">
+          <section className="bg-gradient-to-r from-purple-950 via-indigo-900 to-rose-950 rounded-3xl p-8 sm:p-12 text-white border-2 border-amber-400 text-center space-y-6 shadow-xl">
             <div className="max-w-2xl mx-auto space-y-3">
               <span className="px-3.5 py-1 rounded-full bg-emerald-950 text-amber-300 text-xs font-bold border border-emerald-600">
                 براہِ راست تکنیکی رابطہ

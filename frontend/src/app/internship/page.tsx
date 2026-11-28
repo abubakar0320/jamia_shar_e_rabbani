@@ -92,7 +92,7 @@ export default function Internship() {
       <main className="flex-1 font-urdu text-[#323130] bg-[#faf9f8]" dir="rtl">
         
         {/* --- HERO SECTION --- */}
-        <section className="relative pt-20 pb-24 bg-white border-b border-[#edebe9]">
+        <section className="relative pt-20 pb-24 bg-gradient-to-br from-cyan-950 via-sky-900 to-indigo-950 text-white border-b-4 border-amber-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               
@@ -102,24 +102,24 @@ export default function Internship() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
               >
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#f3f2f1] text-[#605e5c] text-sm font-bold mb-6 rounded-full leading-[2.0]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-sm font-bold mb-6 rounded-full leading-[2.0]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
                   انٹرن شپ بیچ ۲۰۲۶ کے لیے داخلے جاری ہیں
                 </div>
                 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#323130] tracking-tight mb-6 leading-[2.1] sm:leading-[2.2]">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-[2.1] sm:leading-[2.2]">
                   عملی تجربے سے اپنے روشن مستقبل کی بنیاد رکھیں
                 </h1>
                 
-                <p className="text-lg md:text-xl text-[#605e5c] mb-10 leading-[2.3] max-w-xl">
+                <p className="text-lg md:text-xl text-cyan-100/90 mb-10 leading-[2.3] max-w-xl">
                   جامعہ شیرِ ربانی کے زیرِ اہتمام یونیورسٹی اور مدارس کے طلبہ کے لیے خصوصی انٹرن شپ پروگرام۔ حقیقی منصوبوں پر کام کریں اور عملی و پیشہ ورانہ مہارتیں حاصل کریں۔
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4">
-                  <a href="#apply" className="px-8 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base transition-colors rounded-md shadow-md leading-[2.0]">
+                  <a href="#apply" className="px-8 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-base transition-all rounded-xl shadow-lg leading-[2.0]">
                     ابھی آن لائن اپلائی کریں
                   </a>
-                  <a href="/internship/program-details" className="px-8 py-3.5 bg-white hover:bg-[#f3f2f1] border border-slate-300 text-[#323130] font-bold text-base transition-colors rounded-md leading-[2.0]">
+                  <a href="/internship/program-details" className="px-8 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-base transition-colors rounded-xl leading-[2.0]">
                     پروگرام کی مکمل تفصیلات
                   </a>
                 </div>
@@ -133,33 +133,33 @@ export default function Internship() {
                 className="relative"
               >
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-[#faf9f8] p-6 border border-[#edebe9] rounded-xl shadow-sm">
-                    <div className="w-12 h-12 bg-emerald-100 flex items-center justify-center mb-4 text-emerald-700 rounded-lg">
+                  <div className="bg-gradient-to-br from-emerald-500/25 to-teal-600/20 backdrop-blur-md p-6 border-2 border-emerald-400/40 rounded-2xl shadow-lg">
+                    <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center mb-4 text-white rounded-xl shadow-md">
                       <Briefcase size={24} />
                     </div>
-                    <h2 className="text-3xl font-bold text-[#323130] mb-1">50+</h2>
-                    <p className="text-sm font-bold text-[#605e5c] leading-[2.0]">انٹرن شپ نشستیں</p>
+                    <h2 className="text-3xl font-bold text-white mb-1">50+</h2>
+                    <p className="text-sm font-bold text-emerald-100 leading-[2.0]">انٹرن شپ نشستیں</p>
                   </div>
-                  <div className="bg-[#faf9f8] p-6 border border-[#edebe9] mt-8 rounded-xl shadow-sm">
-                    <div className="w-12 h-12 bg-blue-100 flex items-center justify-center mb-4 text-blue-700 rounded-lg">
+                  <div className="bg-gradient-to-br from-sky-500/25 to-blue-600/20 backdrop-blur-md p-6 border-2 border-sky-400/40 mt-8 rounded-2xl shadow-lg">
+                    <div className="w-12 h-12 bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center mb-4 text-white rounded-xl shadow-md">
                       <GraduationCap size={24} />
                     </div>
-                    <h2 className="text-3xl font-bold text-[#323130] mb-1">100%</h2>
-                    <p className="text-sm font-bold text-[#605e5c] leading-[2.0]">مکمل طور پر مفت (بغیر فیس)</p>
+                    <h2 className="text-3xl font-bold text-white mb-1">100%</h2>
+                    <p className="text-sm font-bold text-sky-100 leading-[2.0]">مکمل طور پر مفت (بغیر فیس)</p>
                   </div>
-                  <div className="bg-[#faf9f8] p-6 border border-[#edebe9] -mt-4 rounded-xl shadow-sm">
-                    <div className="w-12 h-12 bg-amber-100 flex items-center justify-center mb-4 text-amber-700 rounded-lg">
+                  <div className="bg-gradient-to-br from-amber-500/25 to-orange-600/20 backdrop-blur-md p-6 border-2 border-amber-400/40 -mt-4 rounded-2xl shadow-lg">
+                    <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-4 text-slate-950 rounded-xl shadow-md">
                       <Award size={24} />
                     </div>
-                    <h2 className="text-2xl font-bold text-[#323130] mb-1">تصدیق شدہ</h2>
-                    <p className="text-sm font-bold text-[#605e5c] leading-[2.0]">باضابطہ سرٹیفکیٹ</p>
+                    <h2 className="text-2xl font-bold text-white mb-1">تصدیق شدہ</h2>
+                    <p className="text-sm font-bold text-amber-100 leading-[2.0]">باضابطہ سرٹیفکیٹ</p>
                   </div>
-                  <div className="bg-[#faf9f8] p-6 border border-[#edebe9] mt-4 rounded-xl shadow-sm">
-                    <div className="w-12 h-12 bg-purple-100 flex items-center justify-center mb-4 text-purple-700 rounded-lg">
+                  <div className="bg-gradient-to-br from-purple-500/25 to-fuchsia-600/20 backdrop-blur-md p-6 border-2 border-purple-400/40 mt-4 rounded-2xl shadow-lg">
+                    <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-fuchsia-500 flex items-center justify-center mb-4 text-white rounded-xl shadow-md">
                       <Clock size={24} />
                     </div>
-                    <h2 className="text-3xl font-bold text-[#323130] mb-1">۳ تا ۶</h2>
-                    <p className="text-sm font-bold text-[#605e5c] leading-[2.0]">ماہ کا دورانیہ</p>
+                    <h2 className="text-3xl font-bold text-white mb-1">۳ تا ۶</h2>
+                    <p className="text-sm font-bold text-purple-100 leading-[2.0]">ماہ کا دورانیہ</p>
                   </div>
                 </div>
               </motion.div>
@@ -168,7 +168,7 @@ export default function Internship() {
         </section>
 
         {/* --- WHY INTERN SECTION --- */}
-        <section className="py-20 bg-[#faf9f8] border-b border-[#edebe9]">
+        <section className="py-20 bg-gradient-to-b from-sky-50/70 via-white to-indigo-50/50 border-b border-sky-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-[#323130] mb-4 leading-[2.1]">ہمارے ساتھ انٹرن شپ کیوں کریں؟</h2>
@@ -180,22 +180,28 @@ export default function Internship() {
                 {
                   title: "عملی تجربہ و لائیو پراجیکٹس",
                   desc: "حقیقی منصوبوں پر کام کریں اور مارکیٹ کی جدید ضروریات کے مطابق عملی مہارت حاصل کریں۔",
-                  icon: <Laptop size={32} className="text-emerald-600" />
+                  icon: <Laptop size={32} className="text-white" />,
+                  card: "bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-2 border-emerald-200 hover:border-emerald-400",
+                  box: "bg-gradient-to-br from-emerald-500 to-teal-600"
                 },
                 {
                   title: "ماہرین و اساتذہ کی رہنمائی",
                   desc: "متعلقہ شعبوں کے تجربہ کار ماہرین اور اساتذہ کی زیرِ نگرانی پیشہ ورانہ تربیت پائیں۔",
-                  icon: <Users size={32} className="text-blue-600" />
+                  icon: <Users size={32} className="text-white" />,
+                  card: "bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 border-2 border-indigo-200 hover:border-indigo-400",
+                  box: "bg-gradient-to-br from-indigo-500 to-blue-600"
                 },
                 {
                   title: "کیریئر کی ترقی و نیٹ ورکنگ",
                   desc: "تصدیق شدہ تجربہ کا سرٹیفکیٹ اور مستقبل کی ملازمتوں کے لیے وسیع نیٹ ورک قائم کریں۔",
-                  icon: <Briefcase size={32} className="text-amber-600" />
+                  icon: <Briefcase size={32} className="text-white" />,
+                  card: "bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400",
+                  box: "bg-gradient-to-br from-amber-500 to-orange-600"
                 }
               ].map((item, idx) => (
-                <div key={idx} className="bg-white p-8 border border-[#edebe9] hover:shadow-lg transition-all rounded-2xl group">
-                  <div className="mb-6">{item.icon}</div>
-                  <h3 className="text-xl font-bold text-[#323130] mb-3 leading-[2.0] group-hover:text-emerald-700 transition-colors">{item.title}</h3>
+                <div key={idx} className={`p-8 hover:shadow-xl transition-all rounded-2xl group ${item.card}`}>
+                  <div className={`w-14 h-14 rounded-2xl ${item.box} flex items-center justify-center mb-6 shadow-md`}>{item.icon}</div>
+                  <h3 className="text-xl font-bold text-[#323130] mb-3 leading-[2.0] group-hover:text-indigo-700 transition-colors">{item.title}</h3>
                   <p className="text-[#605e5c] text-sm leading-[2.3]">{item.desc}</p>
                 </div>
               ))}

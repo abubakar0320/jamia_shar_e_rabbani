@@ -100,6 +100,29 @@ const CATEGORIES = [
   'کیمپس اپ ڈیٹس'
 ];
 
+const CAT_TABS = [
+  { active: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md', inactive: 'bg-amber-50/80 border-2 border-amber-200 text-amber-800 hover:bg-amber-100' },
+  { active: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-md', inactive: 'bg-purple-50/80 border-2 border-purple-200 text-purple-800 hover:bg-purple-100' },
+  { active: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md', inactive: 'bg-emerald-50/80 border-2 border-emerald-200 text-emerald-800 hover:bg-emerald-100' },
+  { active: 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md', inactive: 'bg-indigo-50/80 border-2 border-indigo-200 text-indigo-800 hover:bg-indigo-100' },
+  { active: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md', inactive: 'bg-rose-50/80 border-2 border-rose-200 text-rose-800 hover:bg-rose-100' },
+];
+
+const NEWS_THEMES = [
+  { strip: 'bg-gradient-to-r from-indigo-500 to-blue-500', card: 'bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/70 border-2 border-indigo-200 hover:border-indigo-400', badge: 'bg-gradient-to-r from-indigo-600 to-blue-600', date: 'bg-indigo-50 border-indigo-200 text-indigo-800', icon: 'text-indigo-600', title: 'group-hover:text-indigo-700', link: 'text-indigo-700 hover:text-indigo-900' },
+  { strip: 'bg-gradient-to-r from-emerald-500 to-teal-500', card: 'bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 border-2 border-emerald-200 hover:border-emerald-400', badge: 'bg-gradient-to-r from-emerald-600 to-teal-600', date: 'bg-emerald-50 border-emerald-200 text-emerald-800', icon: 'text-emerald-600', title: 'group-hover:text-emerald-700', link: 'text-emerald-700 hover:text-emerald-900' },
+  { strip: 'bg-gradient-to-r from-rose-500 to-pink-500', card: 'bg-gradient-to-br from-rose-50/90 via-white to-pink-50/70 border-2 border-rose-200 hover:border-rose-400', badge: 'bg-gradient-to-r from-rose-600 to-pink-600', date: 'bg-rose-50 border-rose-200 text-rose-800', icon: 'text-rose-600', title: 'group-hover:text-rose-700', link: 'text-rose-700 hover:text-rose-900' },
+  { strip: 'bg-gradient-to-r from-amber-500 to-orange-500', card: 'bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400', badge: 'bg-gradient-to-r from-amber-600 to-orange-600', date: 'bg-amber-50 border-amber-200 text-amber-900', icon: 'text-amber-600', title: 'group-hover:text-amber-700', link: 'text-amber-800 hover:text-amber-950' },
+  { strip: 'bg-gradient-to-r from-purple-500 to-fuchsia-500', card: 'bg-gradient-to-br from-purple-50/90 via-white to-fuchsia-50/70 border-2 border-purple-200 hover:border-purple-400', badge: 'bg-gradient-to-r from-purple-600 to-fuchsia-600', date: 'bg-purple-50 border-purple-200 text-purple-800', icon: 'text-purple-600', title: 'group-hover:text-purple-700', link: 'text-purple-700 hover:text-purple-900' },
+  { strip: 'bg-gradient-to-r from-teal-500 to-cyan-500', card: 'bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/70 border-2 border-teal-200 hover:border-teal-400', badge: 'bg-gradient-to-r from-teal-600 to-cyan-600', date: 'bg-teal-50 border-teal-200 text-teal-800', icon: 'text-teal-600', title: 'group-hover:text-teal-700', link: 'text-teal-700 hover:text-teal-900' },
+];
+
+const EVENT_THEMES = [
+  { card: 'bg-gradient-to-br from-sky-50/90 via-white to-blue-50/70 border-2 border-sky-200 hover:border-sky-400', strip: 'bg-gradient-to-r from-sky-500 to-blue-500', box: 'bg-gradient-to-br from-sky-500 to-blue-600 border-sky-600', chip: 'text-sky-800 bg-sky-100 border-sky-200', title: 'group-hover:text-sky-700', btn: 'hover:bg-sky-600 hover:border-sky-600' },
+  { card: 'bg-gradient-to-br from-fuchsia-50/90 via-white to-purple-50/70 border-2 border-fuchsia-200 hover:border-fuchsia-400', strip: 'bg-gradient-to-r from-fuchsia-500 to-purple-500', box: 'bg-gradient-to-br from-fuchsia-500 to-purple-600 border-fuchsia-600', chip: 'text-fuchsia-800 bg-fuchsia-100 border-fuchsia-200', title: 'group-hover:text-fuchsia-700', btn: 'hover:bg-fuchsia-600 hover:border-fuchsia-600' },
+  { card: 'bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 border-2 border-amber-200 hover:border-amber-400', strip: 'bg-gradient-to-r from-amber-500 to-orange-500', box: 'bg-gradient-to-br from-amber-500 to-orange-600 border-amber-600', chip: 'text-amber-900 bg-amber-100 border-amber-200', title: 'group-hover:text-amber-700', btn: 'hover:bg-amber-600 hover:border-amber-600' },
+];
+
 export default function News() {
   const [mounted, setMounted] = useState(false);
   const [news, setNews] = useState<NewsItem[]>(DEFAULT_NEWS);
@@ -178,30 +201,23 @@ export default function News() {
       <main className="flex-1 bg-white text-slate-900 font-urdu">
         
         {/* --- HERO SECTION --- */}
-        <section 
-          style={{ 
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)), url('/ahmad.webp')", 
-            backgroundSize: "cover", 
-            backgroundPosition: "center" 
-          }} 
-          className="relative pt-24 pb-20 bg-white border-b border-slate-100"
-        >
+        <section className="relative pt-24 pb-20 bg-gradient-to-br from-amber-950 via-orange-900 to-rose-950 text-white border-b-4 border-amber-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/80 px-4 py-2 rounded-full text-emerald-800 text-sm font-bold mb-6 shadow-sm">
-                <Tag className="w-4 h-4 text-emerald-600" />
+              <div className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/50 px-4 py-2 rounded-full text-amber-200 text-sm font-bold mb-6 shadow-sm">
+                <Tag className="w-4 h-4 text-amber-400" />
                 <span>جامعہ شیرِ ربانی کی تازہ ترین خبریں و اعلانات</span>
               </div>
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-8 leading-[1.8] md:leading-[2.0]">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-8 leading-[1.8] md:leading-[2.0]">
                 خبریں، اعلانات و اہم تقریبات
               </h1>
               
-              <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-[2.2] md:leading-[2.4]">
+              <p className="text-lg md:text-xl text-amber-100/90 max-w-3xl mx-auto leading-[2.2] md:leading-[2.4]">
                 جامعہ شیرِ ربانی کی علمی کامیابیوں، سالانہ اجتماعات، کانووکیشنز، تربیتی سیمینارز اور کمیونٹی سرگرمیوں کی تفاصیل سے باخبر رہیں۔
               </p>
             </motion.div>
@@ -209,28 +225,31 @@ export default function News() {
         </section>
 
         {/* --- NEWS GRID & FILTER SECTION --- */}
-        <section className="py-16 bg-slate-50/50 border-b border-slate-100">
+        <section className="py-16 bg-gradient-to-b from-amber-50/50 via-white to-sky-50/40 border-b border-amber-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             {/* Search and Category Filter Bar */}
-            <div className="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm mb-12">
+            <div className="bg-gradient-to-r from-amber-50/90 via-white to-indigo-50/90 p-5 md:p-6 rounded-2xl border-2 border-amber-200 shadow-sm mb-12">
               <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
                 
                 {/* Category Pills */}
                 <div className="flex flex-wrap gap-2 justify-center lg:justify-start w-full lg:w-auto">
-                  {CATEGORIES.map((cat) => (
+                  {CATEGORIES.map((cat, idx) => {
+                    const tabTheme = CAT_TABS[idx % CAT_TABS.length];
+                    return (
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
                       className={`px-4 py-2.5 rounded-xl text-sm md:text-base font-bold transition-all leading-normal ${
                         selectedCategory === cat
-                          ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          ? tabTheme.active
+                          : tabTheme.inactive
                       }`}
                     >
                       {cat}
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {/* Search Bar */}
@@ -240,9 +259,9 @@ export default function News() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="خبریں یا اعلانات تلاش کریں..." 
-                    className="w-full pr-11 pl-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-600/20 rounded-xl outline-none transition-all text-slate-900 placeholder:text-slate-400 text-base font-medium"
+                    className="w-full pr-11 pl-4 py-2.5 bg-white border-2 border-amber-200 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20 rounded-xl outline-none transition-all text-slate-900 placeholder:text-slate-400 text-base font-medium"
                   />
-                  <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={19} />
+                  <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 text-amber-600" size={19} />
                   {searchQuery && (
                     <button 
                       onClick={() => setSearchQuery('')}
@@ -257,18 +276,18 @@ export default function News() {
             </div>
 
             {/* Results Header */}
-            <div className="flex justify-between items-center mb-8 pb-3 border-b border-slate-200/80">
+            <div className="flex justify-between items-center mb-8 pb-3 border-b border-amber-200/80">
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 leading-[1.9]">
                 {selectedCategory === 'تمام خبریں' ? 'تمام تازہ ترین خبریں' : selectedCategory}
               </h2>
-              <span className="text-sm font-bold text-slate-600 bg-white px-3.5 py-1.5 rounded-lg border border-slate-200 shadow-xs">
+              <span className="text-sm font-bold text-indigo-800 bg-indigo-50 px-3.5 py-1.5 rounded-lg border border-indigo-200 shadow-xs">
                 کل مقالات: {filteredNews.length}
               </span>
             </div>
             
             {loading ? (
               <div className="text-center py-32">
-                <div className="inline-block w-9 h-9 border-4 border-slate-200 border-t-emerald-600 rounded-full animate-spin"></div>
+                <div className="inline-block w-9 h-9 border-4 border-slate-200 border-t-amber-600 rounded-full animate-spin"></div>
                 <div className="mt-4 text-base font-bold text-slate-600">خبریں لوڈ ہو رہی ہیں...</div>
               </div>
             ) : filteredNews.length === 0 ? (
@@ -280,21 +299,24 @@ export default function News() {
                 </p>
                 <button 
                   onClick={() => { setSearchQuery(''); setSelectedCategory('تمام خبریں'); }}
-                  className="px-6 py-2.5 bg-emerald-700 text-white rounded-xl font-bold hover:bg-emerald-800 transition-colors shadow-sm"
+                  className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-xl font-bold hover:from-amber-600 hover:to-orange-700 transition-colors shadow-sm"
                 >
                   تمام خبریں دیکھیں
                 </button>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                {filteredNews.map((item, i) => (
+                {filteredNews.map((item, i) => {
+                  const nTheme = NEWS_THEMES[i % NEWS_THEMES.length];
+                  return (
                   <motion.div 
                     key={item.id} 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.08, duration: 0.4 }}
-                    className="flex flex-col bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 group rounded-2xl overflow-hidden"
+                    className={`flex flex-col shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 group rounded-2xl overflow-hidden ${nTheme.card}`}
                   >
+                    <div className={`h-2 w-full ${nTheme.strip}`} />
                     {/* Card Image */}
                     <div className="aspect-[16/10] relative bg-slate-100 overflow-hidden">
                       <OptimizedImage 
@@ -308,7 +330,7 @@ export default function News() {
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-80" />
                       
                       {item.category && (
-                        <span className="absolute top-3.5 right-3.5 bg-emerald-700/95 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-md shadow-sm">
+                        <span className={`absolute top-3.5 right-3.5 ${nTheme.badge} text-white text-xs font-bold px-3 py-1 rounded-md shadow-sm`}>
                           {item.category}
                         </span>
                       )}
@@ -318,13 +340,13 @@ export default function News() {
                     <div className="p-6 md:p-7 flex flex-col flex-1">
                       
                       {/* Discrete Date Pill - Well Separated with Margin */}
-                      <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-100/90 border border-slate-200/90 px-3.5 py-1.5 rounded-lg w-fit mb-5 shadow-xs">
-                        <Calendar className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <div className={`inline-flex items-center gap-2 text-xs font-bold border px-3.5 py-1.5 rounded-lg w-fit mb-5 shadow-xs ${nTheme.date}`}>
+                        <Calendar className={`w-3.5 h-3.5 ${nTheme.icon} shrink-0`} />
                         <span>{item.date}</span>
                       </div>
 
                       {/* Title with Spacious Line Height */}
-                      <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-5 leading-[2.2] md:leading-[2.3] group-hover:text-emerald-700 transition-colors line-clamp-2">
+                      <h3 className={`text-xl md:text-2xl font-black text-slate-900 mb-5 leading-[2.2] md:leading-[2.3] ${nTheme.title} transition-colors line-clamp-2`}>
                         {item.title}
                       </h3>
 
@@ -334,10 +356,10 @@ export default function News() {
                       </p>
 
                       {/* Card Action Footer */}
-                      <div className="flex justify-between items-center mt-auto pt-4 border-t border-slate-100">
+                      <div className="flex justify-between items-center mt-auto pt-4 border-t border-slate-200/70">
                         <Link 
                           href="#" 
-                          className="font-black text-sm text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5 group/btn"
+                          className={`font-black text-sm ${nTheme.link} flex items-center gap-1.5 group/btn`}
                         >
                           <span>مکمل خبر پڑھیں</span>
                           <ChevronLeft className="w-4 h-4 group-hover/btn:-translate-x-1 transition-transform" />
@@ -347,7 +369,7 @@ export default function News() {
                           <button 
                             onClick={() => handleShare(item.id)}
                             title="لنک کاپی کریں"
-                            className="p-2 text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
+                            className="p-2 text-slate-400 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors"
                           >
                             <Share2 className="w-4 h-4" />
                           </button>
@@ -360,14 +382,15 @@ export default function News() {
                       </div>
                     </div>
                   </motion.div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
         </section>
 
         {/* --- FEATURED HIGHLIGHT SECTION --- */}
-        <section className="py-20 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 text-white border-b border-slate-800">
+        <section className="py-20 bg-gradient-to-br from-indigo-950 via-purple-950 to-teal-950 text-white border-b-4 border-amber-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 lg:gap-16 items-center">
               
@@ -455,27 +478,31 @@ export default function News() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {UPCOMING_EVENTS.map((event, idx) => (
+              {UPCOMING_EVENTS.map((event, idx) => {
+                const eTheme = EVENT_THEMES[idx % EVENT_THEMES.length];
+                return (
                 <div 
                   key={idx} 
-                  className="bg-white border border-slate-200 shadow-sm p-6 md:p-8 flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1.5 rounded-2xl hover:shadow-xl hover:border-emerald-300 group"
+                  className={`shadow-sm flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1.5 rounded-2xl hover:shadow-xl group overflow-hidden ${eTheme.card}`}
                 >
+                  <div className={`h-2 w-full ${eTheme.strip}`} />
+                  <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-start gap-4 mb-6">
-                      <div className="bg-emerald-50 border border-emerald-200 w-16 h-16 md:w-20 md:h-20 rounded-2xl flex flex-col items-center justify-center shrink-0 shadow-sm group-hover:bg-emerald-600 group-hover:border-emerald-600 transition-colors">
-                        <span className="text-2xl md:text-3xl font-black leading-none text-emerald-800 group-hover:text-white transition-colors">
+                      <div className={`${eTheme.box} border w-16 h-16 md:w-20 md:h-20 rounded-2xl flex flex-col items-center justify-center shrink-0 shadow-sm transition-colors`}>
+                        <span className="text-2xl md:text-3xl font-black leading-none text-white">
                           {event.date}
                         </span>
-                        <span className="text-xs md:text-sm font-black text-emerald-600 group-hover:text-emerald-100 transition-colors mt-1">
+                        <span className="text-xs md:text-sm font-black text-white/90 mt-1">
                           {event.month}
                         </span>
                       </div>
                       
                       <div className="flex-1">
-                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-md inline-block mb-2">
+                        <span className={`text-xs font-bold border px-2.5 py-1 rounded-md inline-block mb-2 ${eTheme.chip}`}>
                           {event.category}
                         </span>
-                        <h3 className="font-black text-slate-900 text-base md:text-lg leading-[2.1] group-hover:text-emerald-700 transition-colors">
+                        <h3 className={`font-black text-slate-900 text-base md:text-lg leading-[2.1] ${eTheme.title} transition-colors`}>
                           {event.title}
                         </h3>
                       </div>
@@ -486,22 +513,24 @@ export default function News() {
                     </p>
                   </div>
 
-                  <button className="w-full py-3 bg-slate-50 hover:bg-emerald-700 hover:text-white text-slate-700 font-bold text-sm md:text-base transition-colors rounded-xl border border-slate-200 hover:border-emerald-700 flex items-center justify-center gap-2">
+                  <button className={`w-full py-3 bg-white hover:text-white text-slate-700 font-bold text-sm md:text-base transition-colors rounded-xl border border-slate-200 ${eTheme.btn} flex items-center justify-center gap-2`}>
                     <Calendar className="w-4 h-4" />
                     <span>کیلنڈر میں محفوظ کریں</span>
                   </button>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* --- NEWSLETTER SECTION --- */}
-        <section className="py-20 bg-slate-50 border-b border-slate-100">
+        <section className="py-20 bg-gradient-to-b from-purple-50/60 via-white to-rose-50/50 border-b border-purple-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 text-white rounded-3xl shadow-xl overflow-hidden p-8 md:p-14 text-right">
+            <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-rose-900 text-white rounded-3xl shadow-xl overflow-hidden p-8 md:p-14 text-right border-2 border-amber-400/50">
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 px-3.5 py-1.5 rounded-full text-emerald-200 text-xs font-bold mb-5">
+                <div className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3.5 py-1.5 rounded-full text-amber-300 text-xs font-bold mb-5">
                   <Tag className="w-3.5 h-3.5" />
                   <span>جامعہ نیوز لیٹر</span>
                 </div>

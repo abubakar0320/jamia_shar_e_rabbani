@@ -346,15 +346,15 @@ export default function Faculty() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50/40 font-urdu selection:bg-emerald-100 selection:text-emerald-900" dir="rtl">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-purple-50/70 via-indigo-50/40 to-amber-50/60 font-urdu selection:bg-purple-100 selection:text-purple-900" dir="rtl">
       <Header />
       
       <main className="flex-1 bg-transparent text-slate-900">
         
-        {/* --- 1. HERO SECTION (OPTIMIZED FOR MOBILE & DESKTOP) --- */}
-        <section className="relative pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 border-b border-slate-200 bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-900 text-white overflow-hidden text-right">
-          <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* --- 1. HERO SECTION (Deep Royal Amethyst, Violet & Fuchsia) --- */}
+        <section className="relative pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 border-b-4 border-amber-400 bg-gradient-to-br from-purple-950 via-violet-900 to-fuchsia-950 text-white overflow-hidden text-right">
+          <div className="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-fuchsia-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <motion.div 
@@ -363,8 +363,8 @@ export default function Faculty() {
               transition={{ duration: 0.5 }}
               className="max-w-4xl mx-auto"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-800/60 border border-emerald-400/30 text-amber-300 text-xs sm:text-sm font-bold mb-3 sm:mb-4 shadow-sm">
-                <Sparkles size={14} className="text-amber-400 shrink-0" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 text-xs sm:text-sm font-bold mb-3 sm:mb-4 shadow-sm">
+                <Sparkles size={14} className="text-amber-300 shrink-0" />
                 <span>جامعہ شیرِ ربانی کی باوقار علمی و ادارتی تنظیمی ساخت (Faculty Hierarchy)</span>
               </div>
 
@@ -372,41 +372,41 @@ export default function Faculty() {
                 جامعہ کی فیکلٹی، شعبہ جات اور تنظیمی قیادت
               </h1>
 
-              <p className="text-xs sm:text-base md:text-lg text-emerald-100/90 leading-[2.1] sm:leading-[2.2] md:leading-[2.3] max-w-3xl mx-auto mb-6 sm:mb-8 px-2">
+              <p className="text-xs sm:text-base md:text-lg text-purple-100/95 leading-[2.1] sm:leading-[2.2] md:leading-[2.3] max-w-3xl mx-auto mb-6 sm:mb-8 px-2">
                 اکابرینِ اہلِ سنت کی فکری سرپرستی، چانسلر و وائس چانسلر / ڈین کی رہنمائی، کنٹرولر امتحانات و رجسٹرار / چیئرپرسن کی مستحکم انتظامیہ اور متبحر پروفیسرز کا مربوط تنظیمی ڈھانچہ۔
               </p>
 
               {/* Organizational Flow Visualizer - Fully Responsive (2x2 on mobile, 4 in row on desktop) */}
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-white/15 max-w-4xl mx-auto shadow-2xl">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-white/20 max-w-4xl mx-auto shadow-2xl">
                 <div className="text-xs sm:text-sm font-bold text-amber-300 mb-2.5 sm:mb-3 text-center">
                   جامعہ کی ادارتی و تعلیمی درجہ بندی کا فلو چارٹ (Organizational Hierarchy)
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
-                  <div className="bg-amber-400/20 border border-amber-400/40 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-amber-200 text-center">
+                  <div className="bg-amber-400/20 border border-amber-300/45 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-amber-200 text-center">
                     <Crown size={18} className="text-amber-300 mb-1 shrink-0" />
                     <span className="leading-tight">۱. اکابرینِ اہلِ سنت</span>
-                    <span className="text-[10px] text-amber-300/80 mt-0.5 font-sans">Spiritual Fountainhead</span>
+                    <span className="text-[10px] text-amber-200/80 mt-0.5 font-sans">Spiritual Fountainhead</span>
                   </div>
-                  <div className="bg-emerald-400/20 border border-emerald-400/40 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-emerald-200 text-center">
+                  <div className="bg-emerald-400/20 border border-emerald-300/45 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-emerald-200 text-center">
                     <ShieldCheck size={18} className="text-emerald-300 mb-1 shrink-0" />
                     <span className="leading-tight">۲. چانسلر و وائس چانسلر</span>
-                    <span className="text-[10px] text-emerald-300/80 mt-0.5 font-sans">Chancellor, VC & Dean</span>
+                    <span className="text-[10px] text-emerald-200/80 mt-0.5 font-sans">Chancellor, VC & Dean</span>
                   </div>
-                  <div className="bg-teal-400/20 border border-teal-400/40 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-teal-200 text-center">
-                    <Building2 size={18} className="text-teal-300 mb-1 shrink-0" />
+                  <div className="bg-cyan-400/20 border border-cyan-300/45 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-cyan-200 text-center">
+                    <Building2 size={18} className="text-cyan-300 mb-1 shrink-0" />
                     <span className="leading-tight">۳. کنٹرولر، رجسٹرار و چیئرپرسن</span>
-                    <span className="text-[10px] text-teal-300/80 mt-0.5 font-sans">Controller & Registrar</span>
+                    <span className="text-[10px] text-cyan-200/80 mt-0.5 font-sans">Controller & Registrar</span>
                   </div>
-                  <div className="bg-sky-400/20 border border-sky-400/40 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-sky-200 text-center">
-                    <BookOpen size={18} className="text-sky-300 mb-1 shrink-0" />
+                  <div className="bg-pink-400/20 border border-pink-300/45 rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center text-pink-200 text-center">
+                    <BookOpen size={18} className="text-pink-300 mb-1 shrink-0" />
                     <span className="leading-tight">۴. پروفیسرز و فیکلٹی</span>
-                    <span className="text-[10px] text-sky-300/80 mt-0.5 font-sans">Teaching Faculty</span>
+                    <span className="text-[10px] text-pink-200/80 mt-0.5 font-sans">Teaching Faculty</span>
                   </div>
                 </div>
               </div>
 
               {/* Alumni & Shahadat-ul-Almia Distinction Banner */}
-              <div className="mt-4 bg-emerald-500/20 border border-emerald-400/40 rounded-xl p-3 sm:p-4 text-center max-w-4xl mx-auto backdrop-blur-md">
+              <div className="mt-4 bg-gradient-to-r from-amber-400/20 via-fuchsia-500/20 to-cyan-400/20 border border-amber-300/45 rounded-xl p-3 sm:p-4 text-center max-w-4xl mx-auto">
                 <p className="text-xs sm:text-sm md:text-base font-black text-amber-300 leading-[1.9]">
                   <Sparkles size={16} className="inline ml-1.5 -mt-0.5 text-amber-400" />
                   جامعہ شیرِ ربانی کے تمام معزز پروفیسرز، اساتذہ کرام اور انتظامی قیادت جامعہ شیرِ ربانی سے "الشہادۃ العالمیہ فی العلوم الاسلامیہ والعربیۃ" (ایم اے عربی و اسلامیات مساوی) کے سند یافتہ و فاضل ہیں۔
@@ -417,15 +417,15 @@ export default function Faculty() {
         </section>
 
         {/* --- 2. HIERARCHY FILTER BAR (STICKY & TOUCH-FRIENDLY) --- */}
-        <section className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <section className="bg-gradient-to-r from-purple-50 via-white to-indigo-50 border-b border-purple-200 sticky top-0 z-30 shadow-sm">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
             <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
               <button
                 onClick={() => setSelectedTier('all')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'all'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20 scale-102'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md scale-102'
+                    : 'bg-white border border-purple-200 hover:bg-purple-50 text-purple-900'
                 }`}
               >
                 <Layers size={15} />
@@ -436,8 +436,8 @@ export default function Faculty() {
                 onClick={() => setSelectedTier('akabir')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'akabir'
-                    ? 'bg-amber-700 text-white shadow-md shadow-amber-700/20 scale-102'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md scale-102'
+                    : 'bg-white border border-amber-200 hover:bg-amber-50 text-amber-900'
                 }`}
               >
                 <Crown size={15} />
@@ -448,8 +448,8 @@ export default function Faculty() {
                 onClick={() => setSelectedTier('chancellor')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'chancellor'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20 scale-102'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md scale-102'
+                    : 'bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-900'
                 }`}
               >
                 <ShieldCheck size={15} />
@@ -460,8 +460,8 @@ export default function Faculty() {
                 onClick={() => setSelectedTier('officers')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'officers'
-                    ? 'bg-teal-700 text-white shadow-md shadow-teal-700/20 scale-102'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-teal-600 to-cyan-600 text-white shadow-md scale-102'
+                    : 'bg-white border border-teal-200 hover:bg-teal-50 text-teal-900'
                 }`}
               >
                 <Building2 size={15} />
@@ -472,8 +472,8 @@ export default function Faculty() {
                 onClick={() => setSelectedTier('professor')}
                 className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer ${
                   selectedTier === 'professor'
-                    ? 'bg-sky-700 text-white shadow-md shadow-sky-700/20 scale-102'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-md scale-102'
+                    : 'bg-white border border-rose-200 hover:bg-rose-50 text-rose-900'
                 }`}
               >
                 <BookOpen size={15} />

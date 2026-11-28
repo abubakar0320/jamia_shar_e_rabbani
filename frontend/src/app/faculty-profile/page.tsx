@@ -478,26 +478,26 @@ function FacultyProfileContent() {
   const related = staticFaculty.filter(m => m.id !== member.id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/50 font-urdu selection:bg-emerald-100 selection:text-emerald-900" dir="rtl">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-purple-50/70 via-rose-50/40 to-amber-50/60 font-urdu selection:bg-purple-100 selection:text-purple-900" dir="rtl">
       <Header />
       
       <main className="flex-1 pb-16 sm:pb-20">
         
-        {/* HEADER SECTION (RESPONSIVE: CENTERED ON MOBILE, ALIGNED ON DESKTOP) */}
-        <section className="bg-gradient-to-b from-slate-950 via-emerald-950 to-slate-900 text-white pt-10 sm:pt-14 pb-16 sm:pb-28 lg:pb-32 relative overflow-hidden text-right">
+        {/* HEADER SECTION (Deep Royal Plum, Purple & Rose) */}
+        <section className="bg-gradient-to-br from-indigo-950 via-purple-900 to-rose-900 border-b-4 border-amber-400 text-white pt-10 sm:pt-14 pb-16 sm:pb-28 lg:pb-32 relative overflow-hidden text-right">
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Back to Faculty Directory */}
             <Link 
               href="/faculty" 
-              className="inline-flex items-center gap-2 text-emerald-300 hover:text-white transition-colors mb-4 sm:mb-6 text-xs sm:text-sm font-bold"
+              className="inline-flex items-center gap-2 text-amber-300 hover:text-white transition-colors mb-4 sm:mb-6 text-xs sm:text-sm font-bold"
             >
               <ArrowRight size={15} /> <span>تمام اساتذہ و فیکلٹی ڈائریکٹری پر واپس جائیں</span>
             </Link>
             
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-center lg:items-end text-center lg:text-right">
               {/* Profile Image Box: Exact Ratio & Complete Uncropped Photo */}
-              <div className="w-44 sm:w-56 md:w-64 aspect-[4/5] bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden relative border-4 border-white shrink-0 mb-2 lg:-mb-24 z-20 flex items-center justify-center">
+              <div className="w-44 sm:w-56 md:w-64 aspect-[4/5] bg-gradient-to-br from-slate-900 via-purple-950 to-rose-950 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden relative border-4 border-amber-300 shrink-0 mb-2 lg:-mb-24 z-20 flex items-center justify-center">
                 {/* Complete Uncropped Photo in Exact Ratio */}
                 <OptimizedImage 
                   src={member.image || "/logo.jpeg"}
@@ -518,13 +518,13 @@ function FacultyProfileContent() {
                   {/* Tier & Department Badges */}
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-2.5 sm:mb-3">
                     {member.tierLabel && (
-                      <span className="px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm">
+                      <span className="px-3 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-sm">
                         <Crown size={13} className="inline ml-1 -mt-0.5" />
                         {member.tierLabel}
                       </span>
                     )}
                     {member.department && (
-                      <span className="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-800/90 text-emerald-200 border border-emerald-500/40">
+                      <span className="px-3 py-1 rounded-lg text-xs font-bold bg-white/15 text-pink-100 border border-pink-300/40">
                         <Building2 size={13} className="inline ml-1 -mt-0.5" />
                         {member.department}
                       </span>
@@ -535,13 +535,13 @@ function FacultyProfileContent() {
                     {member.name}
                   </h1>
                   
-                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-emerald-200 text-xs sm:text-sm font-bold">
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-purple-100 text-xs sm:text-sm font-bold">
                     <span className="flex items-center gap-1.5">
-                      <Briefcase size={15} className="text-emerald-400 shrink-0" />
+                      <Briefcase size={15} className="text-amber-300 shrink-0" />
                       <span>{member.designation || member.role}</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <MapPin size={15} className="text-emerald-400 shrink-0" />
+                      <MapPin size={15} className="text-cyan-300 shrink-0" />
                       <span>جامعہ شیرِ ربانی مانانوالہ، شیخوپورہ</span>
                     </span>
                   </div>
@@ -552,13 +552,13 @@ function FacultyProfileContent() {
               <div className="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5 sm:gap-3 z-20 lg:mb-2">
                 <Link 
                   href={`mailto:${member.email || 'jamiashererabbani07@gmail.com'}`} 
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-slate-900 font-bold rounded-xl shadow-md hover:bg-slate-100 transition-all text-xs sm:text-sm"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-bold rounded-xl shadow-md hover:from-amber-300 hover:to-orange-300 transition-all text-xs sm:text-sm"
                 >
                   <Mail size={16} /> <span>ای میل بھیجیں</span>
                 </Link>
                 <Link 
                   href={`tel:${member.contact || '03144081516'}`} 
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-700 text-white font-bold rounded-xl border border-emerald-600 hover:bg-emerald-600 transition-all text-xs sm:text-sm"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold rounded-xl border border-emerald-300/40 hover:from-emerald-600 hover:to-teal-700 transition-all text-xs sm:text-sm"
                 >
                   <Phone size={16} /> <span>رابطہ کریں</span>
                 </Link>
@@ -575,20 +575,20 @@ function FacultyProfileContent() {
             <div className="lg:col-span-8 space-y-6 sm:space-y-8">
               
               {/* 1. تعارف و سوانحی خلاصہ (Biography) */}
-              <div className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">
-                <h2 className="text-lg sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-slate-100 flex items-center gap-2">
-                  <UserCircle className="text-emerald-700" size={22} />
+              <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border-2 border-amber-200 shadow-md">
+                <h2 className="text-lg sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-amber-200/70 flex items-center gap-2">
+                  <UserCircle className="text-amber-600" size={22} />
                   <span>سوانحی خلاصہ و ادارتی کردار</span>
                 </h2>
-                <p className="text-slate-700 leading-[2.2] sm:leading-[2.4] text-xs sm:text-sm md:text-base whitespace-pre-line text-justify">
+                <p className="text-slate-800 leading-[2.2] sm:leading-[2.4] text-xs sm:text-sm md:text-base whitespace-pre-line text-justify">
                   {member.bio}
                 </p>
 
                 {/* Experience & Research Highlights */}
                 {(member.experience || member.research) && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-slate-100 text-xs sm:text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-amber-200/70 text-xs sm:text-sm">
                     {member.experience && (
-                      <div className="bg-emerald-50/70 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-emerald-100">
+                      <div className="bg-emerald-50 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-emerald-200">
                         <span className="font-bold text-emerald-950 flex items-center gap-2 mb-1">
                           <Calendar size={15} className="text-emerald-700 shrink-0" />
                           <span>تدریسی، انتظامی و قومی تجربہ:</span>
@@ -597,9 +597,9 @@ function FacultyProfileContent() {
                       </div>
                     )}
                     {member.research && (
-                      <div className="bg-teal-50/70 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-teal-100">
-                        <span className="font-bold text-teal-950 flex items-center gap-2 mb-1">
-                          <BookOpen size={15} className="text-teal-700 shrink-0" />
+                      <div className="bg-indigo-50 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-indigo-200">
+                        <span className="font-bold text-indigo-950 flex items-center gap-2 mb-1">
+                          <BookOpen size={15} className="text-indigo-700 shrink-0" />
                           <span>تحقیقی میدان و مہارت:</span>
                         </span>
                         <span className="text-slate-700 leading-relaxed">{member.research}</span>
@@ -611,18 +611,18 @@ function FacultyProfileContent() {
 
               {/* 2. تدریسی مضامین و کتب (Courses / Subjects Taught) */}
               {member.courses && member.courses.length > 0 && (
-                <div className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">
-                  <h2 className="text-lg sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-slate-100 flex items-center gap-2">
-                    <BookOpen className="text-emerald-700" size={22} />
+                <div className="bg-gradient-to-br from-indigo-50/90 via-white to-purple-50/75 p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border-2 border-indigo-200 shadow-md">
+                  <h2 className="text-lg sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-indigo-200/70 flex items-center gap-2">
+                    <BookOpen className="text-indigo-600" size={22} />
                     <span>تدریسی مضامین، شعبہ جاتی ذمہ داریاں و کتب</span>
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                     {member.courses.map((course, idx) => (
                       <div 
                         key={idx}
-                        className="flex items-center gap-2.5 p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-800 text-xs sm:text-sm font-bold"
+                        className="flex items-center gap-2.5 p-3 sm:p-3.5 rounded-xl bg-white/90 border border-indigo-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs"
                       >
-                        <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
                         <span>{course}</span>
                       </div>
                     ))}
@@ -632,18 +632,18 @@ function FacultyProfileContent() {
 
               {/* 3. علمی خدمات و کارنامے (Achievements & Contributions) */}
               {member.achievements && member.achievements.length > 0 && (
-                <div className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">
-                  <h2 className="text-lg sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-slate-100 flex items-center gap-2">
-                    <Award className="text-emerald-700" size={22} />
+                <div className="bg-gradient-to-br from-rose-50/90 via-white to-pink-50/75 p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl border-2 border-rose-200 shadow-md">
+                  <h2 className="text-lg sm:text-2xl font-black text-slate-900 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-rose-200/70 flex items-center gap-2">
+                    <Award className="text-rose-600" size={22} />
                     <span>نمایاں خدمات و کارنامے</span>
                   </h2>
                   <ul className="space-y-2.5 sm:space-y-3">
                     {member.achievements.map((ach, idx) => (
                       <li 
                         key={idx}
-                        className="flex items-start gap-2.5 sm:gap-3 text-slate-700 text-xs sm:text-sm leading-[2.1] sm:leading-[2.2]"
+                        className="flex items-start gap-2.5 sm:gap-3 text-slate-800 text-xs sm:text-sm leading-[2.1] sm:leading-[2.2]"
                       >
-                        <CheckCircle2 size={16} className="text-emerald-700 shrink-0 mt-1" />
+                        <CheckCircle2 size={16} className="text-rose-600 shrink-0 mt-1" />
                         <span>{ach}</span>
                       </li>
                     ))}
@@ -657,8 +657,8 @@ function FacultyProfileContent() {
             <div className="lg:col-span-4 space-y-6">
               
               {/* Quick Info Card */}
-              <div className="bg-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs space-y-3.5 sm:space-y-4">
-                <h3 className="text-base sm:text-lg font-black text-slate-900 pb-2.5 sm:pb-3 border-b border-slate-100">
+              <div className="bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/75 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border-2 border-teal-200 shadow-md space-y-3.5 sm:space-y-4">
+                <h3 className="text-base sm:text-lg font-black text-slate-900 pb-2.5 sm:pb-3 border-b border-teal-200/70">
                   فوری تعلیمی کوائف
                 </h3>
 

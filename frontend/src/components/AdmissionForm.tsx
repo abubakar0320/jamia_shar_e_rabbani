@@ -372,10 +372,10 @@ export default function AdmissionForm({ onSuccess }: { onSuccess: (data: Admissi
 
   return (
     <div className="p-6 md:p-10 font-urdu" dir="rtl">
-      <div className="text-center mb-10">
-        <img src="/logo.jpeg" alt="جامعہ شیر ربانی" className="h-24 w-auto mx-auto mb-4 rounded-full border-2 border-emerald-100 p-1 shadow-sm" />
+      <div className="text-center mb-10 bg-gradient-to-r from-indigo-50 via-purple-50/70 to-teal-50 p-6 rounded-2xl border-2 border-indigo-100">
+        <img src="/logo.jpeg" alt="جامعہ شیر ربانی" className="h-24 w-auto mx-auto mb-4 rounded-full border-2 border-amber-400 p-1 shadow-md" />
         <h2 className="text-3xl sm:text-4xl font-bold text-slate-800 leading-[2.1]">آن لائن داخلہ فارم</h2>
-        <p className="text-slate-600 font-medium mt-2 text-base leading-[2.0]">جامعہ شیرِ ربانی، مانانوالہ، ضلع شیخوپورہ</p>
+        <p className="text-indigo-900 font-bold mt-2 text-base leading-[2.0]">جامعہ شیرِ ربانی، مانانوالہ، ضلع شیخوپورہ</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-10">
@@ -537,7 +537,7 @@ export default function AdmissionForm({ onSuccess }: { onSuccess: (data: Admissi
           </div>
         </div>
 
-        <button type="submit" disabled={isSubmitting} className="w-full py-4 sm:py-5 bg-emerald-600 text-white font-bold text-lg hover:bg-emerald-700 shadow-lg shadow-emerald-600/20 hover:shadow-xl transition-all rounded-md disabled:opacity-50 font-urdu leading-[2.0]">
+        <button type="submit" disabled={isSubmitting} className="w-full py-4 sm:py-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-600 text-white font-bold text-lg hover:from-indigo-700 hover:to-teal-700 shadow-lg shadow-indigo-600/20 hover:shadow-xl transition-all rounded-xl disabled:opacity-50 font-urdu leading-[2.0]">
           {isSubmitting ? 'درخواست جمع ہو رہی ہے...' : 'آن لائن داخلہ درخواست جمع کروائیں'}
         </button>
       </form>
