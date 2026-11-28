@@ -365,8 +365,8 @@ const FEMALE_TEACHERS: FemaleTeacherMember[] = [
   },
   {
     id: 6,
-    nameUrdu: 'محترمہ شمیلہ کلثوم',
-    nameEnglish: 'Mohtarma Shamila Kalsoom',
+    nameUrdu: 'محترمہ شمائلہ کلثوم',
+    nameEnglish: 'Mohtarma Shamaila Kalsoom',
     roleUrdu: 'معلمہ / استانی (شعبہ بنات)',
     roleEnglish: 'Teacher (Female Wing)',
     tier: 'teachers',
