@@ -21,6 +21,7 @@ const Header = () => {
   const navItems = [
     { label: 'ہوم', href: '/', color: '#fbbf24' }, // Vibrant Amber Gold
     { label: 'ہمارے بارے میں', href: '/about', color: '#38bdf8' }, // Sky Blue
+    { label: 'ڈاکٹر فاروق علی', href: '/dr-farooq-ali', color: '#14b8a6' }, // Royal Teal - Vice Chancellor
     { label: 'شعبہ جات و کورسز', href: '/courses', color: '#34d399' }, // Emerald Mint
     { label: 'تصویری گیلری', href: '/gallery', color: '#f43f5e' }, // Rose Pink - Gallery
     { label: 'علمی مضامین', href: '/articles', color: '#10b981' }, // Emerald - Articles

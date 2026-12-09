@@ -108,6 +108,7 @@ const Footer = () => {
       title: 'تعلیمی شعبہ جات',
       headingColor: '#10b981', // Emerald
       links: [
+        { label: 'وائس چانسلر: ڈاکٹر فاروق علی (تعلیم و مقالات)', href: '/dr-farooq-ali' },
         { label: 'تمام کورسز و شعبہ جات', href: '/courses' },
         { label: 'علمی و تحقیقی مضامین (۲۰ مضامین)', href: '/articles' },
         { label: 'حفظ القرآن الکریم مع تجوید', href: '/courses' },
@@ -472,9 +473,13 @@ const Footer = () => {
                 </div>
                 <div className="mb-3">
                   <span className="text-[11px] text-slate-500 font-urdu block">نام و عہدہ:</span>
-                  <span className="text-sm sm:text-base font-black text-slate-900 font-urdu">
-                    ڈاکٹر پیر ابو احمد فاروق علی ربانی صاحب
-                  </span>
+                  <Link
+                    href="/dr-farooq-ali"
+                    prefetch={false}
+                    className="text-sm sm:text-base font-black text-slate-900 hover:text-teal-800 transition-colors font-urdu block"
+                  >
+                    ڈاکٹر پیر ابو احمد فاروق علی ربانی صاحب ←
+                  </Link>
                 </div>
               </div>
 

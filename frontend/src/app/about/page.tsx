@@ -433,7 +433,13 @@ export default function About() {
                           {item.leaders.map((ldr, lIdx) => (
                             <Link 
                               key={lIdx} 
-                              href={ldr.profileId ? `/faculty-profile?id=${ldr.profileId}` : '/gallery'}
+                              href={
+                                ldr.profileId === 1
+                                  ? '/dr-farooq-ali'
+                                  : ldr.profileId
+                                    ? `/faculty-profile?id=${ldr.profileId}`
+                                    : '/gallery'
+                              }
                               className="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-all group"
                             >
                               <div className="w-11 h-13 rounded-lg overflow-hidden relative bg-slate-950 shrink-0 flex items-center justify-center border border-slate-200">
@@ -606,10 +612,10 @@ export default function About() {
                   </p>
                 </div>
                 <Link
-                  href="/faculty-profile?id=1"
+                  href="/dr-farooq-ali"
                   className="mt-5 inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition-colors font-urdu"
                 >
-                  <span>تفصیلی پروفائل دیکھیں</span>
+                  <span>مکمل تعلیمی پروفائل و مقالات</span>
                   <ChevronLeft size={13} />
                 </Link>
               </div>

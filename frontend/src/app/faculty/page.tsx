@@ -654,12 +654,12 @@ export default function Faculty() {
                             </div>
 
                             <Link 
-                              href={`/faculty-profile?id=${member.id}`}
+                              href={member.id === 1 ? '/dr-farooq-ali' : `/faculty-profile?id=${member.id}`}
                               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-xl text-white text-xs font-bold shadow-xs hover:shadow-md transition-all active:scale-95 ${
                                 tierConfig.id === 'akabir' ? 'bg-amber-700 hover:bg-amber-800' : 'bg-emerald-700 hover:bg-emerald-800'
                               }`}
                             >
-                              <span>پروفائل دیکھیں</span>
+                              <span>{member.id === 1 ? 'مکمل تعلیمی پروفائل و مقالات' : 'پروفائل دیکھیں'}</span>
                               <ChevronLeft size={13} />
                             </Link>
                           </div>

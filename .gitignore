@@ -14,3 +14,8 @@ backend/uploads/*
 !backend/uploads/**/.gitkeep
 backend/backups/*
 !backend/backups/**/.gitkeep
+
+# Private raw source folder & sensitive CNIC scans (site serves public/dr-farooq-articles/*.pdf)
+*CNIC*
+CNIC*
+frontend/public/drfarooqali/

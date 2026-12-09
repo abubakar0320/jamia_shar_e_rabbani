@@ -11,6 +11,8 @@ const withPWA = withPWAInit({
     "!gallery/**/*",
     "!syed zady/**/*",
     "!CERTIFICATE/**/*",
+    "!drfarooqali/**/*",
+    "!dr-farooq-articles/**/*",
     "!ChatGPT.png",
     "!ahmad.png",
   ],
@@ -92,6 +94,15 @@ const nextConfig: NextConfig = {
         source: '/syed%20zady/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        source: '/dr-farooq-articles/:path*.pdf',
+        headers: [
+          { key: 'Content-Type', value: 'application/pdf' },
+          { key: 'Content-Disposition', value: 'inline' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
         ],
       },
       {
