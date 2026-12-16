@@ -1147,17 +1147,20 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     ? 'talibat'
     : has(q, ['tulba', 'male', 'boys', 'طلبہ']) ? 'tulba' : undefined;
 
-  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'فیس', 'फीस', 'शुल्क'];
-  const admissionWords = ['admission', 'admisson', 'admision', 'dakhla', 'dakhila', 'apply', 'enroll', 'داخلہ', 'दाखिला', 'प्रवेश', 'एडमिशन'];
-  const docsWords = ['document', 'documents', 'kagaz', 'kaghaz', 'requirements', 'requirement', 'دستاویز', 'کاغذات', 'दस्तावेज़', 'कागजात'];
-  const teacherWords = ['teacher', 'teachers', 'teachr', 'ustad', 'ustaz', 'faculty', 'professor', 'asatiza', 'shikshak', 'adhyapak', 'استاد', 'اساتذہ', 'ٹیچر', 'शिक्षक', 'अध्यापक'];
+  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'paisay', 'paise', 'paisa', 'rakam', 'lagat', 'kitne paisay', 'فیس', 'پیسے', 'رقم', 'फीस', 'शुल्क', 'पैसे'];
+  const admissionWords = ['admission', 'admisson', 'admision', 'dakhla', 'dakhila', 'dakhlay', 'bharti', 'bhartee', 'apply', 'enroll', 'داخلہ', 'بھرتی', 'दाखिला', 'प्रवेश', 'एडमिशन'];
+  const docsWords = ['document', 'documents', 'kagaz', 'kaghaz', 'kagazat', 'requirements', 'requirement', 'kya chahiye', 'kya kya chahiye', 'darkaar', 'دستاویز', 'کاغذات', 'दस्तावेज़', 'कागजात'];
+  const teacherWords = ['teacher', 'teachers', 'teachr', 'ustad', 'ustaad', 'ustaz', 'faculty', 'professor', 'asatiza', 'asataza', 'shikshak', 'adhyapak', 'parhane wale', 'parhanay walay', 'استاد', 'اساتذہ', 'ٹیچر', 'शिक्षक', 'अध्यापक'];
   const femaleWords = ['female', 'talibat', 'banat', 'ladies', 'ustani', 'muallima', 'khawateen', 'mahila', 'بنات', 'طالبات', 'معلمہ', 'महिला'];
-  const hostelWords = ['hostel', 'hostle', 'rehaish', 'rehais', 'chhatravas', 'ہاسٹل', 'رہائش', 'छात्रावास', 'हॉस्टल'];
+  const hostelWords = ['hostel', 'hostle', 'rehaish', 'rehais', 'rehne', 'rehna', 'qayaam', 'thaharna', 'chhatravas', 'ہاسٹل', 'رہائش', 'رہنے', 'छात्रावास', 'हॉस्टल'];
   const courseWords = ['course', 'courses', 'shoba', 'shobay', 'program', 'programs', 'کورس', 'شعبہ', 'पाठ्यक्रम'];
   const contentWords = ['parhaya', 'padhaya', 'subject', 'subjects', 'mazameen', 'syllabus', 'nisaab', 'مضامین', 'نصاب', 'विषय', 'पढ़ाया'];
-  const locationWords = ['location', 'locaton', 'address', 'pata', 'map', 'maps', 'rasta batao', 'rasta dikhao', 'پتہ', 'पता', 'स्थान'];
-  const contactWords = ['contact', 'rabta', 'phone', 'number', 'whatsapp', 'email', 'call', 'رابطہ', 'نمبر', 'संपर्क', 'नंबर'];
-  const timingWords = ['timing', 'timings', 'auqat', 'waqt', 'اوقات', 'وقت', 'समय'];
+  const locationWords = ['location', 'locaton', 'address', 'pata', 'map', 'maps', 'rasta batao', 'rasta dikhao',
+    'kis jaga', 'kis jagah', 'jaga par', 'jagah par', 'jaga hai', 'jagah hai', 'kidhar', 'kahan par', 'kahan hai',
+    'jamia kahan', 'madrasa kahan', 'where is', 'place', 'muqam', 'ilaqa', 'sheher', 'city',
+    'پتہ', 'جگہ', 'کہاں', 'کدھر', 'مقام', 'شہر', 'علاقہ', 'पता', 'जगह', 'कहाँ', 'किधर', 'स्थान', 'शहर'];
+  const contactWords = ['contact', 'rabta', 'rabte', 'phone', 'number', 'mobile', 'cell', 'whatsapp', 'email', 'call', 'رابطہ', 'نمبر', 'موبائل', 'संपर्क', 'नंबर'];
+  const timingWords = ['timing', 'timings', 'timming', 'auqat', 'auqaat', 'waqt', 'khulta', 'band hota', 'class kab', 'classes kab', 'اوقات', 'وقت', 'समय'];
   const countWords = ['kitni', 'kitna', 'kitne', 'kitnay', 'tadaad', 'how many', 'कितनी', 'कितने', 'संख्या'];
   const listWords = ['list', 'kon kon', 'kaun kaun', 'tamam', 'sab ki', 'sab ke', 'all', 'کون کون', 'कौन कौन', 'सभी'];
 
@@ -1169,7 +1172,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   const wantsTeacher = has(q, teacherWords) || !!namedTeacher || has(q, ['principal', 'prinsapal', 'پرنسپل', 'प्रधानाचार्य']);
   const wantsCourseList = has(q, courseWords) && !courseId;
   const wantsContent = has(q, contentWords);
-  const wantsLocation = has(q, locationWords) ||
+  let wantsLocation = has(q, locationWords) ||
     (has(q, ['kahan', 'کہاں', 'कहाँ']) && has(q, ['jamia', 'جامعہ', 'waqay', 'located', 'situated', 'madrasa']));
   const wantsContact = has(q, contactWords);
   const wantsTiming = has(q, timingWords);
@@ -1205,9 +1208,16 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   const effCourse = courseId || (followUp && (wantsContent || wantsTiming || wantsFee) ? ctx.courseId : undefined);
   const effSection = section || (followUp ? ctx.section : undefined);
 
-  const anyIntent = wantsFee || wantsAdmission || wantsDocs || wantsTeacher || wantsHostel || wantsFood ||
+  let anyIntent = wantsFee || wantsAdmission || wantsDocs || wantsTeacher || wantsHostel || wantsFood ||
     wantsCourseList || !!courseId || wantsContent || wantsLocation || wantsContact || wantsTiming ||
     wantsAbout || wantsDonation || wantsResult || wantsNews || wantsFree || wantsLibrary || wantsDegree;
+  // Aam andaaz ka location sawal: "kahan hai?", "ye kidhar hai", "jaga batao".
+  // Koi aur irada na ho to ye Jamia ki location hi hai, sorry nahi aana chahiye.
+  if (!wantsLocation && !anyIntent &&
+      has(q, ['kahan', 'kidhar', 'jaga', 'jagah', 'کہاں', 'کدھر', 'جگہ', 'कहाँ', 'किधर', 'जगह'])) {
+    wantsLocation = true;
+    anyIntent = true;
+  }
 
   // Normal guftagu pehle pehchano. Jamia ka sawal saath ho to data wala
   // jawab chalega, sirf salaam/shukriya ka chhota sa jawab aage jud jayega.
@@ -1451,7 +1461,8 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       '**Jamia ki location**\nجامعہ شیرربانی مانانوالہ (Jamia Sher-e-Rabbani), Mananwala, District Sheikhupura, Punjab, Pakistan.\n' +
       `Google Maps par rasta: ${MAPS}`);
     nextChips = ['Contact', 'Admission', 'Courses'];
-  } else if (wantsContact) {
+  }
+  if (wantsContact) {
     push('contact', posOf(q, contactWords), CONTACT);
   }
 
@@ -1479,7 +1490,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       return {
         text: friendlyPrefix + general,
         chips: QUICK,
-        needsAi: general.includes('mere tayar alfaaz mein darj nahi'),
+        needsAi: general.includes('mere tayar alfaaz mein darj nahi') || general.includes('live maloomat hai'),
       };
     }
     // Samajh na aaye ya Jamia se bahar ka sawal ho to ghalat maloomat
@@ -1510,7 +1521,10 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   }
 
   parts.sort((a, b) => a.pos - b.pos);
-  return { text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'), chips: nextChips };
+  // Sirf na-maloom topic wala sorry ho to pehle Gemini AI se jawab lo,
+  // AI bhi na de sakay to yehi sorry aayega. Pakke jawab local hi rehte hain.
+  const onlyUnknown = parts.length === 1 && parts[0].key === 'unknown-topic';
+  return { text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'), chips: nextChips, needsAi: onlyUnknown };
 }
 
 export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
