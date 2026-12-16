@@ -17,7 +17,9 @@ import { ALL_COURSES } from '@/data/coursesData';
  * world, science, maths, computer, health basics, study advice, word
  * meanings and translations) and says sorry plainly, with the contact
  * number, when it truly does not know or live data is needed.
- * No API key, no paid service.
+ * Jab bot ke paas pakka jawab na ho to sawal server ke /api/chat route
+ * se Google Gemini (free tier) ko jata hai; key sirf server par hai.
+ * AI na mile to yehi sorry wala jawab aata hai, chat kabhi nahi rukti.
  */
 
 interface FeeStructure {
@@ -1129,7 +1131,7 @@ function generalAnswer(raw: string, q: string): string | null {
   return null;
 }
 
-function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[] } {
+function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
   const q = norm(raw);
   const words = q.split(' ').filter(Boolean);
   const parts: { key: string; pos: number; text: string }[] = [];
@@ -1470,8 +1472,16 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       return { text: classFees(data, ctx.cls, ctx.section), chips: ['Admission', 'Hostel', 'Contact'] };
     }
     // Jamia se bahar ka aam sawal: general knowledge se jawab do.
+    // Sirf wo lafz jiska matlab/tarjuma tayar list mein nahi, wo AI ko
+    // jata hai; baqi pakke jawab local hi rehte hain, quota bhi bachta hai.
     const general = generalAnswer(raw, q);
-    if (general) return { text: friendlyPrefix + general, chips: QUICK };
+    if (general) {
+      return {
+        text: friendlyPrefix + general,
+        chips: QUICK,
+        needsAi: general.includes('mere tayar alfaaz mein darj nahi'),
+      };
+    }
     // Samajh na aaye ya Jamia se bahar ka sawal ho to ghalat maloomat
     // dene ki jagah saaf sorry kaho, rehnumai karo aur rabta number do.
     // Jawab user ki apni zabaan mein.
@@ -1495,14 +1505,15 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
             'aur aam guftagu bhi kar sakta hoon.\n' +
             'Aap kis baare mein pooch rahe hain? Sawal doosre alfaaz mein likh dein, maslan "Alamiya Dom ki fees kitni hai?", ' +
             'ya rabta kar lein. ' + CONTACT_LINE;
-    return { text: sorryText, chips: QUICK };
+    // Pakka jawab nahi mila: pehle AI se poocho, na mile to yehi sorry.
+    return { text: sorryText, chips: QUICK, needsAi: true };
   }
 
   parts.sort((a, b) => a.pos - b.pos);
   return { text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'), chips: nextChips };
 }
 
-export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[] } {
+export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
   const result = answerInner(raw, data, ctx);
   // Pichla jawab yaad rakho taake "dobara batao" aur follow-up chal sakay.
   ctx.lastBot = result.text;
@@ -1622,18 +1633,40 @@ export default function JamiaChatbot() {
 
   if (pathname?.startsWith('/admin')) return null;
 
-  const ask = (raw: string) => {
+  const ask = async (raw: string) => {
     const text = raw.trim();
     if (!text || typing) return;
     setInput('');
+    const history = msgs.slice(-8);
     setMsgs((m) => [...m, { from: 'user', text }]);
     setTyping(true);
-    const { text: reply, chips: next } = buildAnswer(text, data, ctxRef.current);
+    const local = buildAnswer(text, data, ctxRef.current);
+    let reply = local.text;
+    // Pakka jawab na mile to server se Gemini AI ka jawab lo. Key server
+    // par hai, yahan sirf /api/chat bulaya jata hai. AI fail ho, key na
+    // ho ya dair ho jaye to local sorry wala jawab hi aayega.
+    if (local.needsAi) {
+      try {
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(20000),
+          body: JSON.stringify({ message: text, history }),
+        });
+        if (r.ok) {
+          const v = (await r.json()) as { text?: string };
+          if (typeof v.text === 'string' && v.text.trim()) {
+            reply = v.text.trim();
+            ctxRef.current.lastBot = reply;
+          }
+        }
+      } catch { /* local jawab hazir hai */ }
+    }
     window.setTimeout(() => {
       setMsgs((m) => [...m, { from: 'bot', text: reply }]);
-      setChips(next);
+      setChips(local.chips);
       setTyping(false);
-    }, 650);
+    }, local.needsAi ? 150 : 650);
   };
 
   const reset = () => {
