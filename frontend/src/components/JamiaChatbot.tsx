@@ -52,10 +52,6 @@ const CONTACT =
   '• Email: jamiashererabbani07@gmail.com\n' +
   '• Pata: جامعہ شیرربانی مانانوالہ (Jamia Sher-e-Rabbani), Mananwala, District Sheikhupura, Punjab, Pakistan\n' +
   `• Google Maps location: ${MAPS}`;
-const NOT_LISTED =
-  'Ye maloomat website par darj nahi hai, is liye main andaza nahi laga sakta. ' +
-  'Sahi maloomat ke liye Jamia se rabta karein.\n\n' + CONTACT;
-
 const ABOUT =
   '**Jamia Sher-e-Rabbani ka taaruf**\n' +
   'Jamia Sher-e-Rabbani Mananwala Quran o Sunnat ki taleem, talba ki rohani tarbiyat aur Islami aqdar ke tahaffuz ke liye qaim Ahl-e-Sunnat ka mustanad deeni o taleemi idara hai.\n' +
@@ -66,14 +62,6 @@ const ABOUT =
   '• Shahadat-ul-Alamiya degree HEC se MA Arabic / Islamiat ke masawi tasleem shuda\n' +
   '• Website ke mutabiq: 1,200+ talba, 45+ asatiza, 12 academic programs, 5,000+ farigh-ut-tehseel ulama\n' +
   '• Mission: Ilm, kirdar sazi aur rohani tarbiyat ke zariye Quran, Sunnat, Islami uloom aur insaniyat ki musalsal khidmat.';
-
-const HOSTEL =
-  '**Hostel, rehaish aur khana**\n' +
-  '• Doosre shehron aur door daraz ke talba o talibat ke liye pur-aman aur mayari hostel ka intizam mojood hai\n' +
-  '• Baqaida nizam-e-taam (khana) aur security ka mukammal intizam hai\n' +
-  '• Talba aur talibat ke liye alag alag purdah-dar aur mehfooz campus\n' +
-  '• Mustahiq aur nadar talba ke liye sadqat o khairat fund se muft taleem, kutub, rehaish aur mukammal kifalat ki khusoosi gunjaish rakhi jati hai\n' +
-  'Fees munasib aur asaan aqsaat mein hai. Kisi class ki fees poochni ho to class ka naam likh dein.\n\n' + CONTACT;
 
 const FACILITIES =
   '**Sahoolat**\n' +
@@ -182,33 +170,526 @@ const COURSE_KEYS: Record<number, string[]> = {
 const rs = (n?: number) => (typeof n === 'number' && n > 0 ? `Rs ${n.toLocaleString('en-PK')}` : null);
 const clean = (s: string) =>
   s.replace(/۱۰۰٪\s*مفت|100%\s*مفت|مفت\s*(تعلیم|رہائش|طعام|ہاسٹل)/g, 'مناسب فیس و آسان اقساط کے ساتھ سہولت').trim();
+const CONTACT_LINE = 'Rabta: Registrar 0309 7354874, Vice Chancellor 0314 4081516 (WhatsApp bhi).';
+
+export interface BotData {
+  fees: FeeStructure[];
+  feeConfig: FeeConfig | null;
+  schedule: AdmissionSchedule | null;
+  requirements: Requirement[];
+  apiCourses: ApiCourse[];
+  apiFaculty: ApiFaculty[];
+  news: NewsItem[];
+}
+export const EMPTY_BOT_DATA: BotData = {
+  fees: [], feeConfig: null, schedule: null, requirements: [], apiCourses: [], apiFaculty: [], news: [],
+};
 
 function norm(s: string): string {
   return s.toLowerCase()
     .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
     .replace(/[ً-ٰٟ]/g, '')
-    .replace(/[^a-z0-9؀-ۿ\s'-]/g, ' ')
+    .replace(/[^a-z0-9؀-ۿऀ-ॿ\s']/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
-// tolerant keyword test: exact, common misspellings, or 1-edit fuzzy on long words
+// Tolerant keyword test. Short words match exactly only, so "hi" never
+// matches "history" and a stray word never drags in a whole topic.
 function has(q: string, words: string[]): boolean {
   const tokens = q.split(' ');
   return words.some((w) => {
-    if (w.includes(' ') || /[؀-ۿ]/.test(w)) return q.includes(w);
-    if (tokens.some((t) => t === w || t.startsWith(w))) return true;
+    if (w.includes(' ') || /[؀-ۿऀ-ॿ]/.test(w)) return q.includes(w);
+    if (tokens.some((t) => t === w)) return true;
+    if (w.length >= 4 && tokens.some((t) => t.startsWith(w) && t.length - w.length <= 3)) return true;
     if (w.length >= 5) {
+      // Sirf asal 1-edit ghalti: ek harf badla, ghata, barha ya ulta.
+      // "khana" ko "khabar" se match nahi hona chahiye.
       return tokens.some((t) => {
-        if (Math.abs(t.length - w.length) > 1) return false;
-        let diff = 0;
-        for (let i = 0; i < Math.min(t.length, w.length); i++) if (t[i] !== w[i]) diff++;
-        return diff <= 1;
+        if (t[0] !== w[0] || Math.abs(t.length - w.length) > 1) return false;
+        if (t.length === w.length) {
+          const diffAt: number[] = [];
+          for (let i = 0; i < w.length; i++) if (t[i] !== w[i]) diffAt.push(i);
+          if (diffAt.length === 1) return true;
+          return diffAt.length === 2 && diffAt[1] === diffAt[0] + 1 &&
+            t[diffAt[0]] === w[diffAt[1]] && t[diffAt[1]] === w[diffAt[0]];
+        }
+        const [short, long] = t.length < w.length ? [t, w] : [w, t];
+        let i = 0; let j = 0; let skipped = false;
+        while (i < short.length && j < long.length) {
+          if (short[i] === long[j]) { i++; j++; }
+          else if (!skipped) { skipped = true; j++; }
+          else return false;
+        }
+        return true;
       });
     }
     return false;
   });
 }
+function posOf(q: string, words: string[]): number {
+  let best = Number.MAX_SAFE_INTEGER;
+  for (const w of words) {
+    const i = q.indexOf(w);
+    if (i >= 0 && i < best) best = i;
+  }
+  return best === Number.MAX_SAFE_INTEGER ? 9999 : best;
+}
 
 const QUICK = ['Fees', 'Admission', 'Courses', 'Teachers', 'Hostel', 'Location', 'Contact'];
+
+function findClass(q: string): string | null {
+  let best: string | null = null; let bestLen = 0;
+  for (const cls of CLASSES) {
+    for (const n of [cls.toLowerCase(), ...(CLASS_ALIASES[cls] || [])]) {
+      const nn = n.replace(/-/g, ' ');
+      if (q.includes(nn) && nn.length > bestLen) { best = cls; bestLen = nn.length; }
+    }
+  }
+  return best;
+}
+function findCourse(q: string): number | null {
+  let best: number | null = null; let bestLen = 0;
+  for (const c of ALL_COURSES) {
+    for (const n of COURSE_KEYS[c.id] || []) {
+      const nn = n.replace(/-/g, ' ');
+      if (q.includes(nn) && nn.length > bestLen) { best = c.id; bestLen = nn.length; }
+    }
+  }
+  return best;
+}
+// Longest key wins, so "vice chancellor" never matches the Chancellor.
+function findTeacher(q: string): Teacher | null {
+  let best: Teacher | null = null; let bestLen = 0;
+  for (const t of TEACHERS) {
+    for (const k of t.keys) {
+      if (q.includes(k) && k.length > bestLen) { best = t; bestLen = k.length; }
+    }
+  }
+  return best;
+}
+
+type FeeMode = 'all' | 'monthly' | 'admission' | 'phase';
+function feeBlock(f: FeeStructure, mode: FeeMode = 'all'): string {
+  const parts: string[] = [];
+  const add = (label: string, v?: number) => { const s = rs(v); if (s) parts.push(`• ${label}: ${s}`); };
+  if (mode === 'all' || mode === 'admission') { add('Admission fee', f.admissionFee); add('Registration fee', f.registrationFee); }
+  if (mode === 'all' || mode === 'phase') { add('Phase 1 fee', f.phase1Fee); add('Phase 2 fee', f.phase2Fee); add('Phase 3 fee', f.phase3Fee); }
+  if (mode === 'all' || mode === 'monthly') add('Monthly fee', f.monthlyFee);
+  if (mode === 'all') { add('Annual charges', f.annualCharges ?? f.annualFee); add('Exam fee', f.examFee); }
+  const sec = f.sectionType ? ` (${f.sectionType} Section)` : '';
+  const empty = mode === 'monthly'
+    ? 'Is class ki monthly fee admin dashboard mein darj nahi hai.'
+    : 'Fee ki tafseel admin dashboard mein abhi darj nahi hai.';
+  return `**${f.classProgram}${sec}**\n${parts.length ? parts.join('\n') : empty}`;
+}
+
+function classFees(data: BotData, cls: string, section?: string, mode: FeeMode = 'all'): string {
+  let rows = data.fees.filter((f) => f.classProgram?.toLowerCase() === cls.toLowerCase());
+  if (section) {
+    const filtered = rows.filter((f) => (f.sectionType || '').toLowerCase().includes(section));
+    if (filtered.length) rows = filtered;
+  }
+  const special = data.schedule?.specialFees?.[cls];
+  if (rows.length) {
+    let out = rows.map((f) => feeBlock(f, mode)).join('\n\n');
+    if (special && mode !== 'monthly') {
+      out += `\n\n**Khusoosi admission fee**\n• Normal: ${rs(special.normal) || ''}` +
+        (special.urgent ? `\n• Urgent: ${rs(special.urgent)}` : '');
+    }
+    out += '\n\nYe fees admin dashboard ke current data se hain, asaan aqsaat mein hai.';
+    return out;
+  }
+  if (special && mode !== 'monthly') {
+    return `**${cls}**\n• Admission fee (normal): ${rs(special.normal) || ''}` +
+      (special.urgent ? `\n• Admission fee (urgent): ${rs(special.urgent)}` : '');
+  }
+  if (!data.fees.length) return 'Fees ka data abhi load ho raha hai, chand second baad dobara poochain.';
+  return `${cls} ki fees admin dashboard mein abhi darj nahi mili. ${CONTACT_LINE}`;
+}
+
+function generalFees(data: BotData, wantAllList: boolean): string {
+  const head = data.feeConfig?.admissionFee || data.feeConfig?.registrationFee
+    ? `**Fees**\nSession ${data.feeConfig.session || ''} ki aam admission fee ${rs(data.feeConfig.admissionFee) || ''}` +
+      (data.feeConfig.registrationFee ? ` aur registration fee ${rs(data.feeConfig.registrationFee)} hai.` : ' hai.')
+    : '**Fees**\nFees har class ki alag hai aur admin dashboard ke current data se aati hai.';
+  if (wantAllList && data.fees.length) {
+    const seen = new Set<string>();
+    const lines: string[] = [];
+    for (const f of data.fees) {
+      const key = `${f.classProgram}|${f.sectionType || ''}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const bits = [rs(f.admissionFee) && `admission ${rs(f.admissionFee)}`,
+        rs(f.registrationFee) && `registration ${rs(f.registrationFee)}`,
+        rs(f.monthlyFee) && `monthly ${rs(f.monthlyFee)}`].filter(Boolean).join(', ');
+      lines.push(`• **${f.classProgram}${f.sectionType ? ` (${f.sectionType})` : ''}**: ${bits || 'dashboard mein darj nahi'}`);
+    }
+    return head + '\n\n**Tamam classes ki fees**\n' + lines.join('\n') +
+      '\n\nKisi ek class ki mukammal tafseel ke liye class ka naam likh dein.';
+  }
+  return head + '\n\nKis class ki fees janna chahte hain? Class ka naam likh dein, maslan "Alamiya Dom", "Hifz" ya "Sanawiya Khasa Awal".\n' +
+    'Classes: ' + CLASSES.join(', ') + '.';
+}
+
+function admissionWhen(data: BotData): string {
+  const lines: string[] = ['**Admission kab hai**'];
+  if (data.schedule?.academicYear) lines.push(`Admission academic year ${data.schedule.academicYear} ke liye hai.`);
+  if (data.schedule?.phases?.length) {
+    lines.push(data.schedule.phases.map((p) => `• ${p.name}: ${p.startDate} se ${p.endDate} tak`).join('\n'));
+  } else {
+    lines.push('Admission ki tareekhein website par abhi darj nahi hain.');
+  }
+  if (data.schedule?.lateFee?.enabled && data.schedule.lateFee.amountPerDay) {
+    lines.push(`Late fee: Rs ${data.schedule.lateFee.amountPerDay} rozana.`);
+  }
+  return lines.join('\n');
+}
+
+function docsAnswer(data: BotData): string {
+  if (data.requirements.length) {
+    const items = data.requirements.filter((r) => r.text)
+      .map((r) => `• ${r.title ? `**${r.title}:** ` : ''}${r.text}`).join('\n');
+    if (items) return '**Zaroori documents aur sharaait**\n' + items +
+      '\n• Interview o test ke waqt asal asnad aur shanakhti card saath lana laazmi hoga';
+  }
+  return FALLBACK_DOCS;
+}
+
+function coursesList(): string {
+  const lines = ['**Jamia ke courses**'];
+  ALL_COURSES.forEach((c, i) => lines.push(`${i + 1}. **${c.title}**, muddat ${c.duration}`));
+  lines.push('Kis course ki tafseel chahiye? Naam likh dein, maslan "Dars-e-Nizami mein kya parhaya jata hai?"');
+  return lines.join('\n');
+}
+
+function courseAnswer(id: number, q: string): string {
+  const c = ALL_COURSES.find((x) => x.id === id);
+  if (!c) return coursesList();
+  const wantContent = has(q, ['parhaya', 'padhaya', 'parhai', 'padhai', 'subject', 'subjects', 'mazmoon', 'mazameen',
+    'kitab', 'kitabein', 'books', 'syllabus', 'nisaab', 'curriculum', 'kya hai is mein', 'مضامین', 'کتابیں', 'نصاب', 'विषय', 'पाठ्यक्रम', 'पढ़ाया']);
+  const wantDuration = has(q, ['muddat', 'duration', 'kitne saal', 'kitna arsa', 'saal ka', 'سال', 'अवधि', 'कितने साल']);
+  const wantElig = has(q, ['eligibility', 'ahliyat', 'sharaait', 'umar', 'age', 'qualification', 'kis ke liye', 'kiske liye', 'اہلیت', 'عمر', 'योग्यता', 'उम्र']);
+  const wantFuture = has(q, ['future', 'nokri', 'job', 'career', 'mustaqbil', 'baad mein kya', 'مستقبل', 'نوکری', 'भविष्य', 'नौकरी']);
+  const asked = [wantContent, wantDuration, wantElig, wantFuture].filter(Boolean).length;
+
+  // Sirf utna jawab jitna poocha gaya hai.
+  if (asked === 1 && wantDuration) return `**${c.title}**\nMuddat: ${c.duration} | Level: ${c.level}`;
+  if (asked >= 1 && wantContent && !wantElig && !wantFuture) {
+    const lines = [`**${c.title} mein kya parhaya jata hai**`];
+    if (c.curriculumStages?.length) {
+      lines.push(c.curriculumStages.map((s) =>
+        `• **${s.stage}** (${s.equivalent})\n  Mazameen: ${s.subjects.join(', ')}\n  Kutub: ${s.books.join(', ')}`).join('\n'));
+    }
+    if (!c.curriculumStages?.length && c.curriculumSubjects?.length) lines.push('**Mazameen**\n' + c.curriculumSubjects.map((s) => '• ' + s).join('\n'));
+    if (!c.curriculumStages?.length && c.booksTaught?.length) lines.push('**Parhai jaane wali kutub**\n' + c.booksTaught.map((b) => '• ' + b).join('\n'));
+    if (lines.length === 1) lines.push(clean(c.desc));
+    return lines.join('\n\n');
+  }
+  if (asked >= 1 && wantElig && !wantContent && !wantFuture) {
+    return `**${c.title}, dakhle ki ahliyat**\n` +
+      (c.eligibility?.length ? c.eligibility.map((e) => '• ' + e).join('\n') : clean(c.desc));
+  }
+  if (asked >= 1 && wantFuture && !wantContent && !wantElig) {
+    const lines = [`**${c.title} ke baad**`];
+    if (c.learningOutcomes?.length) lines.push(c.learningOutcomes.map((o) => '• ' + o).join('\n'));
+    if (c.futureProspects?.length) lines.push(c.futureProspects.map((o) => '• ' + o).join('\n'));
+    return lines.join('\n');
+  }
+  // Aam tafseel: mukhtasar taaruf, poora page nahi.
+  const overview = clean(c.overview).split(/(?<=[۔.])\s+/).slice(0, 2).join(' ');
+  return `**${c.title}**\nMuddat: ${c.duration} | Level: ${c.level}\n${overview}\n\n` +
+    'Mazeed jo janna ho wo poochain: mazameen, ahliyat, fees ya admission.';
+}
+
+function teacherCard(t: Teacher): string {
+  return `**${t.name}**\n• Ohda: ${t.role}\n• Shoba: ${t.dept}\n• Taleem: ${t.edu}\n• Maharat: ${t.spec}`;
+}
+
+const COURSE_TEACHER_KEYS: Record<number, string[]> = {
+  1: ['jami shah', 'asad abbas'],
+  2: ['ali hamza', 'murtaza'],
+  3: ['controller', 'hamid'],
+  5: ['kashif', 'ali hamza'],
+};
+
+export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[] } {
+  const q = norm(raw);
+  const words = q.split(' ').filter(Boolean);
+  const parts: { key: string; pos: number; text: string }[] = [];
+  const push = (key: string, pos: number, text: string) => {
+    if (!parts.some((p) => p.key === key)) parts.push({ key, pos, text });
+  };
+  let nextChips = QUICK;
+
+  const cls = findClass(q);
+  const courseId = findCourse(q);
+  const namedTeacher = findTeacher(q);
+  const section = has(q, ['talibat', 'female', 'ladies', 'banat', 'khawateen', 'mahila', 'طالبات', 'بنات', 'महिला'])
+    ? 'talibat'
+    : has(q, ['tulba', 'male', 'boys', 'طلبہ']) ? 'tulba' : undefined;
+
+  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'فیس', 'फीस', 'शुल्क'];
+  const admissionWords = ['admission', 'admisson', 'admision', 'dakhla', 'dakhila', 'apply', 'enroll', 'داخلہ', 'दाखिला', 'प्रवेश', 'एडमिशन'];
+  const docsWords = ['document', 'documents', 'kagaz', 'kaghaz', 'requirements', 'requirement', 'دستاویز', 'کاغذات', 'दस्तावेज़', 'कागजात'];
+  const teacherWords = ['teacher', 'teachers', 'teachr', 'ustad', 'ustaz', 'faculty', 'professor', 'asatiza', 'shikshak', 'adhyapak', 'استاد', 'اساتذہ', 'ٹیچر', 'शिक्षक', 'अध्यापक'];
+  const femaleWords = ['female', 'talibat', 'banat', 'ladies', 'ustani', 'muallima', 'khawateen', 'mahila', 'بنات', 'طالبات', 'معلمہ', 'महिला'];
+  const hostelWords = ['hostel', 'hostle', 'rehaish', 'rehais', 'chhatravas', 'ہاسٹل', 'رہائش', 'छात्रावास', 'हॉस्टल'];
+  const courseWords = ['course', 'courses', 'shoba', 'shobay', 'program', 'programs', 'کورس', 'شعبہ', 'पाठ्यक्रम'];
+  const contentWords = ['parhaya', 'padhaya', 'parhai', 'padhai', 'subject', 'subjects', 'mazameen', 'syllabus', 'nisaab', 'مضامین', 'نصاب', 'विषय', 'पढ़ाया'];
+  const locationWords = ['location', 'locaton', 'address', 'pata', 'map', 'maps', 'rasta', 'پتہ', 'पता', 'स्थान'];
+  const contactWords = ['contact', 'rabta', 'phone', 'number', 'whatsapp', 'email', 'call', 'رابطہ', 'نمبر', 'संपर्क', 'नंबर'];
+  const timingWords = ['timing', 'timings', 'auqat', 'waqt', 'اوقات', 'وقت', 'समय'];
+  const countWords = ['kitni', 'kitna', 'kitne', 'kitnay', 'tadaad', 'how many', 'कितनी', 'कितने', 'संख्या'];
+  const listWords = ['list', 'kon kon', 'kaun kaun', 'tamam', 'sab ki', 'sab ke', 'all', 'کون کون', 'कौन कौन', 'सभी'];
+
+  const wantsHostel = has(q, hostelWords);
+  const wantsFood = has(q, ['khana', 'taam', 'mess', 'کھانا', 'खाना']);
+  const wantsAdmission = has(q, admissionWords);
+  const wantsDocs = has(q, docsWords);
+  const wantsFemale = has(q, femaleWords);
+  const wantsTeacher = has(q, teacherWords) || !!namedTeacher || has(q, ['principal', 'prinsapal', 'پرنسپل', 'प्रधानाचार्य']);
+  const wantsCourseList = has(q, courseWords) && !courseId;
+  const wantsContent = has(q, contentWords);
+  const wantsLocation = has(q, locationWords) ||
+    (has(q, ['kahan', 'کہاں', 'कहाँ']) && has(q, ['jamia', 'جامعہ', 'waqay', 'located', 'situated', 'madrasa']));
+  const wantsContact = has(q, contactWords);
+  const wantsTiming = has(q, timingWords);
+  const wantsCount = has(q, countWords);
+  const wantsList = has(q, listWords);
+  const wantsWhen = has(q, ['kab', 'when', 'date', 'tareekh', 'last date', 'کب', 'तारीख', 'कब']);
+  const wantsHow = has(q, ['kaise', 'kese', 'tareeqa', 'process', 'procedure', 'steps', 'کیسے', 'طریقہ', 'कैसे', 'तरीका']);
+  const wantsAbout = has(q, ['about', 'taaruf', 'history', 'tareekh e jamia', 'founder', 'bani', 'kab bana', 'affiliation', 'ilhaaq', 'hec', 'wafaq', 'تعارف', 'تاریخ', 'بانی', 'इतिहास']);
+  const wantsDonation = has(q, ['donation', 'donate', 'zakat', 'sadqa', 'sadaqah', 'atiya', 'atiyaat', 'عطیہ', 'زکوٰۃ', 'صدقہ', 'दान', 'ज़कात']);
+  const wantsResult = has(q, ['result', 'roll number', 'roll slip', 'marks', 'نتیجہ', 'رزلٹ', 'परिणाम']);
+  const wantsNews = has(q, ['news', 'event', 'events', 'khabar', 'khabrain', 'announcement', 'خبر', 'تقریب', 'समाचार']);
+  const wantsFree = has(q, ['muft', 'free', 'wazifa', 'scholarship', 'mustahiq', 'discount', 'riayat', 'مفت', 'وظیفہ', 'मुफ्त', 'छात्रवृत्ति']);
+  const wantsLibrary = has(q, ['library', 'kutub khana', 'لائبریری', 'पुस्तकालय']);
+  const wantsDegree = has(q, ['degree', 'certificate', 'sanad', 'asnad', 'سند', 'ڈگری', 'डिग्री']);
+  const greeting = has(q, ['salam', 'assalam', 'hello', 'السلام', 'سلام', 'नमस्ते']);
+  const thanks = has(q, ['shukriya', 'thanks', 'thank', 'jazak', 'شکریہ', 'धन्यवाद']);
+  const followUp = /^(aur|or|and|phir|to|uski|iski|us ka|is ka|uska|iska|wo|yeh|ye)\b/.test(q) || words.length <= 3;
+
+  // Fees ka irada sirf fee wale alfaaz se banta hai. "kitni" akela fee nahi hai,
+  // warna "female teachers kitni hain" par fee list aa jati thi.
+  let wantsFee = has(q, feeWords);
+  const wantsDurationQ = has(q, ['muddat', 'duration', 'kitne saal', 'kitna arsa', 'अवधि', 'कितने साल']);
+  if (!wantsFee && wantsCount && (cls || courseId) && !wantsTeacher && !wantsAdmission && !wantsHostel &&
+      !wantsDurationQ && !wantsContent) wantsFee = true;
+  if (!wantsFee && followUp && ctx.topic === 'fees' && wantsHostel) wantsFee = true;
+  if (!wantsFee && followUp && words.length <= 3 && wantsCount && ctx.cls) wantsFee = true;
+
+  const effCls = cls || (followUp && (wantsFee || wantsAdmission) ? ctx.cls : undefined);
+  const effCourse = courseId || (followUp && (wantsContent || wantsTiming || wantsFee) ? ctx.courseId : undefined);
+  const effSection = section || (followUp ? ctx.section : undefined);
+
+  const anyIntent = wantsFee || wantsAdmission || wantsDocs || wantsTeacher || wantsHostel || wantsFood ||
+    wantsCourseList || !!courseId || wantsContent || wantsLocation || wantsContact || wantsTiming ||
+    wantsAbout || wantsDonation || wantsResult || wantsNews || wantsFree || wantsLibrary || wantsDegree;
+
+  if (greeting && !anyIntent) {
+    return { text: 'Wa Alaikum Assalam! Khush aamdeed. Fees, admission, courses ya teachers, jo janna ho poochain.', chips: QUICK };
+  }
+  if (thanks && !anyIntent) {
+    return { text: 'JazakAllah khairan! Aur koi sawal ho to poochain, main hazir hoon.', chips: QUICK };
+  }
+
+  // Teachers: naam ya ohda poocha to sirf wohi shakhs. Tadaad poochi to sirf tadaad.
+  if (wantsTeacher) {
+    if (namedTeacher) {
+      push('teacher-named', posOf(q, namedTeacher.keys), teacherCard(namedTeacher));
+    }
+    if (has(q, ['principal', 'prinsapal', 'پرنسپل', 'प्रधानाचार्य']) && !namedTeacher) {
+      push('principal', posOf(q, ['principal', 'پرنسپل']),
+        '**Shoba Banat ki Principal**\nمحترمہ نسرین اختر، پرنسپل شعبہ بنات');
+    }
+    if (wantsFemale && !namedTeacher) {
+      if (wantsCount && !wantsList) {
+        push('female-count', posOf(q, femaleWords),
+          `**Female teachers**\nShoba Banat mein kul ${FEMALE_TEACHERS.length} asatiza hain. Principal محترمہ نسرین اختر hain.`);
+      } else {
+        push('female-list', posOf(q, femaleWords),
+          '**Shoba Banat ki asatiza**\n' + FEMALE_TEACHERS.map((t) => '• ' + t).join('\n'));
+      }
+    } else if (wantsFemale && namedTeacher) {
+      // Maslan: "Vice Chancellor kon hain aur female teachers kitni hain?"
+      if (wantsCount && !wantsList) {
+        push('female-count', posOf(q, femaleWords),
+          `**Female teachers**\nShoba Banat mein kul ${FEMALE_TEACHERS.length} asatiza hain. Principal محترمہ نسرین اختر hain.`);
+      } else {
+        push('female-list', posOf(q, femaleWords),
+          '**Shoba Banat ki asatiza**\n' + FEMALE_TEACHERS.map((t) => '• ' + t).join('\n'));
+      }
+    }
+    if (!namedTeacher && !wantsFemale && !has(q, ['principal', 'prinsapal', 'پرنسپل'])) {
+      if (effCourse && COURSE_TEACHER_KEYS[effCourse]) {
+        const rel = TEACHERS.filter((t) => COURSE_TEACHER_KEYS[effCourse].some((k) => t.keys.includes(k)));
+        push('course-teachers', posOf(q, teacherWords),
+          '**Is shobay ke asatiza**\n' + rel.map((t) => `• **${t.name}**\n  ${t.role}`).join('\n'));
+      } else if (wantsCount && !wantsList) {
+        push('teacher-count', posOf(q, teacherWords),
+          `**Asatiza ki tadaad**\nWebsite par ${TEACHERS.length} asatiza o intizamia darj hain, aur Shoba Banat mein ${FEMALE_TEACHERS.length} asatiza alag hain.`);
+      } else {
+        const lines = ['**Jamia ke asatiza aur intizamia**'];
+        for (const t of TEACHERS) lines.push(`• **${t.name}**\n  ${t.role}`);
+        if (data.apiFaculty.length) {
+          const extra = data.apiFaculty.filter((f) => f.name)
+            .map((f) => `• **${f.name}**${f.designation ? `\n  ${f.designation}` : ''}`);
+          if (extra.length) lines.push('**Website par darj mazeed faculty**\n' + extra.join('\n'));
+        }
+        lines.push('Shoba Banat ki asatiza ke liye "female teachers" likh dein.');
+        push('teacher-list', posOf(q, teacherWords), lines.join('\n'));
+      }
+    }
+    nextChips = ['Female teachers', 'Courses', 'Admission', 'Contact'];
+  }
+
+  // Fees
+  if (wantsFee) {
+    const mode: FeeMode = has(q, ['monthly', 'mahana', 'mahina', 'ماہانہ', 'मासिक']) ? 'monthly'
+      : has(q, ['phase', 'qist', 'aqsaat', 'installment', 'قسط', 'किस्त']) ? 'phase'
+      : has(q, ['admission fee', 'dakhla fee']) ? 'admission' : 'all';
+    if (wantsHostel && !cls && !courseId) {
+      push('hostel-fee', posOf(q, hostelWords),
+        '**Hostel ki fees**\nHostel ki alag fees website ya admin dashboard mein darj nahi hai, is liye main andaza nahi laga sakta. ' +
+        'Class ki fees alag hai, class ka naam bata dein to wo bata deta hoon.\n' + CONTACT_LINE);
+    } else if (effCls) {
+      push('fees', posOf(q, feeWords), classFees(data, effCls, effSection, mode));
+    } else if (effCourse === 1) {
+      push('fees', posOf(q, feeWords), classFees(data, 'Hifz-ul-Quran', effSection, mode));
+    } else if (effCourse === 3) {
+      push('fees', posOf(q, feeWords), classFees(data, "Tajweed-o-Qira'at", effSection, mode));
+    } else if (effCourse === 5) {
+      push('fees', posOf(q, feeWords),
+        classFees(data, 'Takhassus Awal', effSection, mode) + '\n\n' + classFees(data, 'Takhassus Dom', effSection, mode));
+    } else if (effCourse === 7) {
+      push('fees', posOf(q, feeWords),
+        classFees(data, 'Almiya Khasusi Part One', effSection, mode) + '\n\n' + classFees(data, 'Almiya Khasusi Part Two', effSection, mode));
+    } else if (effCourse) {
+      push('fees', posOf(q, feeWords),
+        'Is course ki fees class ke hisaab se hai. Apni class ka naam bata dein, maslan "Alamiya Awal" ya "Sanawiya Khasa Dom", to exact fees bata deta hoon.');
+    } else {
+      push('fees', posOf(q, feeWords), generalFees(data, wantsList || has(q, ['tamam classes', 'sab classes', 'har class'])));
+    }
+    nextChips = ['Admission', 'Hostel', 'Courses', 'Contact'];
+  }
+
+  // Admission: kab poocha to tareekhein, tareeqa poocha to marhalay, aam sawal par mukhtasar.
+  if (wantsAdmission) {
+    if (wantsHow && !wantsWhen) {
+      push('admission-how', posOf(q, admissionWords), ADMISSION_STEPS);
+    } else if (wantsWhen || wantsDocs || wantsFee || parts.length) {
+      push('admission-when', posOf(q, admissionWords), admissionWhen(data));
+    } else {
+      push('admission', posOf(q, admissionWords),
+        admissionWhen(data) + '\n\nDocuments ya admission ke tareeqay ke baare mein poochna ho to bata dein.');
+    }
+    nextChips = ['Fees', 'Documents', 'Courses', 'Location'];
+  }
+  if (wantsDocs) {
+    push('docs', posOf(q, docsWords), docsAnswer(data));
+    nextChips = ['Admission', 'Fees', 'Contact'];
+  }
+
+  // Courses: content poocha to sirf mazameen, fees/admission ke saath course detail nahi thoonsna.
+  if (!wantsFee && !wantsTeacher) {
+    if (effCourse && (wantsContent || has(q, courseWords) || words.length <= 6 || wantsTiming === false)) {
+      if (wantsContent || has(q, courseWords) || !wantsAdmission) {
+        push('course', posOf(q, [...(COURSE_KEYS[effCourse] || []), ...contentWords]), courseAnswer(effCourse, q));
+        nextChips = ['Fees', 'Admission', 'Teachers', 'Hostel'];
+      }
+    } else if (wantsCourseList || (wantsContent && !effCourse)) {
+      push('courses', posOf(q, courseWords), coursesList());
+      nextChips = ['Hifz course', 'Dars-e-Nizami', 'Mufti course', 'Fees'];
+    }
+  }
+
+  // Hostel: fees wala sawal upar handle ho gaya, yahan sirf sahoolat.
+  if ((wantsHostel || wantsFood) && !wantsFee) {
+    push('hostel', posOf(q, hostelWords),
+      '**Hostel, rehaish aur khana**\n' +
+      '• Door daraz ke talba o talibat ke liye pur-aman aur mayari hostel ka intizam mojood hai\n' +
+      '• Baqaida khana aur security ka intizam hai\n' +
+      '• Talba aur talibat ke liye alag alag purdah-dar aur mehfooz campus\n' +
+      '• Mustahiq talba ke liye sadqat fund se rehaish aur kifalat ki gunjaish hai');
+    nextChips = ['Fees', 'Admission', 'Location', 'Contact'];
+  }
+  if (wantsFree && !wantsFee && !wantsHostel) {
+    push('free', posOf(q, ['muft', 'free', 'wazifa', 'scholarship', 'mustahiq', 'مفت']),
+      '**Mustahiq talba ke liye sahoolat**\nFees munasib aur asaan aqsaat mein hai. ' +
+      'Mustahiq aur nadar talba ke liye sadqat o khairat fund se taleem, kutub, rehaish aur mukammal kifalat ki khusoosi gunjaish rakhi jati hai.\n' + CONTACT_LINE);
+  }
+  if (wantsTiming && !wantsAdmission) {
+    push('timing', posOf(q, timingWords),
+      '**Auqat**\nKhasoosi Dars-e-Nizami (college o university talba aur mulazmeen ke liye) ki classes shaam ke auqat aur weekend par hoti hain. ' +
+      'Baqi classes aur daftar ke exact auqat website par darj nahi hain.\n' + CONTACT_LINE);
+  }
+  if (wantsAbout) { push('about', posOf(q, ['about', 'taaruf', 'history', 'founder', 'bani']), ABOUT); nextChips = ['Courses', 'Teachers', 'Admission', 'Location']; }
+  if (wantsDonation) { push('donation', posOf(q, ['donation', 'zakat', 'sadqa', 'atiya']), DONATIONS); }
+  if (wantsResult) {
+    push('result', posOf(q, ['result', 'roll']),
+      '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai, roll number slip bhi website se milti hai.');
+  }
+  if (wantsNews) {
+    push('news', posOf(q, ['news', 'khabar', 'event']),
+      data.news.length
+        ? '**Taza khabrain**\n' + data.news.slice(0, 3).map((n) =>
+            `• **${n.title || ''}**${n.date ? ` (${n.date})` : ''}${n.excerpt ? `\n  ${n.excerpt}` : ''}`).join('\n')
+        : 'Taza khabrain website ke News page par darj hoti hain, is waqt khabron ka data load nahi hua.');
+  }
+  if (wantsLibrary) {
+    push('library', posOf(q, ['library', 'لائبریری']),
+      '**Library**\nJamia ki markazi library mein 5,000 se zaid Islami kutub aur shuroohaat hain. Takhassus ke liye Dar-ul-Ifta aur research library bhi hai.');
+  }
+  if (has(q, ['facility', 'facilities', 'sahoolat', 'sahoolatain', 'سہولت', 'सुविधा'])) {
+    push('facilities', posOf(q, ['facility', 'sahoolat']), FACILITIES);
+  }
+  if (has(q, ['online class', 'online classes', 'distance learning', 'آن لائن کلاس', 'ऑनलाइन क्लास'])) {
+    push('online', posOf(q, ['online']),
+      'Online classes ki maloomat website par darj nahi hai. Admission online form se ho sakta hai, classes ke tareeqay ki tasdeeq ke liye rabta karein.\n' + CONTACT_LINE);
+  }
+  if (wantsDegree && !wantsDocs) {
+    push('degree', posOf(q, ['degree', 'sanad', 'certificate']),
+      '**Asnad aur degree**\n' +
+      '• Shahadat-ul-Alamiya (Dars-e-Nizami mukammal) HEC se MA Arabic / Islamiat ke masawi hai\n' +
+      '• Sanawiya Aamma masawi Matric, Sanawiya Khasa masawi Intermediate, Aliya masawi BA\n' +
+      '• Hifz aur Qiraat ki asnad Wafaq-ul-Madaris Al-Islamia Al-Rizvia Pakistan se jaari hoti hain');
+  }
+  if (wantsLocation) {
+    push('location', posOf(q, locationWords),
+      '**Jamia ki location**\nجامعہ شیرربانی مانانوالہ (Jamia Sher-e-Rabbani), Mananwala, District Sheikhupura, Punjab, Pakistan.\n' +
+      `Google Maps par rasta: ${MAPS}`);
+    nextChips = ['Contact', 'Admission', 'Courses'];
+  } else if (wantsContact) {
+    push('contact', posOf(q, contactWords), CONTACT);
+  }
+
+  // Context yaad rakho taake agla follow-up sawal samajh aaye.
+  if (cls) ctx.cls = cls;
+  if (courseId) ctx.courseId = courseId;
+  if (section) ctx.section = section;
+  if (parts.length) ctx.topic = parts[parts.length - 1].key;
+
+  if (!parts.length) {
+    if (cls) {
+      return {
+        text: `**${cls}** ke baare mein kya janna chahte hain, fees, admission ya course ki tafseel?`,
+        chips: [`${cls} ki fees`, 'Admission', 'Courses'],
+      };
+    }
+    if (followUp && ctx.cls && wantsCount) {
+      return { text: classFees(data, ctx.cls, ctx.section), chips: ['Admission', 'Hostel', 'Contact'] };
+    }
+    // Samajh na aaye to ghalat jawab ki jagah saaf poocho.
+    return {
+      text: 'Maazrat, aap ka sawal samajh nahi aaya. Aap kis baare mein pooch rahe hain, fees, admission, koi course, teachers, hostel ya location?\n' +
+        'Sawal doosre alfaaz mein likh dein, maslan "Alamiya Dom ki fees kitni hai?" ya neeche wala button dabayein.',
+      chips: QUICK,
+    };
+  }
+
+  parts.sort((a, b) => a.pos - b.pos);
+  return { text: parts.map((p) => p.text).join('\n\n'), chips: nextChips };
+}
+
 
 export default function JamiaChatbot() {
   const pathname = usePathname();
@@ -219,355 +700,36 @@ export default function JamiaChatbot() {
   const [msgs, setMsgs] = useState<Msg[]>([{
     from: 'bot',
     text: 'Assalam-o-Alaikum! Main Jamia Sher-e-Rabbani ka assistant hoon.\n' +
-      'Fees, admission, courses, teachers, hostel, location, kisi bhi cheez ke baare mein poochain. ' +
-      'Urdu, Roman Urdu ya English, teeno chalegi.',
+      'Fees, admission, courses, teachers, hostel, location, jo poochna ho poochain. ' +
+      'Urdu, Roman Urdu, Hindi ya English, sab chalegi.',
   }]);
-  const [fees, setFees] = useState<FeeStructure[]>([]);
-  const [feeConfig, setFeeConfig] = useState<FeeConfig | null>(null);
-  const [schedule, setSchedule] = useState<AdmissionSchedule | null>(null);
-  const [requirements, setRequirements] = useState<Requirement[]>([]);
-  const [apiCourses, setApiCourses] = useState<ApiCourse[]>([]);
-  const [apiFaculty, setApiFaculty] = useState<ApiFaculty[]>([]);
-  const [news, setNews] = useState<NewsItem[]>([]);
+  const [data, setData] = useState<BotData>(EMPTY_BOT_DATA);
   const ctxRef = useRef<Ctx>({});
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const load = async <T,>(url: string, set: (v: T) => void) => {
+    const load = async <T,>(url: string, apply: (v: T) => Partial<BotData>) => {
       try {
         const r = await fetch(url);
-        if (r.ok) set((await r.json()) as T);
+        if (r.ok) {
+          const value = (await r.json()) as T;
+          setData((d) => ({ ...d, ...apply(value) }));
+        }
       } catch { /* built-in site knowledge still answers */ }
     };
-    load<FeeStructure[]>('/api/public/fee-structures', (v) => setFees(Array.isArray(v) ? v : []));
-    load<FeeConfig>('/api/fee-config', setFeeConfig);
-    load<AdmissionSchedule>('/api/admission-schedule', setSchedule);
-    load<Requirement[]>('/api/admission-requirements', (v) => setRequirements(Array.isArray(v) ? v : []));
-    load<ApiCourse[]>('/api/courses', (v) => setApiCourses(Array.isArray(v) ? v : []));
-    load<ApiFaculty[]>('/api/faculty', (v) => setApiFaculty(Array.isArray(v) ? v : []));
-    load<NewsItem[]>('/api/news', (v) => setNews(Array.isArray(v) ? v : []));
+    load<FeeStructure[]>('/api/public/fee-structures', (v) => ({ fees: Array.isArray(v) ? v : [] }));
+    load<FeeConfig>('/api/fee-config', (v) => ({ feeConfig: v }));
+    load<AdmissionSchedule>('/api/admission-schedule', (v) => ({ schedule: v }));
+    load<Requirement[]>('/api/admission-requirements', (v) => ({ requirements: Array.isArray(v) ? v : [] }));
+    load<ApiCourse[]>('/api/courses', (v) => ({ apiCourses: Array.isArray(v) ? v : [] }));
+    load<ApiFaculty[]>('/api/faculty', (v) => ({ apiFaculty: Array.isArray(v) ? v : [] }));
+    load<NewsItem[]>('/api/news', (v) => ({ news: Array.isArray(v) ? v : [] }));
   }, [open]);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs, open, typing]);
 
   if (pathname?.startsWith('/admin')) return null;
-
-  const findClass = (q: string): string | null => {
-    let best: string | null = null; let bestLen = 0;
-    for (const cls of CLASSES) {
-      for (const n of [cls.toLowerCase(), ...(CLASS_ALIASES[cls] || [])]) {
-        if (q.includes(n) && n.length > bestLen) { best = cls; bestLen = n.length; }
-      }
-    }
-    return best;
-  };
-  const findCourse = (q: string): number | null => {
-    let best: number | null = null; let bestLen = 0;
-    for (const c of ALL_COURSES) {
-      for (const n of COURSE_KEYS[c.id] || []) {
-        if (q.includes(n) && n.length > bestLen) { best = c.id; bestLen = n.length; }
-      }
-    }
-    return best;
-  };
-
-  const feeBlock = (f: FeeStructure): string => {
-    const parts: string[] = [];
-    const add = (label: string, v?: number) => { const s = rs(v); if (s) parts.push(`• ${label}: ${s}`); };
-    add('Admission fee', f.admissionFee);
-    add('Registration fee', f.registrationFee);
-    add('Phase 1 fee', f.phase1Fee);
-    add('Phase 2 fee', f.phase2Fee);
-    add('Phase 3 fee', f.phase3Fee);
-    add('Monthly fee', f.monthlyFee);
-    add('Annual charges', f.annualCharges ?? f.annualFee);
-    add('Exam fee', f.examFee);
-    const sec = f.sectionType ? ` (${f.sectionType} Section)` : '';
-    return `**${f.classProgram}${sec}**\n${parts.length ? parts.join('\n') : 'Fee ki tafseel admin dashboard mein abhi darj nahi hai.'}`;
-  };
-
-  const classFees = (cls: string, section?: string): string => {
-    let rows = fees.filter((f) => f.classProgram?.toLowerCase() === cls.toLowerCase());
-    if (section) {
-      const filtered = rows.filter((f) => (f.sectionType || '').toLowerCase().includes(section));
-      if (filtered.length) rows = filtered;
-    }
-    const special = schedule?.specialFees?.[cls];
-    if (rows.length) {
-      let out = rows.map(feeBlock).join('\n\n');
-      if (special) {
-        out += `\n\n**Khusoosi admission fee**\n• Normal: ${rs(special.normal) || ''}` +
-          (special.urgent ? `\n• Urgent: ${rs(special.urgent)}` : '');
-      }
-      out += '\n\nYe fees Jamia ke admin dashboard ke current data se hain, fees munasib aur asaan aqsaat mein hai. ' +
-        'Mustahiq talba ke liye sadqat fund se kifalat ki gunjaish bhi hai.';
-      return out;
-    }
-    if (special) {
-      return `**${cls}**\n• Admission fee (normal): ${rs(special.normal) || ''}` +
-        (special.urgent ? `\n• Admission fee (urgent): ${rs(special.urgent)}` : '') + '\n\n' + CONTACT;
-    }
-    if (!fees.length) return 'Fees ka data abhi load ho raha hai, chand second baad dobara poochain.\n\n' + CONTACT;
-    return `${cls} ki fees admin dashboard mein abhi darj nahi mili. Sahi fees ke liye rabta karein.\n\n` + CONTACT;
-  };
-
-  const allFees = (): string => {
-    const lines: string[] = ['**Fees, tamam classes**'];
-    if (feeConfig?.admissionFee || feeConfig?.registrationFee) {
-      lines.push(`Session ${feeConfig.session || ''} ki aam admission fee ${rs(feeConfig.admissionFee) || ''}` +
-        (feeConfig.registrationFee ? ` aur registration fee ${rs(feeConfig.registrationFee)} hai.` : ' hai.'));
-    }
-    if (fees.length) {
-      const seen = new Set<string>();
-      for (const f of fees) {
-        const key = `${f.classProgram}|${f.sectionType || ''}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        lines.push(feeBlock(f));
-      }
-      lines.push('Ye tamam fees admin dashboard ke current data se hain. Kisi ek class ki tafseel ke liye class ka naam likh dein.');
-    } else {
-      lines.push('Har class ki fees admin dashboard data se aati hai jo abhi load ho raha hai. Class ka naam likh kar poochain, maslan "Alamiya Dom ki fees", ya thodi dair baad dobara koshish karein.');
-    }
-    return lines.join('\n\n');
-  };
-
-  const admissionAnswer = (): string => {
-    const lines: string[] = ['**Admission**'];
-    if (schedule?.academicYear) lines.push(`Admission academic year ${schedule.academicYear} ke liye hai, dakhle jaari hain.`);
-    if (schedule?.phases?.length) {
-      lines.push(schedule.phases.map((p) => `• ${p.name}: ${p.startDate} se ${p.endDate} tak`).join('\n'));
-    }
-    if (schedule?.lateFee?.enabled && schedule.lateFee.amountPerDay) {
-      lines.push(`Late fee: Rs ${schedule.lateFee.amountPerDay} rozana.`);
-    }
-    if (schedule?.specialFees) {
-      const sp = Object.entries(schedule.specialFees)
-        .map(([n, s]) => `• ${n}: normal ${rs(s.normal) || ''}${s.urgent ? `, urgent ${rs(s.urgent)}` : ''}`).join('\n');
-      if (sp) lines.push('**Khusoosi admission fees**\n' + sp);
-    }
-    lines.push(ADMISSION_STEPS);
-    lines.push(docsAnswer());
-    lines.push(CONTACT);
-    return lines.join('\n\n');
-  };
-
-  const docsAnswer = (): string => {
-    if (requirements.length) {
-      const items = requirements.filter((r) => r.text)
-        .map((r) => `• ${r.title ? `**${r.title}:** ` : ''}${r.text}`).join('\n');
-      if (items) return '**Zaroori documents aur sharaait**\n' + items +
-        '\n• Interview o test ke waqt asal asnad aur shanakhti card saath lana laazmi hoga';
-    }
-    return FALLBACK_DOCS;
-  };
-
-  const coursesList = (): string => {
-    const lines = ['**Jamia ke courses aur shobay**'];
-    ALL_COURSES.forEach((c, i) => {
-      lines.push(`${i + 1}. **${c.title}**\n   Muddat: ${c.duration}, Level: ${c.level}\n   ${clean(c.desc)}`);
-    });
-    lines.push('**Classes**\n' + CLASSES.join(', ') + '.');
-    const apiNames = apiCourses.map((c) => c.title || c.name).filter(Boolean) as string[];
-    if (apiNames.length) lines.push('Website par darj courses: ' + apiNames.join(', ') + '.');
-    lines.push('Kisi course ki mukammal tafseel ke liye us ka naam likh dein, maslan "Dars-e-Nizami", "Hifz" ya "Mufti course".');
-    return lines.join('\n\n');
-  };
-
-  const courseDetail = (id: number, q: string): string => {
-    const c = ALL_COURSES.find((x) => x.id === id);
-    if (!c) return coursesList();
-    const wantSubjects = has(q, ['subject', 'mazmoon', 'mazameen', 'kitab', 'books', 'syllabus', 'nisaab', 'نصاب', 'مضامین', 'کتاب']);
-    const wantElig = has(q, ['eligibility', 'ahl', 'sharaait', 'umar', 'age', 'qualification', 'kiske', 'kis ke', 'اہلیت', 'عمر']);
-    const wantFuture = has(q, ['future', 'nokri', 'job', 'career', 'baad', 'mustaqbil', 'مستقبل', 'نوکری']);
-    const lines = [`**${c.title}**`, `Muddat: ${c.duration} | Level: ${c.level}`, clean(c.overview)];
-    if (c.highlights?.length) lines.push('**Khasoosiyat**\n' + c.highlights.map((h) => '• ' + clean(h)).join('\n'));
-    if (wantSubjects || (!wantElig && !wantFuture)) {
-      if (c.curriculumStages?.length) {
-        lines.push('**Marhalay aur mazameen**\n' + c.curriculumStages.map((s) =>
-          `• **${s.stage}** (${s.equivalent})\n  Mazameen: ${s.subjects.join(', ')}\n  Kutub: ${s.books.join(', ')}`).join('\n'));
-      }
-      if (c.curriculumSubjects?.length) lines.push('**Mazameen**\n' + c.curriculumSubjects.map((s) => '• ' + s).join('\n'));
-      if (c.booksTaught?.length) lines.push('**Parhai jaane wali kutub**\n' + c.booksTaught.map((b) => '• ' + b).join('\n'));
-    }
-    if (wantElig || (!wantSubjects && !wantFuture)) {
-      if (c.eligibility?.length) lines.push('**Dakhle ki ahliyat**\n' + c.eligibility.map((e) => '• ' + e).join('\n'));
-    }
-    if (wantFuture || (!wantSubjects && !wantElig)) {
-      if (c.learningOutcomes?.length) lines.push('**Seekhne ke nataij**\n' + c.learningOutcomes.map((o) => '• ' + o).join('\n'));
-      if (c.futureProspects?.length) lines.push('**Mustaqbil ke mauqay**\n' + c.futureProspects.map((o) => '• ' + o).join('\n'));
-    }
-    lines.push('Is course ki fees poochni ho to bas "fees" likh dein, admission ke liye "admission" likh dein.');
-    return lines.join('\n\n');
-  };
-
-  const teachersAnswer = (q: string): string => {
-    const female = has(q, ['female', 'talibat', 'banat', 'ladies', 'ustani', 'muallima', 'بنات', 'طالبات', 'معلمہ']);
-    if (female) {
-      return '**Shoba Banat ki asatiza**\n' + FEMALE_TEACHERS.map((t) => '• ' + t).join('\n') +
-        '\n\nTalibat ke liye alag purdah-dar campus aur mehfooz mahol hai.\n\n' + CONTACT;
-    }
-    const named = TEACHERS.find((t) => t.keys.some((k) => q.includes(k)));
-    if (named) {
-      return `**${named.name}**\n• Ohda: ${named.role}\n• Shoba: ${named.dept}\n• Taleem: ${named.edu}\n• Maharat: ${named.spec}`;
-    }
-    const lines = ['**Jamia ke asatiza aur intizamia**'];
-    for (const t of TEACHERS) lines.push(`• **${t.name}**\n  ${t.role} | ${t.dept}`);
-    if (apiFaculty.length) {
-      const extra = apiFaculty.filter((f) => f.name).map((f) =>
-        `• **${f.name}**${f.designation ? `\n  ${f.designation}` : ''}${f.department ? ` | ${f.department}` : ''}` +
-        `${f.specialization ? `\n  Maharat: ${f.specialization}` : ''}${f.qualification ? `\n  Taleem: ${f.qualification}` : ''}`);
-      if (extra.length) lines.push('**Website par darj mazeed faculty**\n' + extra.join('\n'));
-    }
-    lines.push('Shoba Banat ki asatiza ke liye "female teachers" likh dein. Kisi ustad ki tafseel ke liye un ka naam likh dein.');
-    return lines.join('\n');
-  };
-
-  const answer = (raw: string): { text: string; chips: string[] } => {
-    const q = norm(raw);
-    const ctx = ctxRef.current;
-    const parts: string[] = [];
-    let nextChips = QUICK;
-
-    const cls = findClass(q);
-    const courseId = findCourse(q);
-    const section = has(q, ['talibat', 'female', 'ladies', 'banat', 'طالبات', 'بنات']) ? 'talibat'
-      : has(q, ['tulba', 'male', 'boys', 'طلبہ']) ? 'tulba' : ctx.section;
-
-    const wantsFee = has(q, ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'qeemat', 'kharcha', 'kharch', 'cost', 'price', 'kitni', 'kitna', 'فیس', 'خرچ']);
-    const wantsAdmission = has(q, ['admission', 'admisson', 'dakhla', 'dakhila', 'apply', 'enroll', 'داخلہ', 'داخل']);
-    const wantsDocs = has(q, ['document', 'documents', 'kagaz', 'kaghaz', 'requirements', 'requirement', 'sharaait', 'دستاویز', 'کاغذات']);
-    const wantsCourse = has(q, ['course', 'courses', 'class', 'classes', 'shoba', 'shobay', 'program', 'programs', 'subject', 'subjects', 'syllabus', 'nisaab', 'کورس', 'شعبہ', 'مضامین']);
-    const wantsTeacher = has(q, ['teacher', 'teachers', 'ustad', 'ustaz', 'faculty', 'professor', 'asatiza', 'principal', 'chancellor', 'registrar', 'controller', 'dean', 'استاد', 'اساتذہ', 'ٹیچر']);
-    const wantsHostel = has(q, ['hostel', 'hostle', 'rehaish', 'rehais', 'khana', 'taam', 'mess', 'room', 'ہاسٹل', 'رہائش', 'کھانا']);
-    const wantsContact = has(q, ['contact', 'rabta', 'phone', 'number', 'whatsapp', 'email', 'call', 'رابطہ', 'نمبر']);
-    const wantsLocation = has(q, ['location', 'locaton', 'address', 'pata', 'kahan', 'map', 'maps', 'rasta', 'پتہ', 'کہاں']);
-    const wantsAbout = has(q, ['about', 'taaruf', 'history', 'tareekh', 'founder', 'bani', 'kab bana', 'registration', 'affiliation', 'ilhaaq', 'hec', 'wafaq', 'تعارف', 'تاریخ', 'بانی']);
-    const wantsDonation = has(q, ['donation', 'donate', 'zakat', 'sadqa', 'sadaqah', 'atiya', 'atiyaat', 'bank', 'account', 'عطیہ', 'زکوٰۃ', 'صدقہ']);
-    const wantsResult = has(q, ['result', 'roll', 'slip', 'marks', 'نتیجہ', 'رزلٹ']);
-    const wantsTiming = has(q, ['timing', 'timings', 'time', 'waqt', 'auqat', 'schedule class', 'اوقات', 'وقت']);
-    const wantsNews = has(q, ['news', 'event', 'events', 'khabar', 'khabrain', 'announcement', 'خبر', 'تقریب']);
-    const wantsFree = has(q, ['muft', 'free', 'wazifa', 'scholarship', 'mustahiq', 'مفت', 'وظیفہ']);
-    const greeting = has(q, ['salam', 'assalam', 'hello', 'hi', 'hey', 'السلام', 'سلام']);
-    const thanks = has(q, ['shukriya', 'thanks', 'thank', 'jazak', 'شکریہ']);
-    const followUp = /^(aur|or|and|phir|to|uski|iski|us ka|is ka|wo|yeh|ye|uska|iska)\b/.test(q) || q.split(' ').length <= 3;
-
-    // Context inheritance for follow-ups: "aur hostel ki?", "uski fees?"
-    const effCls = cls || (followUp && (wantsFee || wantsAdmission) ? ctx.cls : undefined);
-    const effCourse = courseId || (followUp && (wantsCourse || wantsFee || wantsTiming) ? ctx.courseId : undefined);
-
-    if (greeting && q.split(' ').length <= 4 && !wantsFee && !wantsAdmission && !wantsCourse) {
-      return { text: 'Wa Alaikum Assalam! Khush aamdeed. Fees, admission, courses ya teachers, jo janna ho poochain, ya neeche diye gaye button dabayein.', chips: QUICK };
-    }
-    if (thanks && q.split(' ').length <= 5) {
-      return { text: 'JazakAllah khairan! Aur koi sawal ho to poochain, main hazir hoon.', chips: QUICK };
-    }
-
-    if (wantsTeacher || TEACHERS.some((t) => t.keys.some((k) => q.includes(k)))) {
-      parts.push(teachersAnswer(q));
-      ctx.topic = 'teachers';
-      nextChips = ['Female teachers', 'Courses', 'Admission', 'Contact'];
-    }
-    if (wantsFee || (effCls && !wantsCourse && !wantsTeacher && q.split(' ').length <= 6)) {
-      if (effCls) { parts.push(classFees(effCls, section)); ctx.cls = effCls; }
-      else if (effCourse === 1) { parts.push(classFees('Hifz-ul-Quran', section)); ctx.cls = 'Hifz-ul-Quran'; }
-      else if (effCourse === 3) { parts.push(classFees("Tajweed-o-Qira'at", section)); ctx.cls = "Tajweed-o-Qira'at"; }
-      else if (effCourse === 5) { parts.push(classFees('Takhassus Awal', section) + '\n\n' + classFees('Takhassus Dom', section)); }
-      else if (effCourse === 7) { parts.push(classFees('Almiya Khasusi Part One', section) + '\n\n' + classFees('Almiya Khasusi Part Two', section)); }
-      else parts.push(allFees());
-      ctx.topic = 'fees';
-      nextChips = ['Admission', 'Hostel', 'Courses', 'Contact'];
-    }
-    if (wantsAdmission) {
-      parts.push(admissionAnswer());
-      ctx.topic = 'admission';
-      if (effCls) ctx.cls = effCls;
-      nextChips = ['Fees', 'Documents', 'Courses', 'Location'];
-    } else if (wantsDocs) {
-      parts.push(docsAnswer());
-      ctx.topic = 'documents';
-      nextChips = ['Admission', 'Fees', 'Contact'];
-    }
-    if ((wantsCourse || effCourse) && !wantsFee && !wantsTeacher) {
-      if (effCourse) {
-        parts.push(courseDetail(effCourse, q));
-        ctx.courseId = effCourse;
-        nextChips = ['Fees', 'Admission', 'Teachers', 'Hostel'];
-      } else {
-        parts.push(coursesList());
-        nextChips = ['Hifz course', 'Dars-e-Nizami', 'Mufti course', 'Fees'];
-      }
-      ctx.topic = 'courses';
-    }
-    if (wantsHostel || (wantsFree && !wantsFee)) {
-      parts.push(HOSTEL);
-      ctx.topic = 'hostel';
-      nextChips = ['Fees', 'Admission', 'Location', 'Contact'];
-    }
-    if (wantsAbout) { parts.push(ABOUT); ctx.topic = 'about'; nextChips = ['Courses', 'Teachers', 'Admission', 'Location']; }
-    if (wantsDonation) { parts.push(DONATIONS); ctx.topic = 'donations'; }
-    if (wantsResult) {
-      parts.push('**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai, roll number slip bhi website se milti hai. Koi masla ho to Controller of Examinations se rabta karein.\n\n' + CONTACT);
-      ctx.topic = 'result';
-    }
-    if (wantsNews) {
-      if (news.length) {
-        parts.push('**Taza khabrain aur taqreebaat**\n' + news.slice(0, 5).map((n) =>
-          `• **${n.title || ''}**${n.date ? ` (${n.date})` : ''}${n.excerpt ? `\n  ${n.excerpt}` : ''}`).join('\n') +
-          '\n\nMazeed tafseel website ke News page par hai.');
-      } else {
-        parts.push('Taza khabrain website ke News page par darj hoti hain. Is waqt khabron ka data load nahi hua, website ka News page dekh lein ya rabta karein.\n\n' + CONTACT);
-      }
-      ctx.topic = 'news';
-    }
-    if (wantsTiming && !wantsAdmission) {
-      parts.push('**Auqat**\n' +
-        'Khasoosi Dars-e-Nizami (college o university talba aur mulazmeen ke liye) ki classes shaam ke auqat aur weekend par hoti hain. ' +
-        'Baqi classes aur daftar ke exact auqat website par darj nahi hain, sahi waqt ki tasdeeq ke liye rabta karein.\n\n' + CONTACT);
-      ctx.topic = 'timing';
-    }
-    if (wantsLocation) {
-      parts.push('**Jamia ki location**\nجامعہ شیرربانی مانانوالہ (Jamia Sher-e-Rabbani), Mananwala, District Sheikhupura, Punjab, Pakistan.\n' +
-        `Google Maps par rasta: ${MAPS}`);
-      ctx.topic = 'location';
-      nextChips = ['Contact', 'Admission', 'Courses'];
-    } else if (wantsContact) {
-      parts.push(CONTACT);
-      ctx.topic = 'contact';
-    }
-    if (has(q, ['facility', 'facilities', 'sahoolat', 'library', 'kutub khana', 'سہولت', 'لائبریری'])) {
-      parts.push(FACILITIES);
-      ctx.topic = 'facilities';
-    }
-    if (has(q, ['online class', 'online classes', 'distance', 'آن لائن کلاس'])) {
-      parts.push('Online classes ki maloomat website par darj nahi hai. Admission online form se ho sakta hai, lekin classes ke tareeqay ki tasdeeq ke liye rabta karein.\n\n' + CONTACT);
-    }
-    if (has(q, ['degree', 'certificate', 'sanad', 'سند', 'ڈگری']) && !wantsDocs) {
-      parts.push('**Asnad aur degree**\n' +
-        '• Shahadat-ul-Alamiya (Dars-e-Nizami mukammal) HEC se MA Arabic / Islamiat ke masawi hai\n' +
-        '• Sanawiya Aamma masawi Matric, Sanawiya Khasa masawi Intermediate, Aliya masawi BA\n' +
-        '• Hifz aur Qiraat ki asnad Wafaq-ul-Madaris Al-Islamia Al-Rizvia Pakistan se jaari hoti hain\n' +
-        '• Jamia 2022 se Wafaq-ul-Madaris se mulhiq aur Wizarat-e-Taleem se registered hai');
-      ctx.topic = 'degree';
-    }
-
-    if (section) ctx.section = section;
-    if (cls) ctx.cls = cls;
-    if (courseId) ctx.courseId = courseId;
-
-    if (!parts.length) {
-      // Short follow-up with no new intent: continue last topic
-      if (followUp && ctx.topic === 'fees' && ctx.cls) return { text: classFees(ctx.cls, ctx.section), chips: nextChips };
-      if (followUp && ctx.courseId) return { text: courseDetail(ctx.courseId, q), chips: ['Fees', 'Admission', 'Teachers'] };
-      return {
-        text: 'Main Jamia ki fees, admission, documents, courses, teachers, hostel, location aur rabte ke baare mein mukammal maloomat de sakta hoon.\n' +
-          'Maslan poochain:\n• "Alamiya Dom ki fees kitni hai?"\n• "Admission kab hai aur documents kya chahiye?"\n• "Dars-e-Nizami mein kya parhaya jata hai?"\n• "Teachers kon kon hain?"\n\n' + NOT_LISTED,
-        chips: QUICK,
-      };
-    }
-    return { text: parts.join('\n\n'), chips: nextChips };
-  };
 
   const ask = (raw: string) => {
     const text = raw.trim();
@@ -575,7 +737,7 @@ export default function JamiaChatbot() {
     setInput('');
     setMsgs((m) => [...m, { from: 'user', text }]);
     setTyping(true);
-    const { text: reply, chips: next } = answer(text);
+    const { text: reply, chips: next } = buildAnswer(text, data, ctxRef.current);
     window.setTimeout(() => {
       setMsgs((m) => [...m, { from: 'bot', text: reply }]);
       setChips(next);
