@@ -13,6 +13,10 @@ import { ALL_COURSES } from '@/data/coursesData';
  *  - Site data files: ALL_COURSES (coursesData), faculty pages
  * Understands Urdu, Roman Urdu and English, common misspellings,
  * multi-part questions and follow-ups with conversation context.
+ * Also answers general questions from built-in knowledge (Pakistan and
+ * world, science, maths, computer, health basics, study advice, word
+ * meanings and translations) and says sorry plainly, with the contact
+ * number, when it truly does not know or live data is needed.
  * No API key, no paid service.
  */
 
@@ -516,6 +520,28 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
       `आज ${p.weekday} है, ${p.day} ${p.month} ${p.year}, और पाकिस्तान में इस समय ${p.hour}:${p.minute} ${String(p.dayPeriod || '').toUpperCase()} हैं।`), QUICK, true);
   }
 
+  // Percent, square aur pahara (table).
+  const pct = raw.match(/(\d+(?:\.\d+)?)\s*(?:ka|ki|of)\s*(\d+(?:\.\d+)?)\s*(percent|%|feesad)/i) ||
+    raw.match(/(\d+(?:\.\d+)?)\s*(percent|%)\s*(?:of|ka)\s*(\d+(?:\.\d+)?)/i);
+  if (pct) {
+    const isSecond = /percent|%/.test(pct[2]) && pct[0].indexOf(pct[2]) < pct[0].indexOf(pct[3] || '');
+    const base = parseFloat(isSecond ? pct[3] : pct[1]);
+    const rate = parseFloat(isSecond ? pct[1] : pct[2]);
+    const ans = (base * rate) / 100;
+    return reply(`${base} ka ${rate} percent = **${Number.isInteger(ans) ? ans : ans.toFixed(2)}**`, QUICK, true);
+  }
+  const sq = raw.match(/(\d+(?:\.\d+)?)\s*(?:ka square|ka murabba|square|²)/i);
+  if (sq) {
+    const n = parseFloat(sq[1]);
+    return reply(`${n} ka square = **${n * n}**`, QUICK, true);
+  }
+  const table = raw.match(/(\d{1,2})\s*(?:ka pahara|ka table|ki table|times table)/i);
+  if (table) {
+    const n = parseInt(table[1], 10);
+    const lines = Array.from({ length: 10 }, (_, i) => `${n} × ${i + 1} = ${n * (i + 1)}`);
+    return reply(`**${n} ka pahara**\n` + lines.join('\n'), QUICK, true);
+  }
+
   // Seedha hisaab kitab.
   const math = raw.match(/(\d+(?:\.\d+)?)\s*(\+|-|x|\*|\/|plus|minus|guna|taqseem|jama|जमा|गुणा)\s*(\d+(?:\.\d+)?)/i);
   if (math && has(q, ['kitne', 'kitna', 'hisaab', 'hisab', 'jawab', 'barabar', 'कितने', 'کتنے']) || (math && q.split(' ').length <= 5 && /\d/.test(raw))) {
@@ -717,6 +743,49 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
       'बिल्कुल, मैं आपका दोस्त और मददगार हूँ। जब चाहें बात करें, सवाल पूछें।'));
   }
 
+  // Tareef aur dil ki baat share karna: bot sune, jawab insaanon jaisa de.
+  if (has(q, ['acha laga', 'achha laga', 'bohat achay', 'bohat ache', 'bahut ache', 'zabardast bot', 'shabash',
+      'aap achay hain', 'aap ache hain', 'dil khush', 'बहुत अच्छे', 'अच्छा लगा', 'بہت اچھے', 'اچھا لگا'])) {
+    return reply(say(`Bohat shukriya${nameBit}, aap ki ye baat sun kar dil khush ho gaya. Main yahin hoon, jab dil kare baat karein ya kuch poochain.`,
+      'بہت شکریہ، آپ کی یہ بات سن کر دل خوش ہو گیا۔ میں یہیں ہوں، جب دل کرے بات کریں یا کچھ پوچھیں۔',
+      'Thank you so much, that made my day. I am right here whenever you want to talk or ask something.',
+      'बहुत शुक्रिया, आपकी यह बात सुनकर दिल खुश हो गया। मैं यहीं हूँ, जब दिल करे बात करें या कुछ पूछें।'));
+  }
+  if (has(q, ['dil udaas', 'udaas hai', 'akela hoon', 'akeli hoon', 'akela mehsoos', 'ghar mein tension',
+      'ghar ki tension', 'dil nahi lagta', 'parhai mein dil', 'padhai mein dil', 'mushkil lagta hai',
+      'दिल उदास', 'अकेला हूँ', 'دل اداس', 'اکیلا ہوں'])) {
+    return reply(say('Main sun raha hoon, aap akelay nahi hain. Allah dil ko sukoon ata farmaye. ' +
+      'Parhai mein dil na lage to chhota sa hadaf rakhein, roz thoda thoda, aur namaz aur dua se dil ko taqwiyat dein. ' +
+      'Agar Jamia mein dakhle ya course ke baare mein mashwara chahiye to bata dein, rehnumai kar dunga.',
+      'میں سن رہا ہوں، آپ اکیلے نہیں ہیں۔ اللہ دل کو سکون عطا فرمائے۔ اگر جامعہ میں داخلے یا کورس کے بارے میں مشورہ چاہیے تو بتا دیں۔',
+      'I am listening, you are not alone. May Allah grant your heart peace. If you would like advice about admission or a course at the Jamia, tell me and I will guide you.',
+      'मैं सुन रहा हूँ, आप अकेले नहीं हैं। अल्लाह दिल को सुकून अता फरमाए। अगर जामिया में दाखिले या कोर्स के बारे में मशवरा चाहिए तो बता दें।'));
+  }
+  if (has(q, ['mashwara dein', 'mashwara do', 'mashwara chahiye', 'salah dein', 'advice', 'مشورہ دیں', 'مشورہ دو', 'मशवरा दें', 'सलाह दें'])) {
+    return reply(say('Ji zaroor, mashwara hazir hai. Bas ye bata dein ke baat kis baare mein hai: dakhla, course ka intikhab, parhai, ya koi aur baat? ' +
+      'Apni taleem aur umar bhi bata dein to mashwara aap ke hisaab se dunga.',
+      'جی ضرور، مشورہ حاضر ہے۔ بس یہ بتا دیں کہ بات کس بارے میں ہے: داخلہ، کورس کا انتخاب، پڑھائی، یا کوئی اور بات؟',
+      'Of course, I am happy to advise. Just tell me what it is about: admission, choosing a course, studies, or something else? Share your education and age too, so my advice fits you.',
+      'जी ज़रूर, मशवरा हाज़िर है। बस यह बता दें कि बात किस बारे में है: दाखिला, कोर्स का चुनाव, पढ़ाई, या कोई और बात?'));
+  }
+  if (has(q, ['deen seekhna', 'ilm seekhna', 'quran seekhna', 'seekhna chahta hoon', 'seekhna chahti hoon',
+      'parhna chahta hoon', 'padhna chahta hoon', 'دین سیکھنا', 'علم سیکھنا', 'दीन सीखना', 'इल्म सीखना'])) {
+    return reply(say('MashaAllah, ye bohat achi niyyat hai. Jamia mein Hifz, Tajweed, Dars-e-Nizami, Arabic aur khusoosi courses hain. ' +
+      'Aap apni taleem aur umar bata dein, main aap ke liye munasib course ka mashwara dunga. Maslan BA pass ke liye Almiya Khasusi, ' +
+      'college students ke liye shaam ka khusoosi Dars-e-Nizami.',
+      'ماشاءاللہ، یہ بہت اچھی نیت ہے۔ جامعہ میں حفظ، تجوید، درسِ نظامی، عربی اور خصوصی کورسز ہیں۔ آپ اپنی تعلیم اور عمر بتا دیں، میں مناسب کورس کا مشورہ دوں گا۔',
+      'MashaAllah, that is a beautiful intention. The Jamia offers Hifz, Tajweed, Dars-e-Nizami, Arabic and special courses. Tell me your education and age, and I will suggest a suitable course.',
+      'माशाअल्लाह, यह बहुत अच्छी नियत है। जामिया में हिफ़्ज़, तजवीद, दरस-ए-निज़ामी, अरबी और ख़ुसूसी कोर्स हैं। आप अपनी तालीम और उम्र बता दें, मैं मुनासिब कोर्स का मशवरा दूँगा।'),
+      ['Courses', 'Admission', 'Fees', 'Contact']);
+  }
+  // Ulta sawal, gaali ya behes: tameez se mana karo, topic par wapas lao.
+  if (has(q, ['bakwas', 'bewaqoof', 'pagal ho', 'siyasi behes', 'mazhabi behes', 'firqa', 'बकवास', 'بکواس'])) {
+    return reply(say('Maazrat, main behes ya sakht alfaaz ke liye nahi hoon. Main Jamia ki maloomat aur achi guftagu ke liye hazir hoon. Farmayein, kya janna hai?',
+      'معذرت، میں بحث یا سخت الفاظ کے لیے نہیں ہوں۔ میں جامعہ کی معلومات اور اچھی گفتگو کے لیے حاضر ہوں۔',
+      'Sorry, I am not here for arguments or harsh words. I am here for Jamia information and good conversation. What would you like to know?',
+      'माफ़ कीजिए, मैं बहस या सख्त अल्फ़ाज़ के लिए नहीं हूँ। मैं जामिया की जानकारी और अच्छी बातचीत के लिए हाज़िर हूँ।'), QUICK, true);
+  }
+
   // Chhoti tasdeeq: achha, theek hai, samajh gaya, ok.
   if (/^(achha|acha|accha|theek hai|theek|thik hai|sahi hai|sahi|ok|okay|samajh gaya|samajh gayi|zabardast|bohat khoob|اچھا|ٹھیک ہے|سمجھ گیا|अच्छा|ठीक है|समझ गया)\b/.test(q) && q.split(' ').length <= 5) {
     ctx.pending = 'more';
@@ -728,6 +797,333 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
       'کس بارے میں کیوں پوچھ رہے ہیں؟ ذرا سا بتا دیں، پھر وجہ سمجھا دیتا ہوں۔',
       'Why about what, exactly? Tell me a little more and I will explain.',
       'किस बारे में क्यों पूछ रहे हैं? ज़रा सा बता दें, फिर वजह समझा देता हूँ।'), QUICK, true);
+  }
+
+  return null;
+}
+
+// Mashwara: user ki surat-e-haal dekh kar munasib course ki rehnumai.
+// Sirf website ke courses aur un ki asal muddat, koi waada ya nayi baat nahi.
+function guidanceAnswer(q: string): string | null {
+  const romanNames: Record<number, string> = {
+    1: 'Hifz-ul-Quran', 2: 'Dars-e-Nizami', 3: 'Tajweed-o-Qiraat', 4: 'Arabic Language',
+    5: 'Takhassus (Mufti course)', 6: 'Khasusi Dars-e-Nizami', 7: 'Almiya Khasusi',
+  };
+  const courseLine = (id: number) => {
+    const c = ALL_COURSES.find((x) => x.id === id);
+    return c ? `**${romanNames[id]}** (${c.title}, muddat ${c.duration})` : '';
+  };
+  const ageMatch = q.match(/(\d{1,2})\s*(saal|sal|years|سال)/);
+  const age = ageMatch ? parseInt(ageMatch[1], 10) : null;
+  if (has(q, ['ba pass', 'b a pass', 'graduate hoon', 'graduation', 'degree hai', 'بی اے پاس', 'बीए पास'])) {
+    return '**Mashwara**\nAap BA pass hain, aap ke liye ' + courseLine(7) +
+      ' khaas taur par hai, kam waqt mein Almiya ki sanad ka rasta. Admission aur fees ke liye poochain, tafseel bata deta hoon.';
+  }
+  if (has(q, ['college student', 'university student', 'college mein', 'university mein', 'mulazim', 'mulazmat', 'job karta', 'job karti', 'naukri karta', 'کالج', 'ملازم', 'कॉलेज', 'नौकरी करता'])) {
+    return '**Mashwara**\nCollege, university ya mulazmat ke saath parhne walon ke liye ' + courseLine(6) +
+      ' hai, is ki classes shaam ke auqat aur weekend par hoti hain taake aap ki parhai ya mulazmat mutasir na ho.';
+  }
+  if (has(q, ['beta', 'beti', 'bacha', 'bachi', 'bachay', 'bachon', 'بیٹا', 'بیٹی', 'بچہ', 'बेटा', 'बेटी', 'बच्चा']) ||
+      (age !== null && age <= 14)) {
+    return '**Mashwara**\nBachon ke liye aam taur par ' + courseLine(1) +
+      ' se shuruaat behtar rehti hai, saath ' + courseLine(3) +
+      ' se tilawat durust hoti hai. Admission ki umar mukhtalif shobon mein 5 se 80 saal darj hai. ' +
+      'Bache ki umar aur pehle ki taleem bata dein to aur wazeh rehnumai kar dunga.';
+  }
+  if (has(q, ['mufti banna', 'mufti ban-na', 'ifta karna', 'مفتی بننا', 'मुफ्ती बनना'])) {
+    return '**Mashwara**\nMufti banne ka rasta ' + courseLine(2) + ' mukammal karne ke baad ' + courseLine(5) +
+      ' se hota hai. Pehle Alamiya tak parhna hoga, phir Takhassus mein dakhla milega.';
+  }
+  if (has(q, ['aalim banna', 'alim banna', 'aalam banna', 'عالم بننا', 'आलिम बनना'])) {
+    return '**Mashwara**\nAalim banne ke liye ' + courseLine(2) +
+      ' hai, jis ki sanad HEC se MA Arabic / Islamiat ke masawi hai. Is ke marhalay aur mazameen poochain to tafseel bata deta hoon.';
+  }
+  if (has(q, ['arabic seekhna', 'arbi seekhna', 'arabic language', 'عربی سیکھنا', 'अरबी सीखना'])) {
+    return '**Mashwara**\nArabic seekhne ke liye ' + courseLine(4) + ' munasib rahega.';
+  }
+  if (has(q, ['konsa course', 'kaunsa course', 'konsa behtar', 'kya parhoon', 'kya padhoon',
+      'mere liye behtar', 'mere liye theek', 'suggest', 'recommend', 'کونسا کورس', 'मेरे लिए', 'कौनसा कोर्स'])) {
+    return '**Mashwara**\nSahi mashware ke liye do cheezein bata dein: aap ki taleem kya hai aur umar kitni hai?\n' +
+      '• BA pass hain to Almiya Khasusi\n• College student ya mulazim hain to shaam ka khusoosi Dars-e-Nizami\n' +
+      '• Bache ke liye Hifz se shuruaat\n• Aalim banne ke liye mukammal Dars-e-Nizami';
+  }
+  return null;
+}
+
+// Do courses ka farq: dono ki muddat aur mukhtasar taaruf, website data se.
+function compareAnswer(ids: number[]): string {
+  const lines = ['**Dono courses ka farq**'];
+  for (const id of ids.slice(0, 2)) {
+    const c = ALL_COURSES.find((x) => x.id === id);
+    if (!c) continue;
+    const overview = clean(c.overview).split(/(?<=[۔.])\s+/).slice(0, 1).join(' ');
+    lines.push(`• **${c.title}**, muddat ${c.duration}, level ${c.level}\n  ${overview}`);
+  }
+  lines.push('Kis course ki fees ya admission ki tafseel chahiye, naam likh dein.');
+  return lines.join('\n');
+}
+
+function findAllCourses(q: string): number[] {
+  const found: { id: number; pos: number }[] = [];
+  for (const c of ALL_COURSES) {
+    for (const n of COURSE_KEYS[c.id] || []) {
+      const nn = n.replace(/-/g, ' ');
+      const i = q.indexOf(nn);
+      if (i >= 0) { found.push({ id: c.id, pos: i }); break; }
+    }
+  }
+  return found.sort((a, b) => a.pos - b.pos).map((f) => f.id);
+}
+
+// Kul fees: admin dashboard ke adad jod kar, andaza nahi.
+function totalFees(data: BotData, cls: string, section?: string): string {
+  let rows = data.fees.filter((f) => f.classProgram?.toLowerCase() === cls.toLowerCase());
+  if (section) {
+    const filtered = rows.filter((f) => (f.sectionType || '').toLowerCase().includes(section));
+    if (filtered.length) rows = filtered;
+  }
+  if (!rows.length) return classFees(data, cls, section);
+  const lines = [`**${cls} ki kul fees, sab mila kar**`];
+  for (const f of rows) {
+    const bits: [string, number | undefined][] = [
+      ['Admission', f.admissionFee], ['Registration', f.registrationFee],
+      ['Phase 1', f.phase1Fee], ['Phase 2', f.phase2Fee], ['Phase 3', f.phase3Fee],
+      ['Annual charges', f.annualCharges ?? f.annualFee], ['Exam', f.examFee],
+    ];
+    const present = bits.filter(([, v]) => typeof v === 'number' && v > 0) as [string, number][];
+    const total = present.reduce((sum, [, v]) => sum + v, 0);
+    const sec = f.sectionType ? ` (${f.sectionType} Section)` : '';
+    lines.push(`• **${cls}${sec}**: ${present.map(([l, v]) => `${l} ${rs(v)}`).join(' + ')} = **Total ${rs(total)}**` +
+      (f.monthlyFee ? `\n  Monthly fee alag hai: ${rs(f.monthlyFee)} har mahina` : ''));
+  }
+  lines.push('Ye adad admin dashboard ke current data se hain aur asaan aqsaat mein diye ja sakte hain.');
+  return lines.join('\n');
+}
+
+/**
+ * General knowledge ki teh: Jamia se bahar ke aam sawal.
+ * Bina API key ke bot ke andar tayar maloomat hai: Pakistan aur duniya,
+ * science, tareekh, Islami bunyadi maloomat, computer, sehat ki aam
+ * baatein, parhai aur rozmarra zindagi ke mashwaray, alfaaz ke matlab
+ * aur tarjuma, unit tabdeeli. Jo live maloomat chahiye (khabrain, score,
+ * qeematein) ya jo waqai darj nahi, wahan bot saaf sorry kehta hai,
+ * andaza nahi lagata.
+ */
+const CAPITALS: Record<string, string> = {
+  pakistan: 'Islamabad', india: 'New Delhi', bharat: 'New Delhi', china: 'Beijing',
+  'saudi arabia': 'Riyadh', saudia: 'Riyadh', uae: 'Abu Dhabi', dubai: 'Abu Dhabi (UAE ka darul hukumat)',
+  uk: 'London', england: 'London', america: 'Washington D.C.', usa: 'Washington D.C.',
+  turkey: 'Ankara', turkiye: 'Ankara', iran: 'Tehran', afghanistan: 'Kabul',
+  bangladesh: 'Dhaka', nepal: 'Kathmandu', 'sri lanka': 'Colombo', japan: 'Tokyo',
+  russia: 'Moscow', france: 'Paris', germany: 'Berlin', italy: 'Rome', spain: 'Madrid',
+  canada: 'Ottawa', australia: 'Canberra', egypt: 'Cairo', misr: 'Cairo', iraq: 'Baghdad',
+  qatar: 'Doha', kuwait: 'Kuwait City', oman: 'Muscat', malaysia: 'Kuala Lumpur',
+  indonesia: 'Jakarta', thailand: 'Bangkok', korea: 'Seoul',
+};
+const MEANINGS: Record<string, string> = {
+  ilm: 'Ilm ka matlab hai janna, maloomat aur samajh.', sabr: 'Sabr ka matlab hai mushkil mein bardasht aur isteqamat.',
+  shukr: 'Shukr ka matlab hai neemat par Allah ka ehsaan manna.', taqwa: 'Taqwa ka matlab hai Allah ka khauf aur gunaahon se bachna.',
+  ikhlas: 'Ikhlas ka matlab hai amal sirf Allah ki raza ke liye karna.', adab: 'Adab ka matlab hai tameez aur ehtaram.',
+  mohabbat: 'Mohabbat ka matlab hai pyar aur lagao.', sukoon: 'Sukoon ka matlab hai chain aur itminan.',
+  kamyabi: 'Kamyabi ka matlab hai maqsad hasil karna.', mehnat: 'Mehnat ka matlab hai lagan se kaam karna.',
+  waqt: 'Waqt ka matlab hai samay, guzarta hua lamha.', zindagi: 'Zindagi ka matlab hai jeena, hayat.',
+  dost: 'Dost wo hai jo mushkil mein saath de.', ustad: 'Ustad wo hai jo ilm sikhaye.',
+  kitab: 'Kitab ilm ka khazana hoti hai, parhne ki cheez.', school: 'School taleem ki jagah hai.',
+  computer: 'Computer ek electronic machine hai jo data par kaam karti hai, hisaab, likhai, internet sab.',
+  internet: 'Internet duniya bhar ke computers ka jaal hai jis se maloomat aur rabta hota hai.',
+  ai: 'AI yani Artificial Intelligence, computer ki wo salahiyat jis se wo insaanon ki tarah seekh aur jawab de sakta hai.',
+  mobile: 'Mobile phone rabte, internet aur apps ke liye istemal hota hai.',
+  sehat: 'Sehat ka matlab hai tandurusti, jism aur zehen ka theek hona.',
+};
+const TRANSLATIONS: Record<string, string> = {
+  pani: 'Water', khana: 'Food', kitab: 'Book', ghar: 'Home / House', dost: 'Friend',
+  ustad: 'Teacher', talib: 'Student', mohabbat: 'Love', waqt: 'Time', din: 'Day',
+  raat: 'Night', subah: 'Morning', shaam: 'Evening', paisa: 'Money', kaam: 'Work',
+  parhai: 'Study', school: 'School', madrasa: 'Seminary / Madrasa', masjid: 'Mosque',
+  bazaar: 'Market', sheher: 'City', gaon: 'Village', mulk: 'Country', zindagi: 'Life',
+  khushi: 'Happiness', sukoon: 'Peace', mehnat: 'Hard work', kamyabi: 'Success',
+  sehat: 'Health', doctor: 'Doctor', bacha: 'Child', larka: 'Boy', larki: 'Girl',
+  maa: 'Mother', baap: 'Father', bhai: 'Brother', behen: 'Sister',
+};
+
+function generalAnswer(raw: string, q: string): string | null {
+  const g = (words: string[]) => has(q, words);
+
+  // Live maloomat: khabrain, score, qeematein, mausam. Andaza nahi.
+  if (g(['cricket score', 'match ka score', 'live score', 'aaj ki khabar', 'breaking news',
+      'dollar ka rate', 'dollar rate', 'sona ka rate', 'gold rate', 'petrol ki qeemat', 'share market'])) {
+    return '**Maazrat**\nSorry, ye live maloomat hai jo mere paas nahi aati, is liye main andaza nahi laga sakta. ' +
+      'Taza maloomat ke liye koi news website ya app dekh lein. Aam maloomat ya Jamia ke baare mein kuch poochna ho to main hazir hoon.';
+  }
+
+  // Darul hukumat.
+  if (g(['darul hukumat', 'dar ul hukumat', 'capital of', 'capital kya', 'capital hai', 'rajdhani'])) {
+    for (const [country, capital] of Object.entries(CAPITALS)) {
+      if (q.includes(country)) return `**${country.replace(/\b\w/g, (c) => c.toUpperCase())} ka darul hukumat** ${capital} hai.`;
+    }
+    return 'Kis mulk ka darul hukumat pooch rahe hain? Mulk ka naam likh dein, maslan "Pakistan ka darul hukumat kya hai?"';
+  }
+
+  // Pakistan ki aam maloomat.
+  if (g(['pakistan kab bana', 'pakistan ki azadi', 'azadi kab mili', '14 august', 'یوم آزادی', 'पाकिस्तान कब बना'])) {
+    return '**Pakistan** 14 August 1947 ko azad hua. Bani-e-Pakistan Quaid-e-Azam Muhammad Ali Jinnah hain.';
+  }
+  if (g(['quaid e azam', 'muhammad ali jinnah', 'bani e pakistan', 'قائد اعظم', 'क़ायद-ए-आज़म'])) {
+    return '**Quaid-e-Azam Muhammad Ali Jinnah** Pakistan ke bani aur pehle Governor General thay. Un ka mashhoor usool hai: Iman, Ittehad, Tanzeem.';
+  }
+  if (g(['allama iqbal', 'shair e mashriq', 'علامہ اقبال', 'अल्लामा इक़बाल'])) {
+    return '**Allama Muhammad Iqbal** Pakistan ke qaumi shair aur mufakkir hain. Unhon ne 1930 ke Allahabad khutbe mein alag Muslim riyasat ka tasawwur pesh kiya tha.';
+  }
+  if (g(['pakistan ke soobay', 'pakistan ke province', 'kitne soobay', 'صوبے', 'प्रांत'])) {
+    return '**Pakistan ke soobay** chaar hain: Punjab, Sindh, Khyber Pakhtunkhwa aur Balochistan. Is ke ilawa Gilgit-Baltistan, Azad Kashmir aur Islamabad Capital Territory hain.';
+  }
+  if (g(['pakistan ki currency', 'pakistan ka sikka', 'currency kya hai'])) {
+    return 'Pakistan ki currency **Pakistani Rupee (PKR)** hai.';
+  }
+  if (g(['qaumi zaban', 'national language', 'قومی زبان', 'राष्ट्रीय भाषा'])) {
+    return 'Pakistan ki qaumi zaban **Urdu** hai, aur English bhi sarkari kaam mein istemal hoti hai.';
+  }
+  if (g(['sab se bara sheher', 'largest city'])) {
+    return q.includes('pakistan') || !g(['duniya', 'world'])
+      ? 'Pakistan ka sab se bara sheher **Karachi** hai.'
+      : 'Duniya ke bare shehron mein Tokyo, Delhi aur Shanghai shamil hain, aabadi ke hisaab se tartib badalti rehti hai.';
+  }
+  if (g(['sab se bara mulk', 'largest country'])) return 'Duniya ka sab se bara mulk raqbe ke hisaab se **Russia** hai.';
+  if (g(['sab se uncha pahar', 'sab se unchi choti', 'mount everest', 'everest'])) {
+    return 'Duniya ki sab se unchi choti **Mount Everest** hai, takreeban 8,849 meter unchi, Himalaya mein Nepal aur China ki sarhad par.';
+  }
+  if (g(['sab se bara samandar', 'largest ocean'])) return 'Duniya ka sab se bara samandar **Pacific Ocean (Behr-ul-Kahil)** hai.';
+  if (g(['kitne barazam', 'continents', 'barazam kitne'])) {
+    return 'Duniya mein **7 barazam** hain: Asia, Africa, Europe, North America, South America, Australia aur Antarctica.';
+  }
+
+  // Science ki bunyadi maloomat.
+  if (g(['pani ka formula', 'water formula', 'h2o'])) return 'Pani ka chemical formula **H2O** hai, do hydrogen aur ek oxygen.';
+  if (g(['zameen gol', 'earth shape', 'zameen ki shakal'])) return 'Zameen gol hai, halki si chapti hui gend ki tarah, aur Suraj ke gird ghoomti hai.';
+  if (g(['suraj', 'sun kya hai']) && g(['kya hai', 'kitna bara', 'door'])) {
+    return '**Suraj** ek sitara hai, Zameen se takreeban 15 crore kilometer door. Is ki roshni Zameen tak takreeban 8 minute mein pohanchti hai.';
+  }
+  if (g(['chand', 'moon']) && g(['kya hai', 'kyun chamakta', 'roshni'])) {
+    return '**Chand** Zameen ka qudrati satellite hai. Is ki apni roshni nahi hoti, Suraj ki roshni aks ho kar hum tak aati hai.';
+  }
+  if (g(['gravity', 'kashish e saql', 'کشش ثقل', 'गुरुत्वाकर्षण'])) {
+    return '**Gravity (kashish-e-saql)** wo quwwat hai jo cheezon ko Zameen ki taraf kheenchti hai, is liye har cheez neeche girti hai.';
+  }
+  if (g(['photosynthesis', 'ziyai taleef', 'ضیائی تالیف'])) {
+    return '**Photosynthesis** mein poday Suraj ki roshni, pani aur hawa se apni khurak banate hain aur oxygen kharij karte hain.';
+  }
+  if (g(['kitni haddiyan', 'bones kitni', 'haddiyan kitni'])) return 'Baligh insaan ke jism mein **206 haddiyan** hoti hain.';
+  if (g(['dil ka kaam', 'heart ka kaam', 'dil kya karta'])) {
+    return '**Dil** jism mein khoon pump karta hai, har hisse tak oxygen aur ghiza pohanchata hai.';
+  }
+  if (g(['pani ubalta', 'boiling point', 'ubalne ka darja'])) return 'Pani aam dabao par **100 degree Celsius** par ubalta hai aur 0 degree par jamta hai.';
+  if (g(['roshni ki raftaar', 'speed of light'])) return 'Roshni ki raftaar takreeban **3 lakh kilometer fi second** hai.';
+  if (g(['kitne sayyaray', 'planets kitne', 'sayyaron ke naam', 'solar system', 'nizam e shamsi'])) {
+    return '**Nizam-e-Shamsi** mein 8 sayyaray hain: Mercury (Utarid), Venus (Zuhra), Earth (Zameen), Mars (Mareekh), Jupiter (Mushtari), Saturn (Zuhal), Uranus aur Neptune.';
+  }
+  if (g(['oxygen', 'hawa mein kya'])) {
+    return 'Hawa mein sab se zyada **Nitrogen** (takreeban 78%) aur phir **Oxygen** (takreeban 21%) hoti hai, jo saans ke liye zaroori hai.';
+  }
+
+  // Islami bunyadi maloomat, ehtaram ke saath.
+  if (g(['islam ke arkan', 'arkan e islam', 'pillars of islam', 'ارکان اسلام', 'इस्लाम के अरकान'])) {
+    return '**Islam ke paanch arkan** hain: 1. Kalma-e-Shahadat, 2. Namaz, 3. Roza, 4. Zakat, 5. Hajj (istitaat ho to).';
+  }
+  if (g(['namaz kitni', 'kitni namazein', 'farz namaz'])) {
+    return 'Rozana **paanch farz namazein** hain: Fajr, Zuhr, Asr, Maghrib aur Isha.';
+  }
+  if (g(['quran mein kitni surah', 'kitni suratein', 'surah kitni', 'قرآن میں کتنی سورتیں', 'क़ुरआन में कितनी सूरह'])) {
+    return 'Quran-e-Majeed mein **114 suratein** aur 30 paaray hain.';
+  }
+  if (g(['pehli surah', 'first surah'])) return 'Quran ki pehli surah **Surah Al-Fatiha** hai.';
+  if (g(['ramadan', 'ramzan']) && g(['kya hai', 'kyun', 'mahina'])) {
+    return '**Ramadan** Islami saal ka nawan mahina hai, jis mein Musalman roze rakhte hain, tarawih parhte hain aur ibadat mein izafa karte hain.';
+  }
+
+  // Computer aur technology.
+  if (g(['cpu kya hai', 'cpu ka matlab'])) return '**CPU** computer ka dimagh hai, tamam hisaab aur hidayat par amal karta hai.';
+  if (g(['ram kya hai', 'ram ka matlab'])) return '**RAM** computer ki arzi yaad-dasht hai, jitni zyada ho, utne zyada kaam ek saath asani se chalte hain.';
+  if (g(['programming kya hai', 'coding kya hai', 'programmer'])) {
+    return '**Programming** computer ko hidayat dene ka hunar hai, mukhtalif zabanon mein jaise Python, JavaScript aur C++. Isi se apps aur websites banti hain.';
+  }
+  if (g(['website kaise banti', 'website banana'])) {
+    return 'Website aam taur par HTML, CSS aur JavaScript se banti hai, aur React ya Next.js jaise tools se tez aur khoobsurat ho jati hai. Jamia ki website bhi isi tarah bani hai.';
+  }
+  if (g(['ai kya hai', 'artificial intelligence kya', 'chatgpt kya hai'])) {
+    return '**AI (Artificial Intelligence)** computer ki wo salahiyat hai jis se wo seekh kar sawalon ke jawab, likhai aur tasaveer bana sakta hai. Main bhi ek chhota sa AI assistant hoon, lekin main sirf Jamia ki website ke data aur apni tayar maloomat se jawab deta hoon.';
+  }
+
+  // Sehat ki aam maloomat, ilaaj ka mashwara nahi.
+  if (g(['pani kitna peena', 'kitna pani', 'پانی کتنا', 'कितना पानी'])) {
+    return 'Aam taur par rozana **6 se 8 glass pani** peena munasib samjha jata hai, garmi aur mehnat mein zyada. Ye aam maloomat hai, khaas halat mein doctor se poochain.';
+  }
+  if (g(['neend kitni', 'kitni neend', 'sleep kitni'])) {
+    return 'Baligh insaan ko rozana **7 se 9 ghante** ki neend munasib hai, bachon ko is se zyada.';
+  }
+  if (g(['exercise', 'warzish', 'ورزش', 'व्यायाम'])) {
+    return 'Rozana **30 minute ki paidal chal** ya halki warzish sehat ke liye bohat mufeed hai. Aahista shuru karein aur baqaidgi rakhein.';
+  }
+  if (g(['bukhar hai', 'bukhar ho gaya', 'tabiyat kharab', 'بخار ہے', 'बुखार है'])) {
+    return 'Allah aap ko shifa ata farmaye. Bukhar mein araam karein, pani zyada piyen, aur bukhar tez ho ya do din se zyada rahe to **doctor ko zaroor dikhayein**. Main ilaaj nahi bata sakta, ye aam ehtiyat hai.';
+  }
+
+  // Parhai aur rozmarra mashwaray.
+  if (g(['parhai kaise karoon', 'padhai kaise', 'exam ki tayari', 'imtihan ki tayari', 'study tips', 'پڑھائی کیسے', 'पढ़ाई कैसे'])) {
+    return '**Parhai ke asaan usool**\n• Roz ka chhota hadaf rakhein, ek din mein sab nahi\n• 25 minute parhai, 5 minute waqfa\n• Likha kar yaad karein, sirf parhna kafi nahi\n• Mushkil cheez subah ke waqt parhein\n• Mobile door rakh kar parhein\nAllah aap ko kamyabi ata farmaye.';
+  }
+  if (g(['cv kaise', 'resume kaise', 'cv banana'])) {
+    return '**CV ke bunyadi usool**: naam aur rabta saaf likhein, taleem, hunar aur tajurba tartib se, ek safha kafi hai. Jhoot kabhi na likhein, jo aata hai wahi likhein.';
+  }
+  if (g(['interview tips', 'interview ki tayari', 'interview kaise'])) {
+    return '**Interview ke mashwaray**: waqt par pohanchain, saaf libas pehnein, sawal gaur se sun kar mukhtasar aur sach jawab dein, aur apne hunar ki misaal dein.';
+  }
+  if (g(['paisay kaise bachayein', 'bachat kaise', 'saving tips'])) {
+    return '**Bachat ka asaan tareeqa**: aamdani ka chhota hissa pehle alag rakhein, ghair zaroori kharcha likh kar kam karein, aur qarz se bachein.';
+  }
+  if (g(['angrezi kaise seekhoon', 'english kaise seekh', 'english seekhna'])) {
+    return '**English seekhne ka tareeqa**: roz 10 naye alfaaz yaad karein, chhote jumlay bolne ki mashq karein, English sunain aur ghalti se na darain. Baqaidgi hi asal chaabi hai.';
+  }
+
+  // Alfaaz ke matlab aur tarjuma.
+  const meaningMatch = q.match(/^([a-z؀-ۿऀ-ॿ ]{2,30}?)\s+(ka matlab|ke matlab|means|meaning)/);
+  if (meaningMatch) {
+    const word = meaningMatch[1].trim().split(' ').pop() || '';
+    if (MEANINGS[word]) return `**${word}**: ${MEANINGS[word]}`;
+    return `Maazrat, sorry, "${word}" ka matlab mere tayar alfaaz mein darj nahi hai. Koi aur lafz poochain, maslan "ilm ka matlab" ya "sabr ka matlab".`;
+  }
+  const transMatch = q.match(/^([a-z]{2,20})\s+(ko english|in english|english mein)/);
+  if (transMatch) {
+    const word = transMatch[1].trim();
+    if (TRANSLATIONS[word]) return `**${word}** ko English mein **${TRANSLATIONS[word]}** kehte hain.`;
+    return `Maazrat, sorry, "${word}" ka tarjuma mere tayar alfaaz mein darj nahi hai. Maslan "pani ko english mein kya kehte hain" pooch kar dekhein.`;
+  }
+
+  // Unit tabdeeli.
+  const conv = raw.match(/(\d+(?:\.\d+)?)\s*(km|kilometer|mile|miles|kg|kilo|pound|pounds|celsius|fahrenheit|feet|foot|inch|kanal|marla|acre)\b/i);
+  if (conv && g(['kitne', 'kitna', 'mein', 'convert', 'barabar', 'कितने', 'کتنے'])) {
+    const n = parseFloat(conv[1]); const unit = conv[2].toLowerCase();
+    const show = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2));
+    if (unit === 'km' || unit === 'kilometer') return `${n} kilometer = takreeban **${show(n * 0.621)} mile**.`;
+    if (unit === 'mile' || unit === 'miles') return `${n} mile = takreeban **${show(n * 1.609)} kilometer**.`;
+    if (unit === 'kg' || unit === 'kilo') return `${n} kilogram = takreeban **${show(n * 2.205)} pound**.`;
+    if (unit === 'pound' || unit === 'pounds') return `${n} pound = takreeban **${show(n / 2.205)} kilogram**.`;
+    if (unit === 'celsius') return `${n} degree Celsius = **${show(n * 9 / 5 + 32)} degree Fahrenheit**.`;
+    if (unit === 'fahrenheit') return `${n} degree Fahrenheit = **${show((n - 32) * 5 / 9)} degree Celsius**.`;
+    if (unit === 'feet' || unit === 'foot') return `${n} feet = **${show(n * 12)} inch**, takreeban ${show(n * 0.305)} meter.`;
+    if (unit === 'inch') return `${n} inch = takreeban **${show(n * 2.54)} centimeter**.`;
+    if (unit === 'kanal') return `${n} kanal = **${show(n * 20)} marla**.`;
+    if (unit === 'marla') return `${n} marla = **${show(n / 20)} kanal**.`;
+    if (unit === 'acre') return `${n} acre = **${show(n * 8)} kanal** = ${show(n * 160)} marla.`;
+  }
+
+  // Umar ka hisaab paidaish ke saal se.
+  const born = q.match(/(?:paidaish|born|paida)\D{0,12}(\d{4})/) || q.match(/(\d{4})\s*(mein paida|me paida)/);
+  if (born) {
+    const year = parseInt(born[1], 10);
+    const nowYear = new Date().getFullYear();
+    if (year > 1900 && year <= nowYear) {
+      return `Agar paidaish ${year} ki hai to is saal aap ki umar takreeban **${nowYear - year} saal** hogi, sahi umar paidaish ke mahine par munhasir hai.`;
+    }
   }
 
   return null;
@@ -756,8 +1152,8 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   const femaleWords = ['female', 'talibat', 'banat', 'ladies', 'ustani', 'muallima', 'khawateen', 'mahila', 'بنات', 'طالبات', 'معلمہ', 'महिला'];
   const hostelWords = ['hostel', 'hostle', 'rehaish', 'rehais', 'chhatravas', 'ہاسٹل', 'رہائش', 'छात्रावास', 'हॉस्टल'];
   const courseWords = ['course', 'courses', 'shoba', 'shobay', 'program', 'programs', 'کورس', 'شعبہ', 'पाठ्यक्रम'];
-  const contentWords = ['parhaya', 'padhaya', 'parhai', 'padhai', 'subject', 'subjects', 'mazameen', 'syllabus', 'nisaab', 'مضامین', 'نصاب', 'विषय', 'पढ़ाया'];
-  const locationWords = ['location', 'locaton', 'address', 'pata', 'map', 'maps', 'rasta', 'پتہ', 'पता', 'स्थान'];
+  const contentWords = ['parhaya', 'padhaya', 'subject', 'subjects', 'mazameen', 'syllabus', 'nisaab', 'مضامین', 'نصاب', 'विषय', 'पढ़ाया'];
+  const locationWords = ['location', 'locaton', 'address', 'pata', 'map', 'maps', 'rasta batao', 'rasta dikhao', 'پتہ', 'पता', 'स्थान'];
   const contactWords = ['contact', 'rabta', 'phone', 'number', 'whatsapp', 'email', 'call', 'رابطہ', 'نمبر', 'संपर्क', 'नंबर'];
   const timingWords = ['timing', 'timings', 'auqat', 'waqt', 'اوقات', 'وقت', 'समय'];
   const countWords = ['kitni', 'kitna', 'kitne', 'kitnay', 'tadaad', 'how many', 'कितनी', 'कितने', 'संख्या'];
@@ -779,11 +1175,13 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   const wantsList = has(q, listWords);
   const wantsWhen = has(q, ['kab', 'when', 'date', 'tareekh', 'last date', 'کب', 'तारीख', 'कब']);
   const wantsHow = has(q, ['kaise', 'kese', 'tareeqa', 'process', 'procedure', 'steps', 'کیسے', 'طریقہ', 'कैसे', 'तरीका']);
-  const wantsAbout = has(q, ['about', 'taaruf', 'history', 'tareekh e jamia', 'founder', 'bani', 'kab bana', 'affiliation', 'ilhaaq', 'hec', 'wafaq', 'تعارف', 'تاریخ', 'بانی', 'इतिहास']);
+  const wantsAbout = has(q, ['about', 'taaruf', 'history', 'tareekh e jamia', 'founder', 'bani', 'kab bana', 'affiliation', 'ilhaaq', 'hec', 'wafaq', 'تعارف', 'تاریخ', 'بانی', 'इतिहास']) &&
+    !has(q, ['pakistan', 'duniya', 'world', 'india', 'bharat']);
   const wantsDonation = has(q, ['donation', 'donate', 'zakat', 'sadqa', 'sadaqah', 'atiya', 'atiyaat', 'عطیہ', 'زکوٰۃ', 'صدقہ', 'दान', 'ज़कात']);
   const wantsResult = has(q, ['result', 'roll number', 'roll slip', 'marks', 'نتیجہ', 'رزلٹ', 'परिणाम']);
   const wantsNews = has(q, ['news', 'event', 'events', 'khabar', 'khabrain', 'announcement', 'خبر', 'تقریب', 'समाचार']);
-  const wantsFree = has(q, ['muft', 'free', 'wazifa', 'scholarship', 'mustahiq', 'discount', 'riayat', 'مفت', 'وظیفہ', 'मुफ्त', 'छात्रवृत्ति']);
+  // "mufti" ko "muft" nahi samajhna, is liye muft sirf jumlay ke saath.
+  const wantsFree = has(q, ['muft hai', 'muft taleem', 'muft mein', 'bilkul muft', 'free', 'wazifa', 'scholarship', 'mustahiq', 'discount', 'riayat', 'مفت', 'وظیفہ', 'मुफ्त', 'छात्रवृत्ति']);
   const wantsLibrary = has(q, ['library', 'kutub khana', 'لائبریری', 'पुस्तकालय']);
   const wantsDegree = has(q, ['degree', 'certificate', 'sanad', 'asnad', 'سند', 'ڈگری', 'डिग्री']);
   const greeting = has(q, ['salam', 'assalam', 'hello', 'السلام', 'سلام', 'नमस्ते']);
@@ -798,8 +1196,10 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       !wantsDurationQ && !wantsContent) wantsFee = true;
   if (!wantsFee && followUp && ctx.topic === 'fees' && wantsHostel) wantsFee = true;
   if (!wantsFee && followUp && words.length <= 3 && wantsCount && ctx.cls) wantsFee = true;
+  // "Total kitni bane gi?" pichli class ki kul fees hai, naya sawal nahi.
+  if (!wantsFee && has(q, ['total', 'kul fees', 'sab mila kar', 'sab mila ke']) && (cls || ctx.cls)) wantsFee = true;
 
-  const effCls = cls || (followUp && (wantsFee || wantsAdmission) ? ctx.cls : undefined);
+  const effCls = cls || ((followUp || wantsFee) && (wantsFee || wantsAdmission) && !courseId ? ctx.cls : undefined);
   const effCourse = courseId || (followUp && (wantsContent || wantsTiming || wantsFee) ? ctx.courseId : undefined);
   const effSection = section || (followUp ? ctx.section : undefined);
 
@@ -818,6 +1218,55 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     : thanks
       ? 'Wa iyyakum! '
       : '';
+
+  // Wo cheezein jo website par darj hi nahi: saaf sorry, ghalat jawab nahi,
+  // aur saath rabta number taake user asal maloomat le sakay.
+  const unknownTopics: [string[], string][] = [
+    [['transport', 'bus', 'van', 'pick and drop', 'ٹرانسپورٹ', 'ट्रांसपोर्ट'], 'Transport ki sahoolat aur us ki fees'],
+    [['uniform', 'dress code', 'یونیفارم', 'यूनिफॉर्म'], 'Uniform'],
+    [['chutti', 'chuttiyan', 'holiday', 'holidays', 'چھٹی', 'छुट्टी'], 'Chuttiyon ki tareekhein'],
+    [['exam kab', 'imtihan kab', 'paper kab', 'امتحان کب', 'परीक्षा कब'], 'Imtihan ki tareekhein'],
+    [['canteen', 'parking', 'wifi', 'wi fi', 'playground', 'sports', 'کینٹین', 'कैंटीन'], 'Ye sahoolat'],
+  ];
+  let unknownHit: string | null = null;
+  for (const [wordsList, label] of unknownTopics) {
+    if (has(q, wordsList)) { unknownHit = label; break; }
+  }
+  if (unknownHit) {
+    push('unknown-topic', 0,
+      `**Maazrat**\nSorry, ${unknownHit} ki maloomat website par darj nahi hai, is liye main andaza laga kar ghalat baat nahi keh sakta.\n` +
+      CONTACT_LINE + '\nIs number par rabta kar ke asal maloomat le lein.');
+    nextChips = ['Fees', 'Admission', 'Courses', 'Contact'];
+  }
+
+  // Mashwara / course ka intikhab: fees ya tareekh wala sawal ho to wo pehle.
+  const guidance = !wantsFee && !wantsDocs ? guidanceAnswer(q) : null;
+  if (guidance) {
+    push('guidance', posOf(q, ['konsa', 'mere liye', 'mashwara', 'behtar', 'ba pass', 'college', 'beta', 'beti']),
+      guidance);
+    nextChips = ['Admission', 'Fees', 'Courses', 'Contact'];
+  }
+
+  // Do courses ka farq poocha jaye to dono ka jawab, ek ka nahi.
+  const allCourseIds = findAllCourses(q);
+  const wantsCompare = allCourseIds.length >= 2 &&
+    has(q, ['farq', 'difference', 'compare', 'behtar konsa', 'فرق', 'फर्क', 'अंतर']);
+  if (wantsCompare && !wantsFee) {
+    push('compare', 0, compareAnswer(allCourseIds));
+    nextChips = ['Fees', 'Admission', 'Courses'];
+  }
+
+  // Muddat ka follow-up: "uski muddat kitni hai?" par fees nahi, muddat.
+  if (wantsDurationQ && !wantsFee) {
+    if (effCourse) {
+      push('duration', posOf(q, ['muddat', 'duration']), courseAnswer(effCourse, q));
+    } else if (ctx.cls) {
+      const dn = ALL_COURSES.find((x) => x.id === 2);
+      push('duration', posOf(q, ['muddat', 'duration']),
+        `**${ctx.cls} ki muddat**\nYe Dars-e-Nizami ka ek marhala hai. Poora Dars-e-Nizami course ${dn ? dn.duration : ''} ka hai, ` +
+        'har marhala aam taur par 2 saal ka hota hai.');
+    }
+  }
 
   // Teachers: naam ya ohda poocha to sirf wohi shakhs. Tadaad poochi to sirf tadaad.
   if (wantsTeacher) {
@@ -870,11 +1319,14 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   }
 
   // Fees
-  if (wantsFee) {
+  const wantsTotal = has(q, ['total', 'kul fees', 'sab mila kar', 'sab mila ke', 'mukammal kharcha', 'کل فیس', 'कुल फीस']);
+  if (wantsFee && !(unknownHit && !effCls && !effCourse)) {
     const mode: FeeMode = has(q, ['monthly', 'mahana', 'mahina', 'ماہانہ', 'मासिक']) ? 'monthly'
       : has(q, ['phase', 'qist', 'aqsaat', 'installment', 'قسط', 'किस्त']) ? 'phase'
       : has(q, ['admission fee', 'dakhla fee']) ? 'admission' : 'all';
-    if (wantsHostel && !cls && !courseId) {
+    if (wantsTotal && effCls) {
+      push('fees-total', posOf(q, feeWords), totalFees(data, effCls, effSection));
+    } else if (wantsHostel && !cls && !courseId) {
       push('hostel-fee', posOf(q, hostelWords),
         '**Hostel ki fees**\nHostel ki alag fees website ya admin dashboard mein darj nahi hai, is liye main andaza nahi laga sakta. ' +
         'Class ki fees alag hai, class ka naam bata dein to wo bata deta hoon.\n' + CONTACT_LINE);
@@ -901,7 +1353,9 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
 
   // Admission: kab poocha to tareekhein, tareeqa poocha to marhalay, aam sawal par mukhtasar.
   if (wantsAdmission) {
-    if (wantsHow && !wantsWhen) {
+    if (has(q, ['lena hai', 'karwana hai', 'karna hai', 'apply karna', 'dakhla chahiye', 'admission chahiye', 'داخلہ لینا', 'दाखिला लेना'])) {
+      push('admission-take', posOf(q, admissionWords), admissionWhen(data) + '\n\n' + ADMISSION_STEPS);
+    } else if (wantsHow && !wantsWhen) {
       push('admission-how', posOf(q, admissionWords), ADMISSION_STEPS);
     } else if (wantsWhen || wantsDocs || wantsFee || parts.length) {
       push('admission-when', posOf(q, admissionWords), admissionWhen(data));
@@ -911,13 +1365,23 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     }
     nextChips = ['Fees', 'Documents', 'Courses', 'Location'];
   }
+  // Umar bata kar admission poocha jaye to umar ki shart saaf batao.
+  const ageAsk = q.match(/umar\s*(\d{1,2})|(\d{1,2})\s*saal/);
+  if (ageAsk && wantsAdmission) {
+    const age = parseInt(ageAsk[1] || ageAsk[2], 10);
+    push('age', posOf(q, ['umar']),
+      `**Umar ki shart**\nAdmission ki umar mukhtalif shobon aur darjon ke liye 5 se 80 saal darj hai. ` +
+      (age >= 5 && age <= 80
+        ? `Aap ki umar ${age} saal is hadd ke andar hai, admission ke liye darkhwast de sakte hain.`
+        : `Aap ki umar ${age} saal is hadd se bahar hai, tasdeeq ke liye rabta karein. ${CONTACT_LINE}`));
+  }
   if (wantsDocs) {
     push('docs', posOf(q, docsWords), docsAnswer(data));
     nextChips = ['Admission', 'Fees', 'Contact'];
   }
 
   // Courses: content poocha to sirf mazameen, fees/admission ke saath course detail nahi thoonsna.
-  if (!wantsFee && !wantsTeacher) {
+  if (!wantsFee && !wantsTeacher && !wantsCompare && !guidance && !wantsDurationQ) {
     if (effCourse && (wantsContent || has(q, courseWords) || words.length <= 6 || wantsTiming === false)) {
       if (wantsContent || has(q, courseWords) || !wantsAdmission) {
         push('course', posOf(q, [...(COURSE_KEYS[effCourse] || []), ...contentWords]), courseAnswer(effCourse, q));
@@ -944,7 +1408,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       '**Mustahiq talba ke liye sahoolat**\nFees munasib aur asaan aqsaat mein hai. ' +
       'Mustahiq aur nadar talba ke liye sadqat o khairat fund se taleem, kutub, rehaish aur mukammal kifalat ki khusoosi gunjaish rakhi jati hai.\n' + CONTACT_LINE);
   }
-  if (wantsTiming && !wantsAdmission) {
+  if (wantsTiming && !wantsAdmission && !unknownHit) {
     push('timing', posOf(q, timingWords),
       '**Auqat**\nKhasoosi Dars-e-Nizami (college o university talba aur mulazmeen ke liye) ki classes shaam ke auqat aur weekend par hoti hain. ' +
       'Baqi classes aur daftar ke exact auqat website par darj nahi hain.\n' + CONTACT_LINE);
@@ -1002,18 +1466,36 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
         chips: [`${cls} ki fees`, 'Admission', 'Courses'],
       };
     }
-    if (followUp && ctx.cls && wantsCount) {
+    if (followUp && ctx.cls && wantsCount && !wantsDurationQ) {
       return { text: classFees(data, ctx.cls, ctx.section), chips: ['Admission', 'Hostel', 'Contact'] };
     }
+    // Jamia se bahar ka aam sawal: general knowledge se jawab do.
+    const general = generalAnswer(raw, q);
+    if (general) return { text: friendlyPrefix + general, chips: QUICK };
     // Samajh na aaye ya Jamia se bahar ka sawal ho to ghalat maloomat
-    // dene ki jagah tameez se saaf batao aur rehnumai karo.
-    return {
-      text: 'Maazrat, is baare mein mere paas pakki maloomat nahi hai, aur main andaza laga kar ghalat baat nahi kehna chahta. ' +
-        'Main Jamia Sher-e-Rabbani ki fees, admission, courses, teachers, hostel aur location ki maloomat de sakta hoon, ' +
-        'aur aam guftagu bhi kar sakta hoon.\n' +
-        'Aap kis baare mein pooch rahe hain? Sawal doosre alfaaz mein likh dein, maslan "Alamiya Dom ki fees kitni hai?" ya neeche wala button dabayein.',
-      chips: QUICK,
-    };
+    // dene ki jagah saaf sorry kaho, rehnumai karo aur rabta number do.
+    // Jawab user ki apni zabaan mein.
+    const urduScript = /[؀-ۿ]/.test(raw);
+    const hindiScript = /[ऀ-ॿ]/.test(raw);
+    const englishQ = /\b(what|who|when|where|how|which|is|are|the)\b/.test(q) && !urduScript && !hindiScript;
+    const sorryText = urduScript
+      ? 'معذرت، سوری، اس بارے میں میرے پاس پکی معلومات نہیں ہے، اور میں اندازہ لگا کر غلط بات نہیں کہنا چاہتا۔ ' +
+        'میں جامعہ شیرِ ربانی کی فیس، داخلہ، کورسز، اساتذہ، ہاسٹل اور لوکیشن کی معلومات دے سکتا ہوں، اور عام گفتگو بھی کر سکتا ہوں۔\n' +
+        'سوال دوسرے الفاظ میں لکھ دیں، یا رابطہ کر لیں: رجسٹرار 0309 7354874، وائس چانسلر 0314 4081516۔'
+      : hindiScript
+        ? 'माफ़ कीजिए, सॉरी, इस बारे में मेरे पास पक्की जानकारी नहीं है, और मैं अंदाज़ा लगाकर ग़लत बात नहीं कहना चाहता। ' +
+          'मैं जामिया शेर-ए-रब्बानी की फीस, दाखिला, कोर्स, शिक्षक, हॉस्टल और स्थान की जानकारी दे सकता हूँ, और आम बातचीत भी कर सकता हूँ।\n' +
+          'सवाल दूसरे अल्फ़ाज़ में लिख दें, या राबता कर लें: रजिस्ट्रार 0309 7354874, वाइस चांसलर 0314 4081516।'
+        : englishQ
+          ? 'Sorry, I do not have confirmed information about that, and I do not want to guess and mislead you. ' +
+            'I can help with Jamia Sher-e-Rabbani fees, admission, courses, teachers, hostel and location, and I can chat too.\n' +
+            'Please rephrase your question, or contact the Jamia: Registrar 0309 7354874, Vice Chancellor 0314 4081516.'
+          : 'Maazrat, sorry, is baare mein mere paas pakki maloomat nahi hai, aur main andaza laga kar ghalat baat nahi kehna chahta. ' +
+            'Main Jamia Sher-e-Rabbani ki fees, admission, courses, teachers, hostel aur location ki maloomat de sakta hoon, ' +
+            'aur aam guftagu bhi kar sakta hoon.\n' +
+            'Aap kis baare mein pooch rahe hain? Sawal doosre alfaaz mein likh dein, maslan "Alamiya Dom ki fees kitni hai?", ' +
+            'ya rabta kar lein. ' + CONTACT_LINE;
+    return { text: sorryText, chips: QUICK };
   }
 
   parts.sort((a, b) => a.pos - b.pos);
