@@ -57,7 +57,8 @@ const CONTACT =
   'Rabta: Dr. Pir Abu Ahmad Farooq Ali Rabbani Sahib 0314 4081516 (WhatsApp bhi), ' +
   'Registrar Prof. Abu Bakar Siddique Rabbani Sahib 0309 7354874, ' +
   'email jamiashererabbani07@gmail.com. ' +
-  'Pata: Jamia Sher-e-Rabbani, railway station ke qareeb, Mananwala, District Sheikhupura, Punjab.';
+  'Pata: جامعہ شیرربانی مانانوالہ (Jamia Sher-e-Rabbani), Mananwala, District Sheikhupura, Punjab, Pakistan.\n' +
+  'Google Maps location: https://maps.app.goo.gl/5ECkmfSHpbL54Rtu7';
 
 const DEPARTMENTS =
   'Jamia ke shobay ye hain:\n' +

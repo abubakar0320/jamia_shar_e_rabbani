@@ -123,12 +123,18 @@ const structuredData = {
     "Premier Islamic seminary dedicated to sacred Islamic scholarship, Dars-e-Nizami, Tehfeez-ul-Quran, Tajweed-o-Qirat, and contemporary education.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Jamia Sher-e-Rabbani, Near Railway Station",
+    "streetAddress": "جامعہ شیرربانی مانانوالہ (Jamia Sher-e-Rabbani), HMQP+56 Mananwala",
     "addressLocality": "Mananwala, District Sheikhupura",
     "addressRegion": "Punjab",
     "postalCode": "39320",
     "addressCountry": "PK",
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 31.5878869,
+    "longitude": 73.6856234,
+  },
+  "hasMap": "https://maps.app.goo.gl/5ECkmfSHpbL54Rtu7",
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+92-314-4081516",

@@ -10,6 +10,7 @@ import {
   ShieldCheck, 
   Code2, 
   Landmark,
+  MapPin,
 } from 'lucide-react';
 import FooterCopyButton from '@/components/FooterCopyButton';
 
@@ -194,6 +195,15 @@ const Footer = () => {
             <p className="max-w-xl text-slate-600 text-xs sm:text-sm leading-[2.2] font-urdu">
               دینی و اسلامی علوم کی حفاظت، قرآن و سنت کی ترویج اور نسلِ نو کی اخلاقی و روحانی آبیاری کے لیے وقف عظیم اسلامی ادارہ۔
             </p>
+            <a
+              href="https://maps.app.goo.gl/5ECkmfSHpbL54Rtu7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800 hover:text-emerald-600 hover:underline font-urdu leading-[2.2]"
+            >
+              <MapPin size={16} className="shrink-0" />
+              <span>جامعہ شیرربانی مانانوالہ، ضلع شیخوپورہ — گوگل میپ پر لوکیشن دیکھیں</span>
+            </a>
           </div>
           
           <div className="flex flex-col gap-2.5">
