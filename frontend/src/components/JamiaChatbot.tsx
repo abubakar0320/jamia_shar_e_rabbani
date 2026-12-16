@@ -431,7 +431,7 @@ const COURSE_TEACHER_KEYS: Record<number, string[]> = {
  * strong = ye jawab Jamia keyword ke bawajood chalega (waqt, tareekh,
  * hisaab, dobara batao, haan/nahi), warna sirf tab jab Jamia sawal na ho.
  */
-type ConvoReply = { text: string; chips: string[]; strong?: boolean };
+type ConvoReply = { text: string; chips: string[]; strong?: boolean; needsAi?: boolean };
 function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null {
   const urdu = /[؀-ۿ]/.test(raw);
   const hindi = /[ऀ-ॿ]/.test(raw);
@@ -441,7 +441,8 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
   const say = (roman: string, ur?: string, en?: string, hi?: string) =>
     urdu && ur ? ur : hindi && hi ? hi : english && en ? en : roman;
   const nameBit = ctx.userName ? ` ${ctx.userName}` : '';
-  const reply = (text: string, chips: string[] = QUICK, strong = false): ConvoReply => ({ text, chips, strong });
+  const reply = (text: string, chips: string[] = QUICK, strong = false, needsAi = false): ConvoReply =>
+    ({ text, chips, strong, needsAi });
 
   // Haan / nahi, pichle sawal ke context se.
   // Sirf khaalis haan/nahi, warna "haan fees batao" ka fees sawal kho jayega.
@@ -707,7 +708,8 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
       'Glad to see you laughing! What else would you like to ask?',
       'आपकी हंसी देखकर खुशी हुई! और फरमाइए, क्या पूछना है?'));
   }
-  if (has(q, ['bore ho', 'boring', 'dil nahi lag', 'بور ہو', 'बोर हो'])) {
+  if (has(q, ['bore ho', 'boring', 'بور ہو', 'बोर हो']) ||
+      (has(q, ['dil nahi lag']) && !has(q, ['parhai', 'padhai', 'پڑھائی', 'पढ़ाई']))) {
     ctx.pending = 'joke';
     return reply(say('Chalein, dil behla lete hain. Ek halka sa mazak sunaoon, ya Jamia ke kisi course ki dilchasp baat bataun?',
       'چلیں، دل بہلا لیتے ہیں۔ ایک ہلکا سا مذاق سناؤں، یا جامعہ کے کسی کورس کی دلچسپ بات بتاؤں؟',
@@ -761,14 +763,14 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
       'Agar Jamia mein dakhle ya course ke baare mein mashwara chahiye to bata dein, rehnumai kar dunga.',
       'میں سن رہا ہوں، آپ اکیلے نہیں ہیں۔ اللہ دل کو سکون عطا فرمائے۔ اگر جامعہ میں داخلے یا کورس کے بارے میں مشورہ چاہیے تو بتا دیں۔',
       'I am listening, you are not alone. May Allah grant your heart peace. If you would like advice about admission or a course at the Jamia, tell me and I will guide you.',
-      'मैं सुन रहा हूँ, आप अकेले नहीं हैं। अल्लाह दिल को सुकून अता फरमाए। अगर जामिया में दाखिले या कोर्स के बारे में मशवरा चाहिए तो बता दें।'));
+      'मैं सुन रहा हूँ, आप अकेले नहीं हैं। अल्लाह दिल को सुकून अता फरमाए। अगर जामिया में दाखिले या कोर्स के बारे में मशवरा चाहिए तो बता दें।'), QUICK, false, true);
   }
   if (has(q, ['mashwara dein', 'mashwara do', 'mashwara chahiye', 'salah dein', 'advice', 'مشورہ دیں', 'مشورہ دو', 'मशवरा दें', 'सलाह दें'])) {
     return reply(say('Ji zaroor, mashwara hazir hai. Bas ye bata dein ke baat kis baare mein hai: dakhla, course ka intikhab, parhai, ya koi aur baat? ' +
       'Apni taleem aur umar bhi bata dein to mashwara aap ke hisaab se dunga.',
       'جی ضرور، مشورہ حاضر ہے۔ بس یہ بتا دیں کہ بات کس بارے میں ہے: داخلہ، کورس کا انتخاب، پڑھائی، یا کوئی اور بات؟',
       'Of course, I am happy to advise. Just tell me what it is about: admission, choosing a course, studies, or something else? Share your education and age too, so my advice fits you.',
-      'जी ज़रूर, मशवरा हाज़िर है। बस यह बता दें कि बात किस बारे में है: दाखिला, कोर्स का चुनाव, पढ़ाई, या कोई और बात?'));
+      'जी ज़रूर, मशवरा हाज़िर है। बस यह बता दें कि बात किस बारे में है: दाखिला, कोर्स का चुनाव, पढ़ाई, या कोई और बात?'), QUICK, false, true);
   }
   if (has(q, ['deen seekhna', 'ilm seekhna', 'quran seekhna', 'seekhna chahta hoon', 'seekhna chahti hoon',
       'parhna chahta hoon', 'padhna chahta hoon', 'دین سیکھنا', 'علم سیکھنا', 'दीन सीखना', 'इल्म सीखना'])) {
@@ -1147,7 +1149,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     ? 'talibat'
     : has(q, ['tulba', 'male', 'boys', 'طلبہ']) ? 'tulba' : undefined;
 
-  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'paisay', 'paise', 'paisa', 'rakam', 'lagat', 'kitne paisay', 'فیس', 'پیسے', 'رقم', 'फीस', 'शुल्क', 'पैसे'];
+  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'paisay', 'paise', 'paisa', 'rakam', 'kitni lagat', 'lagat kitni', 'kul lagat', 'kitne paisay', 'فیس', 'پیسے', 'رقم', 'फीस', 'शुल्क', 'पैसे'];
   const admissionWords = ['admission', 'admisson', 'admision', 'dakhla', 'dakhila', 'dakhlay', 'bharti', 'bhartee', 'apply', 'enroll', 'داخلہ', 'بھرتی', 'दाखिला', 'प्रवेश', 'एडमिशन'];
   const docsWords = ['document', 'documents', 'kagaz', 'kaghaz', 'kagazat', 'requirements', 'requirement', 'kya chahiye', 'kya kya chahiye', 'darkaar', 'دستاویز', 'کاغذات', 'दस्तावेज़', 'कागजात'];
   const teacherWords = ['teacher', 'teachers', 'teachr', 'ustad', 'ustaad', 'ustaz', 'faculty', 'professor', 'asatiza', 'asataza', 'shikshak', 'adhyapak', 'parhane wale', 'parhanay walay', 'استاد', 'اساتذہ', 'ٹیچر', 'शिक्षक', 'अध्यापक'];
@@ -1223,7 +1225,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   // jawab chalega, sirf salaam/shukriya ka chhota sa jawab aage jud jayega.
   const convo = conversationAnswer(raw, q, ctx);
   if (convo && (convo.strong || !anyIntent)) {
-    return { text: convo.text, chips: convo.chips };
+    return { text: convo.text, chips: convo.chips, needsAi: convo.needsAi };
   }
   const friendlyPrefix = greeting
     ? 'Wa Alaikum Assalam! '
@@ -1490,7 +1492,11 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       return {
         text: friendlyPrefix + general,
         chips: QUICK,
-        needsAi: general.includes('mere tayar alfaaz mein darj nahi') || general.includes('live maloomat hai'),
+        needsAi: general.includes('mere tayar alfaaz mein darj nahi') || general.includes('live maloomat hai') ||
+          // Do sawal ek saath hon to local jawab sirf pehla hissa deta hai,
+          // maslan darul hukumat aur pani ka formula. AI dono ka jawab dega,
+          // local jawab fallback rahega.
+          ((q.split('?').length > 2 || /\b(aur|and)\b/.test(q)) && words.length >= 7),
       };
     }
     // Samajh na aaye ya Jamia se bahar ka sawal ho to ghalat maloomat
@@ -1524,7 +1530,16 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   // Sirf na-maloom topic wala sorry ho to pehle Gemini AI se jawab lo,
   // AI bhi na de sakay to yehi sorry aayega. Pakke jawab local hi rehte hain.
   const onlyUnknown = parts.length === 1 && parts[0].key === 'unknown-topic';
-  return { text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'), chips: nextChips, needsAi: onlyUnknown };
+  // Jahan local jawab kamzor ya aadha ho (maloomat darj nahi, data load
+  // nahi hua) wahan bhi pehle Gemini se poocho. AI ko hidayat hai ke
+  // Jamia ki baat invent na kare, is liye fees waghera mehfooz rehti hain.
+  const weakLocal = parts.some((p) =>
+    p.text.includes('darj nahi') || p.text.includes('load nahi hua'));
+  return {
+    text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'),
+    chips: nextChips,
+    needsAi: onlyUnknown || weakLocal,
+  };
 }
 
 export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
@@ -1672,9 +1687,15 @@ export default function JamiaChatbot() {
           if (typeof v.text === 'string' && v.text.trim()) {
             reply = v.text.trim();
             ctxRef.current.lastBot = reply;
+          } else {
+            console.warn('[jamia-chat] AI route se khaali jawab aaya, local jawab dikhaya');
           }
+        } else {
+          console.warn(`[jamia-chat] AI route fail status=${r.status}, local jawab dikhaya`);
         }
-      } catch { /* local jawab hazir hai */ }
+      } catch (e) {
+        console.warn('[jamia-chat] AI route call fail, local jawab dikhaya', e);
+      }
     }
     window.setTimeout(() => {
       setMsgs((m) => [...m, { from: 'bot', text: reply }]);
