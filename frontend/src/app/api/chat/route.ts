@@ -20,7 +20,12 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 // Free tier mein Flash-Lite sab se zyada rozana quota deta hai.
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+// Pehla model kisi wajah se jawab na de (400/404/quota) to doosra free
+// Flash-Lite model try hota hai, taake ek model ki kharabi se bot band na ho.
+const MODELS = [
+  process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+].filter((m, i, a) => a.indexOf(m) === i);
 
 interface FeeRow {
   classProgram?: string;
@@ -130,8 +135,14 @@ function rateLimited(ip: string): boolean {
 interface ChatTurn { from?: string; text?: string }
 
 export async function POST(request: Request) {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return Response.json({ error: 'ai-unavailable' }, { status: 503 });
+  // Key paste karte waqt aksar aas paas space ya quotes aa jate hain,
+  // wo saaf kar do warna Google key ko ghalat samajhta hai.
+  // Key kabhi log nahi hoti, sirf ye ke key mili ya nahi.
+  const key = (process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
+  if (!key) {
+    console.error('[jamia-chat] GEMINI_API_KEY env var nahi mili, AI band hai');
+    return Response.json({ error: 'ai-unavailable' }, { status: 503 });
+  }
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   if (rateLimited(ip)) return Response.json({ error: 'rate-limited' }, { status: 429 });
@@ -146,43 +157,76 @@ export async function POST(request: Request) {
   if (!message) return Response.json({ error: 'bad-request' }, { status: 400 });
 
   const history: ChatTurn[] = Array.isArray(body.history) ? (body.history as ChatTurn[]).slice(-8) : [];
-  const contents = [
+  const turns = [
     ...history
       .filter((t) => typeof t?.text === 'string' && t.text.trim())
       .map((t) => ({
         role: t.from === 'bot' ? 'model' : 'user',
-        parts: [{ text: String(t.text).slice(0, 600) }],
+        text: String(t.text).slice(0, 600),
       })),
-    { role: 'user', parts: [{ text: message }] },
+    { role: 'user', text: message },
   ];
-  // Gemini guftagu user se shuru chahta hai.
-  while (contents.length > 1 && contents[0].role !== 'user') contents.shift();
-
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt(await liveFacts()) }] },
-          contents,
-          generationConfig: { maxOutputTokens: 700 },
-        }),
-      },
-    );
-    if (!r.ok) return Response.json({ error: 'ai-unavailable' }, { status: 503 });
-    const data = (await r.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const text = (data.candidates?.[0]?.content?.parts || [])
-      .map((p) => p.text || '')
-      .join('')
-      .trim();
-    if (!text) return Response.json({ error: 'ai-unavailable' }, { status: 503 });
-    return Response.json({ text: text.slice(0, 4000) });
-  } catch {
-    return Response.json({ error: 'ai-unavailable' }, { status: 503 });
+  // Gemini guftagu user se shuru chahta hai aur ek hi role ki lagataar
+  // turns par error de sakta hai, is liye lagataar turns mila do.
+  while (turns.length > 1 && turns[0].role !== 'user') turns.shift();
+  const contents: { role: string; parts: { text: string }[] }[] = [];
+  for (const t of turns) {
+    const last = contents[contents.length - 1];
+    if (last && last.role === t.role) last.parts[0].text += '\n' + t.text;
+    else contents.push({ role: t.role, parts: [{ text: t.text }] });
   }
+
+  const prompt = systemPrompt(await liveFacts());
+
+  // Har koshish ka nateeja Vercel logs mein likho taake kharabi chhupi
+  // na rahe. Key aur user ka sawal kabhi log nahi hota, sirf model,
+  // status aur Google ka error code/message.
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          signal: AbortSignal.timeout(20000),
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: prompt }] },
+            contents,
+            generationConfig: { maxOutputTokens: 1500 },
+          }),
+        },
+      );
+      if (!r.ok) {
+        const errText = await r.text().catch(() => '');
+        let errMsg = errText.slice(0, 300);
+        try {
+          const parsed = JSON.parse(errText) as { error?: { status?: string; message?: string } };
+          errMsg = `${parsed.error?.status || ''} ${parsed.error?.message || ''}`.trim().slice(0, 300);
+        } catch { /* raw text hi log hoga */ }
+        console.error(`[jamia-chat] Gemini fail model=${model} status=${r.status} error=${errMsg}`);
+        continue;
+      }
+      const data = (await r.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[];
+        promptFeedback?: { blockReason?: string };
+      };
+      const text = (data.candidates?.[0]?.content?.parts || [])
+        .map((p) => p.text || '')
+        .join('')
+        .trim();
+      if (!text) {
+        console.error(
+          `[jamia-chat] Gemini khaali jawab model=${model} ` +
+          `finishReason=${data.candidates?.[0]?.finishReason || 'none'} ` +
+          `blockReason=${data.promptFeedback?.blockReason || 'none'}`,
+        );
+        continue;
+      }
+      console.log(`[jamia-chat] Gemini jawab mil gaya model=${model} chars=${text.length}`);
+      return Response.json({ text: text.slice(0, 4000) });
+    } catch (e) {
+      console.error(`[jamia-chat] Gemini call exception model=${model} error=${e instanceof Error ? e.name + ': ' + e.message : 'unknown'}`);
+    }
+  }
+  return Response.json({ error: 'ai-unavailable' }, { status: 503 });
 }
