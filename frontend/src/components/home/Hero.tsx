@@ -14,7 +14,7 @@ export default function Hero() {
       </div>
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 shadow-2xs">
         <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
-        <span className="font-urdu text-amber-950">100% مفت تعلیم و ہاسٹل</span>
+        <span className="font-urdu text-amber-950">مناسب فیس، آسان اقساط</span>
       </div>
     </div>
   );
@@ -72,7 +72,7 @@ export default function Hero() {
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div className="leading-tight">
-                <div className="text-xs sm:text-sm font-bold text-slate-900 font-urdu">مفت رہائش و طعام</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 font-urdu">رہائش و طعام کی سہولت</div>
                 <div className="text-[11px] text-amber-800 font-semibold mt-0.5 font-urdu">بہترین ہاسٹل سہولیات</div>
               </div>
             </div>

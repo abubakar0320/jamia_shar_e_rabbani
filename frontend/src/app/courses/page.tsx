@@ -137,7 +137,7 @@ export default function Courses() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-indigo-100/95 leading-[2.2] md:leading-[2.3] max-w-3xl mx-auto mb-8 font-urdu">
-                حفظِ قرآن، درسِ نظامی (عالم و فاضل)، تجوید و قراءت اور تخصصات فی الفقہ کے باقاعدہ تعلیمی پروگرامز جن میں 100% مفت تعلیم، ہاسٹل، طعام اور لائبریری کی سہولیات میسر ہیں۔
+                حفظِ قرآن، درسِ نظامی (عالم و فاضل)، تجوید و قراءت اور تخصصات فی الفقہ کے باقاعدہ تعلیمی پروگرامز جن میں مناسب فیس اور آسان اقساط کے ساتھ ہاسٹل، طعام اور لائبریری کی سہولیات میسر ہیں۔
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-bold font-urdu">
@@ -151,7 +151,7 @@ export default function Courses() {
                 </span>
                 <span className="flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-100 rounded-full shadow-xs">
                   <CheckCircle2 size={16} className="text-amber-300" />
-                  <span>100% مفت رہائش و طعام</span>
+                  <span>رہائش و طعام کی سہولت</span>
                 </span>
               </div>
             </motion.div>
@@ -460,7 +460,7 @@ export default function Courses() {
                           <div className="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/80">
                             <h4 className="text-sm font-black text-emerald-950 mb-2 flex items-center gap-2">
                               <Building2 size={16} className="text-emerald-700" />
-                              <span>جامعہ کی مفت سہولیات:</span>
+                              <span>جامعہ کی سہولیات:</span>
                             </h4>
                             <ul className="space-y-1.5 text-xs sm:text-sm text-emerald-950">
                               {course.facilities.map((fac, idx) => (

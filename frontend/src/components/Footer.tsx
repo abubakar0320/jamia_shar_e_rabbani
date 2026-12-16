@@ -124,7 +124,7 @@ const Footer = () => {
       headingColor: '#0284c7', // Sky Blue
       links: [
         { label: 'آن لائن داخلہ فارم', href: '/admissions' },
-        { label: '100% مفت تعلیم و ہاسٹل', href: '/admissions' },
+        { label: 'مناسب فیس، آسان اقساط', href: '/admissions' },
         { label: 'آن لائن رول نمبر سلپ', href: '/roll-number-slip' },
         { label: 'انٹرن شپ پروگرام', href: '/internship' },
         { label: 'پنجاب پبلک سروس کمیشن (PPSC)', href: 'https://www.ppsc.gop.pk' },

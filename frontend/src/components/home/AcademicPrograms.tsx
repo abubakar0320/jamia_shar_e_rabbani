@@ -188,7 +188,7 @@ export default function AcademicPrograms() {
                       <span>تفصیلات و داخلہ معلومات</span>
                       <ChevronLeft className="w-4 h-4 group-hover/link:-translate-x-1 transition-transform" />
                     </Link>
-                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border font-urdu ${theme.tag}`}>مفت تعلیم</span>
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border font-urdu ${theme.tag}`}>مناسب فیس</span>
                   </div>
                 </div>
               </div>

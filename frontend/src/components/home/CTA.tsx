@@ -20,7 +20,7 @@ export default function CTA() {
           <div className="text-right max-w-2xl">
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-xs font-black px-3.5 py-1.5 mb-4 rounded-full shadow-md font-urdu">
               <span className="w-2 h-2 rounded-full bg-slate-950 animate-pulse" />
-              <span>داخلہ تعلیمی سال 2024-2025 باقاعدہ جاری ہے</span>
+              <span>داخلہ تعلیمی سال 2026-2027 باقاعدہ جاری ہے</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-3 leading-[1.9] md:leading-[2.1] font-urdu">
@@ -28,7 +28,7 @@ export default function CTA() {
             </h2>
 
             <p className="text-cyan-100/95 text-sm md:text-base leading-[2.2] md:leading-[2.3] font-urdu">
-              حفظِ قرآن، درسِ نظامی (عالم و فاضل) اور تخصصات میں 100% مفت تعلیم و ہاسٹل کے لیے ابھی درخواست دیں۔
+              حفظِ قرآن، درسِ نظامی (عالم و فاضل) اور تخصصات میں داخلے کے لیے ابھی درخواست دیں، فیس مناسب اور آسان اقساط میں ہے۔
             </p>
           </div>
 

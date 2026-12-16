@@ -954,6 +954,17 @@ app.get('/api/public/challan-status/:challanNo', async (req, res) => {
 // ----------------------------------------------------
 // Fee Structures Routes
 // ----------------------------------------------------
+// Public read-only fee structures for the website chatbot.
+// Same FeeStructure records the admin dashboard manages, so fees shown
+// to visitors always match the admin dashboard data.
+app.get('/api/public/fee-structures', publicCache(120, 600), async (req, res) => {
+
+  const feeStructures = await FeeStructure.find().lean();
+
+  res.json(feeStructures);
+
+});
+
 app.get('/api/admin/fee-structures', requireAdminAuth, async (req, res) => {
   const feeStructures = await FeeStructure.find().lean();
   res.json(feeStructures);

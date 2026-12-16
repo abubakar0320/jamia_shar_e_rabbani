@@ -389,7 +389,7 @@ function CourseDetailsContent() {
                     </div>
 
                     <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
-                      <h3 className="text-sm font-bold text-emerald-950 mb-2 font-urdu">جامعہ کی مفت سہولیات:</h3>
+                      <h3 className="text-sm font-bold text-emerald-950 mb-2 font-urdu">جامعہ کی سہولیات:</h3>
                       <ul className="space-y-1.5 text-xs sm:text-sm text-emerald-950 font-urdu">
                         {detail.facilities.map((fac, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -662,7 +662,7 @@ function CourseDetailsContent() {
                     </div>
                     <div>
                       <p className="text-[11px] font-bold text-purple-200 font-urdu mb-0.5">تعلیمی اخراجات</p>
-                      <p className="text-sm font-bold text-amber-300 font-urdu">100% مفت تعلیم، رہائش و طعام</p>
+                      <p className="text-sm font-bold text-amber-300 font-urdu">مناسب فیس، رہائش و طعام کی سہولت</p>
                     </div>
                   </div>
 
@@ -683,7 +683,7 @@ function CourseDetailsContent() {
                 <div className="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl shadow-md flex items-center justify-center text-white mx-auto mb-4">
                    <GraduationCap size={28} />
                 </div>
-                <h4 className="text-xl font-black text-slate-900 mb-2 font-urdu">داخلہ تعلیمی سال 2024-25</h4>
+                <h4 className="text-xl font-black text-slate-900 mb-2 font-urdu">داخلہ تعلیمی سال 2026-27</h4>
                 <p className="text-xs sm:text-sm text-slate-700 mb-6 font-urdu leading-relaxed">
                   جامعہ شیرِ ربانی میں دینی علوم کی تحصیل کے لیے آن لائن داخلہ فارم پر کریں۔
                 </p>

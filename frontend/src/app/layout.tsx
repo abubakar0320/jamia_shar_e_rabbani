@@ -4,6 +4,7 @@ import AdSenseLoader from "@/components/AdSenseLoader";
 import "./globals.css";
 import { Providers } from "./providers";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import JamiaChatbot from "@/components/JamiaChatbot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -164,6 +165,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
         {children}
         <FloatingWhatsApp />
+        <JamiaChatbot />
         <Providers />
         <AdSenseLoader />
       </body>

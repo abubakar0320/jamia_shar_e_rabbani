@@ -495,7 +495,7 @@ export default function GalleryPage() {
                 href="/admissions"
                 className="px-8 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-900 font-black rounded-xl text-sm sm:text-base shadow-lg hover:shadow-xl transition-all"
               >
-                آن لائن داخلہ فارم برائے 2024-25
+                آن لائن داخلہ فارم برائے 2026-27
               </Link>
               <Link
                 href="/contact"
