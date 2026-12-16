@@ -216,7 +216,7 @@ export default function Contact() {
                     {/* Interactive Map */}
                     <div className="w-full h-44 border border-white/20 rounded-xl mb-6 overflow-hidden">
                       <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3403.48623403912!2d73.6855994!3d31.5879301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDM1JzE2LjUiTiA3M8KwNDEnMDguMiJF!5e0!3m2!1sen!2s!4v1718100000000!5m2!1sen!2s" 
+                        src="https://www.google.com/maps?q=31.5878869,73.6856234&z=17&output=embed" 
                         width="100%" 
                         height="100%" 
                         style={{ border: 0 }} 
@@ -232,7 +232,8 @@ export default function Contact() {
                       </div>
                       <div>
                         <h4 className="font-bold text-white mb-1 leading-[2.0]">جامعہ کا باضابطہ پتہ:</h4>
-                        <p className="text-sm text-purple-100 leading-[2.2]">جامعہ شیرِ ربانی، مانانوالہ، ضلع شیخوپورہ، پنجاب، پاکستان</p>
+                        <p className="text-sm text-purple-100 leading-[2.2]">جامعہ شیرربانی مانانوالہ، مانانوالہ، ضلع شیخوپورہ، پنجاب، پاکستان</p>
+                        <p className="text-sm text-purple-100 leading-[2.2]" dir="ltr">HMQP+56 Mananwala, Pakistan</p>
                       </div>
                     </div>
 
@@ -253,7 +254,7 @@ export default function Contact() {
 
                   <div className="mt-8 pt-6 border-t border-white/20">
                     <Link 
-                      href="https://www.google.com/maps/dir/?api=1&destination=31.58793009753148,73.68559944178602" 
+                      href="https://maps.app.goo.gl/5ECkmfSHpbL54Rtu7" 
                       target="_blank"
                       className="inline-flex items-center gap-2 text-amber-300 hover:text-amber-200 font-bold text-sm hover:underline leading-[2.0]"
                     >
