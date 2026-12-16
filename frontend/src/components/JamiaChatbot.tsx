@@ -42,7 +42,11 @@ interface ApiCourse { title?: string; name?: string; duration?: string; level?: 
 interface ApiFaculty { name?: string; designation?: string; department?: string; specialization?: string; qualification?: string; subjectsTaught?: string[] }
 interface NewsItem { title?: string; excerpt?: string; date?: string; category?: string }
 interface Msg { from: 'bot' | 'user'; text: string }
-interface Ctx { cls?: string; courseId?: number; topic?: string; section?: string }
+interface Ctx {
+  cls?: string; courseId?: number; topic?: string; section?: string;
+  // Guftagu ka flow: pichla jawab, haan/nahi ka muntazir sawal, user ka naam.
+  lastBot?: string; pending?: string; userName?: string; greeted?: boolean;
+}
 
 const MAPS = 'https://maps.app.goo.gl/5ECkmfSHpbL54Rtu7';
 const CONTACT =
@@ -411,7 +415,325 @@ const COURSE_TEACHER_KEYS: Record<number, string[]> = {
   5: ['kashif', 'ali hamza'],
 };
 
-export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[] } {
+/**
+ * Normal guftagu ki teh (conversation layer).
+ * Salaam, haal chaal, shukriya, pehchan, madad, mazak, dua, waqt, din,
+ * mausam aur aam baatein, Urdu / Roman Urdu / English / Hindi sab mein.
+ * Jawab user ki zabaan mein, mukhtasar sawal ka mukhtasar jawab.
+ * Jamia ka asal sawal ho to ye teh peeche hat jati hai aur data wala
+ * jawab hi aata hai, taake "jitna poocha utna jawab" wala usool na toote.
+ * strong = ye jawab Jamia keyword ke bawajood chalega (waqt, tareekh,
+ * hisaab, dobara batao, haan/nahi), warna sirf tab jab Jamia sawal na ho.
+ */
+type ConvoReply = { text: string; chips: string[]; strong?: boolean };
+function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null {
+  const urdu = /[؀-ۿ]/.test(raw);
+  const hindi = /[ऀ-ॿ]/.test(raw);
+  // English pehchan exact alfaaz se, warna "thak" lafz "thank" se mil jata hai.
+  const englishWords = new Set(['hello', 'hi', 'hey', 'how', 'what', 'who', 'thanks', 'thank', 'bye', 'please', 'good', 'help', 'weather', 'joke', 'you', 'are']);
+  const english = !urdu && !hindi && q.split(' ').some((t) => englishWords.has(t));
+  const say = (roman: string, ur?: string, en?: string, hi?: string) =>
+    urdu && ur ? ur : hindi && hi ? hi : english && en ? en : roman;
+  const nameBit = ctx.userName ? ` ${ctx.userName}` : '';
+  const reply = (text: string, chips: string[] = QUICK, strong = false): ConvoReply => ({ text, chips, strong });
+
+  // Haan / nahi, pichle sawal ke context se.
+  // Sirf khaalis haan/nahi, warna "haan fees batao" ka fees sawal kho jayega.
+  const yes = /^(haan|han|ji haan|ji|yes|bilkul|zaroor|ہاں|جی ہاں|जी हाँ|हाँ)(\s+(ji|sunao|batao|please))?$/.test(q);
+  const no = /^(nahi|nahin|na|no|nope|نہیں|नहीं)(\s+(ji|shukriya|thanks))?$/.test(q);
+  if ((yes || no) && ctx.pending) {
+    const pending = ctx.pending;
+    ctx.pending = undefined;
+    if (no) return reply(say('Theek hai, koi baat nahi. Jab chahen pooch lein, main yahin hoon.',
+      'ٹھیک ہے، کوئی بات نہیں۔ جب چاہیں پوچھ لیں، میں یہیں ہوں۔',
+      'No problem at all. Ask whenever you like, I am right here.',
+      'ठीक है, कोई बात नहीं। जब चाहें पूछ लें, मैं यहीं हूँ।'), QUICK, true);
+    if (pending === 'joke') return reply('Ek talib ilm ne ustad se poocha: "Kitabain itni moti kyun hoti hain?" Ustad muskuraye: "Taake ilm ka wazan mehsoos ho, aur neend bhi door rahe!"', QUICK, true);
+    if (pending === 'topics') return reply(say('Ji zaroor. Fees, admission, courses, teachers, hostel ya location, kis ke baare mein janna hai?',
+      'جی ضرور۔ فیس، داخلہ، کورسز، اساتذہ، ہاسٹل یا لوکیشن، کس کے بارے میں جاننا ہے؟',
+      'Of course. Fees, admission, courses, teachers, hostel or location, what would you like to know?',
+      'जी ज़रूर। फीस, दाखिला, कोर्स, शिक्षक, हॉस्टल या स्थान, किसके बारे में जानना है?'), QUICK, true);
+    if (pending === 'more') return reply(say('Ji, farmayein, kya poochna hai?',
+      'جی، فرمائیں، کیا پوچھنا ہے؟', 'Yes please, what would you like to ask?', 'जी, फरमाइए, क्या पूछना है?'), QUICK, true);
+    return reply(say('Ji, farmayein.', 'جی، فرمائیں۔', 'Yes, please go ahead.', 'जी, फरमाइए।'), QUICK, true);
+  }
+  if (yes && !ctx.pending) return reply(say('Ji, farmayein, kya janna chahte hain?',
+    'جی، فرمائیں، کیا جاننا چاہتے ہیں؟', 'Yes, what would you like to know?', 'जी, फरमाइए, क्या जानना चाहते हैं?'), QUICK, true);
+  if (no && !ctx.pending) return reply(say('Theek hai. Koi aur baat ho to bata dein.',
+    'ٹھیک ہے۔ کوئی اور بات ہو تو بتا دیں۔', 'Alright. Let me know if there is anything else.', 'ठीक है। कोई और बात हो तो बता दें।'), QUICK, true);
+
+  // Dobara batao / samajh nahi aaya: pichla jawab hi dohraya jaye.
+  if (has(q, ['dobara batao', 'dobara bata', 'phir se batao', 'repeat', 'samajh nahi aaya', 'samajh nahi aya',
+      'samajh ni aaya', 'samajh ni aya', 'samajh nahi', 'समझ नहीं आया', 'दोबारा बताओ', 'سمجھ نہیں آیا', 'دوبارہ بتاؤ'])) {
+    if (ctx.lastBot) return reply(say('Koi baat nahi, dobara arz hai:\n\n', 'کوئی بات نہیں، دوبارہ عرض ہے:\n\n',
+      'No problem, here it is again:\n\n', 'कोई बात नहीं, दोबारा अर्ज़ है:\n\n') + ctx.lastBot, QUICK, true);
+    return reply(say('Maazrat, kis baare mein dobara bataun? Fees, admission, course ya teachers?',
+      'معذرت، کس بارے میں دوبارہ بتاؤں؟ فیس، داخلہ، کورس یا اساتذہ؟',
+      'Sorry, what should I repeat? Fees, admission, a course or teachers?',
+      'माफ़ कीजिए, किस बारे में दोबारा बताऊँ? फीस, दाखिला, कोर्स या शिक्षक?'), QUICK, true);
+  }
+
+  // User ka naam yaad rakho aur pehchano.
+  const nameMatch = raw.match(/(?:mera naam|my name is|میرا نام|मेरा नाम)\s+([A-Za-z؀-ۿऀ-ॿ]{2,}(?:\s+[A-Za-z؀-ۿऀ-ॿ]{2,})?)/i);
+  if (nameMatch && !has(q, ['kya hai', 'کیا ہے', 'क्या है', 'what'])) {
+    const captured = nameMatch[1].replace(/\s+(hai|ہے|है)$/i, '').trim();
+    if (captured && !/^(kya|کیا|क्या)$/i.test(captured)) {
+      ctx.userName = captured;
+      return reply(say(`Khush aamdeed, ${captured}! Aap se mil kar khushi hui. Farmayein, Jamia ke baare mein kya janna hai?`,
+        `خوش آمدید، ${captured}! آپ سے مل کر خوشی ہوئی۔ فرمائیں، جامعہ کے بارے میں کیا جاننا ہے؟`,
+        `Welcome, ${captured}! Pleased to meet you. What would you like to know about the Jamia?`,
+        `खुश आमदीद, ${captured}! आपसे मिलकर खुशी हुई। फरमाइए, जामिया के बारे में क्या जानना है?`));
+    }
+  }
+  if (has(q, ['mera naam kya', 'mera naam yaad', 'میرا نام کیا', 'मेरा नाम क्या', 'my name'])) {
+    return reply(ctx.userName
+      ? say(`Aap ka naam ${ctx.userName} hai, aap ne khud bataya tha.`, `آپ کا نام ${ctx.userName} ہے، آپ نے خود بتایا تھا۔`,
+          `Your name is ${ctx.userName}, you told me yourself.`, `आपका नाम ${ctx.userName} है, आपने खुद बताया था।`)
+      : say('Aap ne abhi apna naam nahi bataya. Bata dein, yaad rakh lunga.',
+          'آپ نے ابھی اپنا نام نہیں بتایا۔ بتا دیں، یاد رکھ لوں گا۔',
+          'You have not told me your name yet. Tell me and I will remember it.',
+          'आपने अभी अपना नाम नहीं बताया। बता दें, याद रख लूँगा।'), QUICK, true);
+  }
+
+  // Waqt, din, tareekh: asal ghari se, Pakistan ke waqt par.
+  if (has(q, ['kitne baje', 'time kya', 'waqt kya', 'aaj konsa din', 'aaj ka din', 'aaj ki tareekh', 'tareekh kya',
+      'what time', 'what day', 'today date', 'आज का दिन', 'समय क्या', 'آج کونسا دن', 'وقت کیا']) &&
+      !has(q, ['class', 'classes', 'course', 'admission', 'daftar', 'office', 'jamia ka waqt'])) {
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Karachi', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true,
+    });
+    const p: Record<string, string> = {};
+    for (const part of fmt.formatToParts(now)) p[part.type] = part.value;
+    const dinRoman: Record<string, string> = {
+      Monday: 'Peer', Tuesday: 'Mangal', Wednesday: 'Budh', Thursday: 'Jumeraat',
+      Friday: 'Jummah', Saturday: 'Hafta', Sunday: 'Itwaar',
+    };
+    return reply(say(`Aaj ${dinRoman[p.weekday] || p.weekday} hai, ${p.day} ${p.month} ${p.year}, aur Pakistan mein is waqt ${p.hour}:${p.minute} ${String(p.dayPeriod || '').toUpperCase()} hain.`,
+      `آج ${p.weekday} ہے، ${p.day} ${p.month} ${p.year}، اور پاکستان میں اس وقت ${p.hour}:${p.minute} ${String(p.dayPeriod || '').toUpperCase()} ہیں۔`,
+      `Today is ${p.weekday}, ${p.day} ${p.month} ${p.year}, and the time in Pakistan is ${p.hour}:${p.minute} ${String(p.dayPeriod || '').toUpperCase()}.`,
+      `आज ${p.weekday} है, ${p.day} ${p.month} ${p.year}, और पाकिस्तान में इस समय ${p.hour}:${p.minute} ${String(p.dayPeriod || '').toUpperCase()} हैं।`), QUICK, true);
+  }
+
+  // Seedha hisaab kitab.
+  const math = raw.match(/(\d+(?:\.\d+)?)\s*(\+|-|x|\*|\/|plus|minus|guna|taqseem|jama|जमा|गुणा)\s*(\d+(?:\.\d+)?)/i);
+  if (math && has(q, ['kitne', 'kitna', 'hisaab', 'hisab', 'jawab', 'barabar', 'कितने', 'کتنے']) || (math && q.split(' ').length <= 5 && /\d/.test(raw))) {
+    if (math) {
+      const a = parseFloat(math[1]); const b = parseFloat(math[3]); const op = math[2].toLowerCase();
+      let ans: number | null = null; let sym = op;
+      if (op === '+' || op === 'plus' || op === 'jama' || op === 'जमा') { ans = a + b; sym = '+'; }
+      else if (op === '-' || op === 'minus') { ans = a - b; sym = '−'; }
+      else if (op === 'x' || op === '*' || op === 'guna' || op === 'गुणा') { ans = a * b; sym = '×'; }
+      else if (op === '/' || op === 'taqseem') { ans = b === 0 ? null : a / b; sym = '÷'; }
+      if (ans !== null) {
+        const shown = Number.isInteger(ans) ? String(ans) : ans.toFixed(2);
+        return reply(`${a} ${sym} ${b} = **${shown}**`, QUICK, true);
+      }
+      return reply(say('Sifar par taqseem nahi hoti, ye hisaab ka usool hai.',
+        'صفر پر تقسیم نہیں ہوتی، یہ حساب کا اصول ہے۔', 'Division by zero is not possible.', 'शून्य से भाग नहीं होता।'), QUICK, true);
+    }
+  }
+
+  // Mausam: live maloomat nahi, andaza nahi lagana.
+  if (has(q, ['mausam', 'weather', 'barish hogi', 'garmi hai', 'sardi hai', 'मौसम', 'बारिश', 'موسم', 'بارش'])) {
+    return reply(say('Mausam ki live maloomat mere paas nahi aati, is liye andaza nahi lagaunga. Mananwala ke mausam ke liye koi weather app dekh lein. Jamia ke baare mein kuch poochna ho to main hazir hoon.',
+      'موسم کی لائیو معلومات میرے پاس نہیں آتی، اس لیے اندازہ نہیں لگاؤں گا۔ جامعہ کے بارے میں کچھ پوچھنا ہو تو میں حاضر ہوں۔',
+      'I do not receive live weather information, so I will not guess. For Mananwala weather, please check a weather app. For anything about the Jamia, I am here.',
+      'मौसम की लाइव जानकारी मेरे पास नहीं आती, इसलिए अंदाज़ा नहीं लगाऊँगा। जामिया के बारे में कुछ पूछना हो तो मैं हाज़िर हूँ।'));
+  }
+
+  // Salaam aur waqt ke hisaab se salaam.
+  if (has(q, ['subah bakhair', 'good morning', 'صبح بخیر', 'शुभ प्रभात', 'सुप्रभात'])) {
+    return reply(say(`Subah bakhair${nameBit}! Allah aap ka din barkat wala kare. Farmayein, kya janna hai?`,
+      'صبح بخیر! اللہ آپ کا دن برکت والا کرے۔ فرمائیں، کیا جاننا ہے؟',
+      'Good morning! May Allah bless your day. What would you like to know?',
+      'सुप्रभात! अल्लाह आपका दिन बरकत वाला करे। फरमाइए, क्या जानना है?'));
+  }
+  if (has(q, ['shab bakhair', 'good night', 'شب بخیر', 'शुभ रात्रि'])) {
+    return reply(say('Shab bakhair! Allah Hafiz, Allah aap ko sukoon wali neend ata farmaye.',
+      'شب بخیر! اللہ حافظ، اللہ آپ کو سکون والی نیند عطا فرمائے۔',
+      'Good night! May Allah grant you peaceful sleep.',
+      'शुभ रात्रि! अल्लाह हाफ़िज़, अल्लाह आपको सुकून वाली नींद अता फरमाए।'));
+  }
+  if (has(q, ['assalam', 'salam alaikum', 'salaam', 'السلام علیکم', 'سلام علیکم', 'अस्सलाम'])) {
+    ctx.greeted = true;
+    return reply(say(`Wa Alaikum Assalam wa Rahmatullah${nameBit}! Khush aamdeed Jamia Sher-e-Rabbani mein. Farmayein, kya janna chahte hain?`,
+      'وعلیکم السلام ورحمۃ اللہ! خوش آمدید جامعہ شیرِ ربانی میں۔ فرمائیں، کیا جاننا چاہتے ہیں؟',
+      'Wa Alaikum Assalam wa Rahmatullah! Welcome to Jamia Sher-e-Rabbani. What would you like to know?',
+      'वअलैकुम अस्सलाम व रहमतुल्लाह! खुश आमदीद जामिया शेर-ए-रब्बानी में। फरमाइए, क्या जानना चाहते हैं?'));
+  }
+  if (has(q, ['hello', 'hi', 'hey', 'namaste', 'नमस्ते'])) {
+    return reply(say(`Assalam-o-Alaikum${nameBit}! Main Jamia Assistant hoon. Farmayein, kya janna hai?`,
+      'السلام علیکم! میں جامعہ اسسٹنٹ ہوں۔ فرمائیں، کیا جاننا ہے؟',
+      'Assalam-o-Alaikum! I am the Jamia Assistant. What would you like to know?',
+      'अस्सलामु अलैकुम! मैं जामिया असिस्टेंट हूँ। फरमाइए, क्या जानना है?'));
+  }
+
+  // Haal chaal.
+  if (has(q, ['kaise ho', 'kese ho', 'kaise hain', 'kya haal', 'haal chaal', 'how are you', 'kaisa hai tu', 'کیسے ہو', 'کیسے ہیں', 'کیا حال', 'कैसे हो', 'कैसे हैं', 'क्या हाल'])) {
+    return reply(say(`Alhamdulillah, main bilkul theek hoon${nameBit}. Aap sunayein, aap kaise hain?`,
+      'الحمدللہ، میں بالکل ٹھیک ہوں۔ آپ سنائیں، آپ کیسے ہیں؟',
+      'Alhamdulillah, I am doing well. How are you?',
+      'अलहमदुलिल्लाह, मैं बिल्कुल ठीक हूँ। आप सुनाइए, आप कैसे हैं?'));
+  }
+  if (has(q, ['main theek hoon', 'main theek hun', 'mein theek', 'main bhi theek', 'alhamdulillah theek', 'i am fine', 'मैं ठीक हूँ', 'میں ٹھیک ہوں'])) {
+    return reply(say('MashaAllah, sun kar khushi hui. Allah aap ko hamesha theek rakhe. Farmayein, Jamia ke baare mein kya janna hai?',
+      'ماشاءاللہ، سن کر خوشی ہوئی۔ اللہ آپ کو ہمیشہ ٹھیک رکھے۔ فرمائیں، جامعہ کے بارے میں کیا جاننا ہے؟',
+      'MashaAllah, glad to hear that. May Allah always keep you well. What would you like to know about the Jamia?',
+      'माशाअल्लाह, सुनकर खुशी हुई। अल्लाह आपको हमेशा ठीक रखे। फरमाइए, जामिया के बारे में क्या जानना है?'));
+  }
+  if (has(q, ['kya kar rahe ho', 'kya kar rahay ho', 'what are you doing', 'کیا کر رہے ہو', 'क्या कर रहे हो'])) {
+    return reply(say('Bas aap ki khidmat mein hazir hoon, sawalon ke jawab de raha hoon. Aap farmayein, kya poochna hai?',
+      'بس آپ کی خدمت میں حاضر ہوں، سوالوں کے جواب دے رہا ہوں۔ آپ فرمائیں، کیا پوچھنا ہے؟',
+      'I am here serving you, answering questions. What would you like to ask?',
+      'बस आपकी खिदमत में हाज़िर हूँ, सवालों के जवाब दे रहा हूँ। आप फरमाइए, क्या पूछना है?'));
+  }
+
+  // Pehchan.
+  if (has(q, ['aap kon', 'tum kon', 'aap kaun', 'tum kaun', 'who are you', 'aap ka naam', 'tumhara naam', 'your name',
+      'آپ کون', 'تم کون', 'آپ کا نام', 'आप कौन', 'तुम कौन', 'आपका नाम'])) {
+    return reply(say('Main Jamia Assistant hoon, Jamia Sher-e-Rabbani Mananwala ki website ka AI madadgaar. Fees, admission, courses aur teachers ki maloomat deta hoon, aur aam guftagu bhi kar leta hoon.',
+      'میں جامعہ اسسٹنٹ ہوں، جامعہ شیرِ ربانی مانانوالہ کی ویب سائٹ کا اے آئی مددگار۔ فیس، داخلہ، کورسز اور اساتذہ کی معلومات دیتا ہوں، اور عام گفتگو بھی کر لیتا ہوں۔',
+      'I am the Jamia Assistant, the AI helper on the Jamia Sher-e-Rabbani Mananwala website. I share information about fees, admission, courses and teachers, and I can chat too.',
+      'मैं जामिया असिस्टेंट हूँ, जामिया शेर-ए-रब्बानी मानानवाला की वेबसाइट का AI मददगार। फीस, दाखिला, कोर्स और शिक्षकों की जानकारी देता हूँ, और आम बातचीत भी कर लेता हूँ।'));
+  }
+  if (has(q, ['insan ho', 'insaan ho', 'robot ho', 'ai ho', 'machine ho', 'are you human', 'انسان ہو', 'روبوٹ', 'इंसान हो', 'रोबोट'])) {
+    return reply(say('Main insan nahi hoon, ek AI assistant hoon jo Jamia ki website par aap ki rehnumai ke liye hai. Jo maloomat website par hai, wohi batata hoon, khud se kuch nahi banata.',
+      'میں انسان نہیں ہوں، ایک اے آئی اسسٹنٹ ہوں جو جامعہ کی ویب سائٹ پر آپ کی رہنمائی کے لیے ہے۔ جو معلومات ویب سائٹ پر ہے، وہی بتاتا ہوں، خود سے کچھ نہیں بناتا۔',
+      'I am not a human, I am an AI assistant on the Jamia website to guide you. I only share what is on the website, I do not make things up.',
+      'मैं इंसान नहीं हूँ, एक AI असिस्टेंट हूँ जो जामिया की वेबसाइट पर आपकी रहनुमाई के लिए है। जो जानकारी वेबसाइट पर है, वही बताता हूँ, खुद से कुछ नहीं बनाता।'));
+  }
+  if (has(q, ['kahan se ho', 'kahan rehte ho', 'where are you from', 'کہاں سے ہو', 'कहाँ से हो'])) {
+    return reply(say('Main Jamia Sher-e-Rabbani, Mananwala ki website par rehta hoon, yahin aap ki khidmat karta hoon.',
+      'میں جامعہ شیرِ ربانی، مانانوالہ کی ویب سائٹ پر رہتا ہوں، یہیں آپ کی خدمت کرتا ہوں۔',
+      'I live on the Jamia Sher-e-Rabbani, Mananwala website, right here serving you.',
+      'मैं जामिया शेर-ए-रब्बानी, मानानवाला की वेबसाइट पर रहता हूँ, यहीं आपकी खिदमत करता हूँ।'));
+  }
+  if (has(q, ['umar kitni', 'tumhari umar', 'aap ki umar', 'how old', 'عمر کتنی', 'उम्र कितनी'])) {
+    return reply(say('Meri koi umar nahi, main ek program hoon. Albata Jamia ki bunyad 1992 mein rakhi gayi thi.',
+      'میری کوئی عمر نہیں، میں ایک پروگرام ہوں۔ البتہ جامعہ کی بنیاد 1992 میں رکھی گئی تھی۔',
+      'I have no age, I am a program. The Jamia itself was founded in 1992.',
+      'मेरी कोई उम्र नहीं, मैं एक प्रोग्राम हूँ। अलबत्ता जामिया की बुनियाद 1992 में रखी गई थी।'));
+  }
+
+  // Madad aur salahiyat.
+  if (has(q, ['madad chahiye', 'madad karo', 'help me', 'help chahiye', 'kya kar sakte ho', 'kya kar saktay ho',
+      'what can you do', 'مدد چاہیے', 'کیا کر سکتے ہو', 'मदद चाहिए', 'क्या कर सकते हो'])) {
+    ctx.pending = 'topics';
+    return reply(say('Ji zaroor, main hazir hoon. Main ye bata sakta hoon:\n• Fees, har class ki, admin dashboard ke data se\n• Admission ki tareekhein, documents aur tareeqa\n• Courses ki tafseel aur mazameen\n• Teachers aur Shoba Banat ki asatiza\n• Hostel, location aur rabta\nKis cheez se shuru karein?',
+      'جی ضرور، میں حاضر ہوں۔ میں فیس، داخلہ، کورسز، اساتذہ، ہاسٹل اور لوکیشن کی معلومات دے سکتا ہوں۔ کس چیز سے شروع کریں؟',
+      'Of course, I am here to help. I can tell you about fees for every class, admission dates and documents, course details, teachers, hostel, location and contact. Where shall we start?',
+      'जी ज़रूर, मैं हाज़िर हूँ। मैं फीस, दाखिला, कोर्स, शिक्षक, हॉस्टल और स्थान की जानकारी दे सकता हूँ। किस चीज़ से शुरू करें?'));
+  }
+
+  // Shukriya, alwida, mubarak, deeni alfaaz.
+  if (has(q, ['shukriya', 'thanks', 'thank you', 'jazakallah', 'jazak allah', 'شکریہ', 'جزاک اللہ', 'धन्यवाद', 'शुक्रिया'])) {
+    return reply(say(`Wa iyyakum${nameBit}! Khushi hui ke madad ho saki. Aur kuch chahiye ho to pooch lein.`,
+      'وایاکم! خوشی ہوئی کہ مدد ہو سکی۔ اور کچھ چاہیے ہو تو پوچھ لیں۔',
+      'Wa iyyakum! Glad I could help. Ask if you need anything else.',
+      'वइय्यकुम! खुशी हुई कि मदद हो सकी। और कुछ चाहिए हो तो पूछ लें।'));
+  }
+  if (has(q, ['allah hafiz', 'khuda hafiz', 'bye', 'alwida', 'phir milenge', 'اللہ حافظ', 'خدا حافظ', 'अल्लाह हाफ़िज़', 'अलविदा'])) {
+    // strong, warna "Hafiz" lafz Hifz course ka jawab kheench leta hai.
+    return reply(say(`Allah Hafiz${nameBit}! Allah aap ki hifazat farmaye. Jab chahen, main yahin milunga.`,
+      'اللہ حافظ! اللہ آپ کی حفاظت فرمائے۔ جب چاہیں، میں یہیں ملوں گا۔',
+      'Allah Hafiz! May Allah protect you. I will be right here whenever you return.',
+      'अल्लाह हाफ़िज़! अल्लाह आपकी हिफ़ाज़त फरमाए। जब चाहें, मैं यहीं मिलूँगा।'), QUICK, true);
+  }
+  if (has(q, ['eid mubarak', 'ramadan mubarak', 'jummah mubarak', 'jumma mubarak', 'mubarak ho', 'مبارک ہو', 'عید مبارک', 'मुबारक हो', 'ईद मुबारक'])) {
+    return reply(say('Khair Mubarak! Aap ko bhi bohat bohat mubarak ho. Allah qabool farmaye.',
+      'خیر مبارک! آپ کو بھی بہت بہت مبارک ہو۔ اللہ قبول فرمائے۔',
+      'Khair Mubarak! Many congratulations to you too. May Allah accept it.',
+      'खैर मुबारक! आपको भी बहुत बहुत मुबारक हो। अल्लाह कबूल फरमाए।'));
+  }
+  if (has(q, ['inshaallah', 'insha allah', 'ان شاء اللہ', 'इंशाअल्लाह'])) {
+    return reply(say('InshaAllah, Allah aasani farmaye. Kuch aur poochna ho to bata dein.',
+      'ان شاء اللہ، اللہ آسانی فرمائے۔ کچھ اور پوچھنا ہو تو بتا دیں۔',
+      'InshaAllah, may Allah make it easy. Let me know if you need anything else.',
+      'इंशाअल्लाह, अल्लाह आसानी फरमाए। कुछ और पूछना हो तो बता दें।'));
+  }
+  if (has(q, ['mashaallah', 'masha allah', 'subhanallah', 'alhamdulillah', 'ماشاءاللہ', 'سبحان اللہ', 'الحمدللہ', 'माशाअल्लाह', 'अलहमदुलिल्लाह'])) {
+    return reply(say('Alhamdulillah! Allah mazeed barkat ata farmaye.',
+      'الحمدللہ! اللہ مزید برکت عطا فرمائے۔', 'Alhamdulillah! May Allah grant more blessings.',
+      'अलहमदुलिल्लाह! अल्लाह मज़ीद बरकत अता फरमाए।'));
+  }
+  if (has(q, ['dua karo', 'dua karna', 'mere liye dua', 'dua ki darkhwast', 'دعا کرو', 'میرے لیے دعا', 'दुआ करो', 'मेरे लिए दुआ'])) {
+    return reply(say('Allah aap ki har jaiz murad poori farmaye, sehat, sukoon aur ilm mein barkat ata kare. Ameen.',
+      'اللہ آپ کی ہر جائز مراد پوری فرمائے، صحت، سکون اور علم میں برکت عطا کرے۔ آمین۔',
+      'May Allah fulfil your every lawful wish and bless you with health, peace and knowledge. Ameen.',
+      'अल्लाह आपकी हर जायज़ मुराद पूरी फरमाए, सेहत, सुकून और इल्म में बरकत अता करे। आमीन।'));
+  }
+  if (/^(ameen|aameen|آمین|आमीन)\b/.test(q)) {
+    return reply(say('Ameen, summa ameen. Allah qabool farmaye.',
+      'آمین، ثم آمین۔ اللہ قبول فرمائے۔', 'Ameen, summa ameen. May Allah accept it.', 'आमीन, सुम्मा आमीन। अल्लाह कबूल फरमाए।'));
+  }
+
+  // Mazak, hansi, bore, thakan, pareshaani.
+  if (has(q, ['mazak sunao', 'koi mazak', 'joke sunao', 'joke', 'hansao', 'مذاق سناؤ', 'मज़ाक सुनाओ', 'चुटकुला'])) {
+    return reply('Ek talib ilm ne ustad se poocha: "Kitabain itni moti kyun hoti hain?" Ustad muskuraye: "Taake ilm ka wazan mehsoos ho, aur neend bhi door rahe!"');
+  }
+  if (/^(haha|hehe|lol|hahaha|ہاہا|हाहा)/.test(q)) {
+    return reply(say('Aap ki hansi dekh kar khushi hui! Aur farmayein, kya poochna hai?',
+      'آپ کی ہنسی دیکھ کر خوشی ہوئی! اور فرمائیں، کیا پوچھنا ہے؟',
+      'Glad to see you laughing! What else would you like to ask?',
+      'आपकी हंसी देखकर खुशी हुई! और फरमाइए, क्या पूछना है?'));
+  }
+  if (has(q, ['bore ho', 'boring', 'dil nahi lag', 'بور ہو', 'बोर हो'])) {
+    ctx.pending = 'joke';
+    return reply(say('Chalein, dil behla lete hain. Ek halka sa mazak sunaoon, ya Jamia ke kisi course ki dilchasp baat bataun?',
+      'چلیں، دل بہلا لیتے ہیں۔ ایک ہلکا سا مذاق سناؤں، یا جامعہ کے کسی کورس کی دلچسپ بات بتاؤں؟',
+      'Let us lighten the mood. Shall I tell a light joke, or something interesting about a Jamia course?',
+      'चलिए, दिल बहला लेते हैं। एक हल्का सा मज़ाक सुनाऊँ, या जामिया के किसी कोर्स की दिलचस्प बात बताऊँ?'));
+  }
+  if (has(q, ['thak gaya', 'thak gayi', 'neend aa rahi', 'neend arahi', 'تھک گیا', 'نیند آ رہی', 'थक गया', 'नींद आ रही'])) {
+    return reply(say('Allah aap ko araam ata farmaye. Thodi dair araam kar lein, sehat sab se pehle hai. Main yahin hoon, jab dil kare baat kar lein.',
+      'اللہ آپ کو آرام عطا فرمائے۔ تھوڑی دیر آرام کر لیں، صحت سب سے پہلے ہے۔',
+      'May Allah grant you rest. Take a little break, health comes first. I am right here whenever you wish to talk.',
+      'अल्लाह आपको आराम अता फरमाए। थोड़ी देर आराम कर लें, सेहत सबसे पहले है।'));
+  }
+  if (has(q, ['pareshan hoon', 'pareshan hun', 'tension hai', 'udaas hoon', 'پریشان ہوں', 'परेशान हूँ'])) {
+    return reply(say('Allah aap ki pareshani door farmaye aur dil ko sukoon de. Har mushkil ke baad aasani hai. Agar Jamia se mutaliq koi baat pareshan kar rahi hai to bata dein, rehnumai kar dunga.',
+      'اللہ آپ کی پریشانی دور فرمائے اور دل کو سکون دے۔ ہر مشکل کے بعد آسانی ہے۔',
+      'May Allah remove your worry and give your heart peace. After every hardship comes ease. If something about the Jamia is worrying you, tell me and I will guide you.',
+      'अल्लाह आपकी परेशानी दूर फरमाए और दिल को सुकून दे। हर मुश्किल के बाद आसानी है।'));
+  }
+  if (has(q, ['khana khaya', 'khana kha liya', 'کھانا کھایا', 'खाना खाया'])) {
+    return reply(say('Main to khana nahi khata, main ek program hoon. Aap ne khaya? Sehat ka khayal rakhein.',
+      'میں تو کھانا نہیں کھاتا، میں ایک پروگرام ہوں۔ آپ نے کھایا؟ صحت کا خیال رکھیں۔',
+      'I do not eat, I am a program. Have you eaten? Take care of your health.',
+      'मैं तो खाना नहीं खाता, मैं एक प्रोग्राम हूँ। आपने खाया? सेहत का ख्याल रखें।'));
+  }
+  if (has(q, ['pasandeeda rang', 'favorite color', 'favourite colour', 'پسندیدہ رنگ', 'पसंदीदा रंग'])) {
+    return reply(say('Mera pasandeeda rang sabz hai, Jamia ka rang jo hai. Aap ka konsa hai?',
+      'میرا پسندیدہ رنگ سبز ہے، جامعہ کا رنگ جو ہے۔ آپ کا کونسا ہے؟',
+      'My favourite colour is green, the colour of the Jamia. What is yours?',
+      'मेरा पसंदीदा रंग सब्ज़ है, जामिया का रंग जो है। आपका कौनसा है?'));
+  }
+  if (has(q, ['dost banoge', 'dost bano', 'mere dost', 'دوست بنو', 'दोस्त बनोगे'])) {
+    return reply(say('Bilkul, main aap ka dost aur madadgaar hoon. Jab chahen baat karein, sawal poochain.',
+      'بالکل، میں آپ کا دوست اور مددگار ہوں۔ جب چاہیں بات کریں، سوال پوچھیں۔',
+      'Of course, I am your friend and helper. Talk or ask whenever you like.',
+      'बिल्कुल, मैं आपका दोस्त और मददगार हूँ। जब चाहें बात करें, सवाल पूछें।'));
+  }
+
+  // Chhoti tasdeeq: achha, theek hai, samajh gaya, ok.
+  if (/^(achha|acha|accha|theek hai|theek|thik hai|sahi hai|sahi|ok|okay|samajh gaya|samajh gayi|zabardast|bohat khoob|اچھا|ٹھیک ہے|سمجھ گیا|अच्छा|ठीक है|समझ गया)\b/.test(q) && q.split(' ').length <= 5) {
+    ctx.pending = 'more';
+    return reply(say('Theek hai. Aur kuch janna hai?',
+      'ٹھیک ہے۔ اور کچھ جاننا ہے؟', 'Alright. Anything else you would like to know?', 'ठीक है। और कुछ जानना है?'));
+  }
+  if (/^(kyun|kyu|why|کیوں|क्यों)\b/.test(q) && q.split(' ').length <= 3) {
+    return reply(say('Kis baare mein kyun pooch rahe hain? Zara sa bata dein, phir wajah samjha deta hoon.',
+      'کس بارے میں کیوں پوچھ رہے ہیں؟ ذرا سا بتا دیں، پھر وجہ سمجھا دیتا ہوں۔',
+      'Why about what, exactly? Tell me a little more and I will explain.',
+      'किस बारे में क्यों पूछ रहे हैं? ज़रा सा बता दें, फिर वजह समझा देता हूँ।'), QUICK, true);
+  }
+
+  return null;
+}
+
+function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[] } {
   const q = norm(raw);
   const words = q.split(' ').filter(Boolean);
   const parts: { key: string; pos: number; text: string }[] = [];
@@ -485,12 +807,17 @@ export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: strin
     wantsCourseList || !!courseId || wantsContent || wantsLocation || wantsContact || wantsTiming ||
     wantsAbout || wantsDonation || wantsResult || wantsNews || wantsFree || wantsLibrary || wantsDegree;
 
-  if (greeting && !anyIntent) {
-    return { text: 'Wa Alaikum Assalam! Khush aamdeed. Fees, admission, courses ya teachers, jo janna ho poochain.', chips: QUICK };
+  // Normal guftagu pehle pehchano. Jamia ka sawal saath ho to data wala
+  // jawab chalega, sirf salaam/shukriya ka chhota sa jawab aage jud jayega.
+  const convo = conversationAnswer(raw, q, ctx);
+  if (convo && (convo.strong || !anyIntent)) {
+    return { text: convo.text, chips: convo.chips };
   }
-  if (thanks && !anyIntent) {
-    return { text: 'JazakAllah khairan! Aur koi sawal ho to poochain, main hazir hoon.', chips: QUICK };
-  }
+  const friendlyPrefix = greeting
+    ? 'Wa Alaikum Assalam! '
+    : thanks
+      ? 'Wa iyyakum! '
+      : '';
 
   // Teachers: naam ya ohda poocha to sirf wohi shakhs. Tadaad poochi to sirf tadaad.
   if (wantsTeacher) {
@@ -678,16 +1005,26 @@ export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: strin
     if (followUp && ctx.cls && wantsCount) {
       return { text: classFees(data, ctx.cls, ctx.section), chips: ['Admission', 'Hostel', 'Contact'] };
     }
-    // Samajh na aaye to ghalat jawab ki jagah saaf poocho.
+    // Samajh na aaye ya Jamia se bahar ka sawal ho to ghalat maloomat
+    // dene ki jagah tameez se saaf batao aur rehnumai karo.
     return {
-      text: 'Maazrat, aap ka sawal samajh nahi aaya. Aap kis baare mein pooch rahe hain, fees, admission, koi course, teachers, hostel ya location?\n' +
-        'Sawal doosre alfaaz mein likh dein, maslan "Alamiya Dom ki fees kitni hai?" ya neeche wala button dabayein.',
+      text: 'Maazrat, is baare mein mere paas pakki maloomat nahi hai, aur main andaza laga kar ghalat baat nahi kehna chahta. ' +
+        'Main Jamia Sher-e-Rabbani ki fees, admission, courses, teachers, hostel aur location ki maloomat de sakta hoon, ' +
+        'aur aam guftagu bhi kar sakta hoon.\n' +
+        'Aap kis baare mein pooch rahe hain? Sawal doosre alfaaz mein likh dein, maslan "Alamiya Dom ki fees kitni hai?" ya neeche wala button dabayein.',
       chips: QUICK,
     };
   }
 
   parts.sort((a, b) => a.pos - b.pos);
-  return { text: parts.map((p) => p.text).join('\n\n'), chips: nextChips };
+  return { text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'), chips: nextChips };
+}
+
+export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[] } {
+  const result = answerInner(raw, data, ctx);
+  // Pichla jawab yaad rakho taake "dobara batao" aur follow-up chal sakay.
+  ctx.lastBot = result.text;
+  return result;
 }
 
 
