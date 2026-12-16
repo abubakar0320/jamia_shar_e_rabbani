@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { MessageCircle, Send, X, Bot, RotateCcw } from 'lucide-react';
+import { Send, X, RotateCcw } from 'lucide-react';
 import { ALL_COURSES } from '@/data/coursesData';
 
 /**
@@ -691,6 +691,78 @@ export function buildAnswer(raw: string, data: BotData, ctx: Ctx): { text: strin
 }
 
 
+const BOT_LOGO = '/jamia-bot-logo.svg';
+
+/**
+ * Live logo, avatar ki tarah halka sa hilta rehta hai:
+ * float/bob, kabhi kabhi blink jaisa scale, hover par bounce.
+ * prefers-reduced-motion par animation band ho jati hai.
+ */
+function BotLogo({ size = 40, className = '', animated = true }: { size?: number; className?: string; animated?: boolean }) {
+  return (
+    <span className={`jamia-bot-logo-wrap ${animated ? '' : 'jamia-bot-logo-static'} ${className}`} style={{ width: size, height: size }} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={BOT_LOGO} alt="" width={size} height={size} className="jamia-bot-logo-img" draggable={false} />
+    </span>
+  );
+}
+
+const BOT_LOGO_STYLES = `
+@keyframes jamiaBotFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+@keyframes jamiaBotBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.9); }
+  97% { transform: scaleY(1.02); }
+}
+@keyframes jamiaBotBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-6px) scale(1.06); }
+  65% { transform: translateY(1px) scale(0.98); }
+}
+@keyframes jamiaChatIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes jamiaOnlinePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); }
+}
+.jamia-bot-logo-wrap {
+  display: inline-flex;
+  flex: none;
+  animation: jamiaBotFloat 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+.jamia-bot-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  animation: jamiaBotBlink 4.6s ease-in-out infinite;
+  transform-origin: center 62%;
+  user-select: none;
+}
+.jamia-bot-launcher:hover .jamia-bot-logo-wrap,
+.jamia-bot-launcher:focus-visible .jamia-bot-logo-wrap {
+  animation: jamiaBotBounce 0.65s ease-in-out;
+}
+.jamia-chat-panel {
+  animation: jamiaChatIn 0.28s ease-out;
+  transform-origin: bottom left;
+}
+.jamia-online-dot { animation: jamiaOnlinePulse 2s ease-in-out infinite; }
+.jamia-bot-logo-static, .jamia-bot-logo-static .jamia-bot-logo-img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .jamia-bot-logo-wrap,
+  .jamia-bot-logo-img,
+  .jamia-chat-panel,
+  .jamia-online-dot { animation: none !important; }
+}
+`;
+
 export default function JamiaChatbot() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -771,14 +843,18 @@ export default function JamiaChatbot() {
 
   return (
     <div className="fixed bottom-6 left-6 z-50 print:hidden" dir="ltr">
+      <style>{BOT_LOGO_STYLES}</style>
       {open && (
-        <div className="mb-3 flex h-[32rem] max-h-[calc(100vh-8rem)] w-[min(23rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-2xl border border-emerald-900/20 bg-white shadow-2xl">
+        <div className="jamia-chat-panel mb-3 flex h-[32rem] max-h-[calc(100vh-8rem)] w-[min(23rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-2xl border border-emerald-900/20 bg-white shadow-2xl">
           <div className="flex items-center justify-between bg-emerald-800 px-4 py-3 text-white">
-            <div className="flex items-center gap-2">
-              <Bot size={20} />
+            <div className="flex items-center gap-2.5">
+              <span className="relative inline-flex">
+                <BotLogo size={42} className="rounded-full ring-2 ring-white/70" />
+                <span className="jamia-online-dot absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-emerald-800 bg-green-400" aria-hidden="true" />
+              </span>
               <div className="leading-tight">
                 <p className="text-sm font-bold">Jamia Assistant</p>
-                <p className="text-[11px] text-emerald-100">Fees, admission, courses, teachers, sab maloomat</p>
+                <p className="text-[11px] text-emerald-100">Online, fees, admission, courses, teachers, sab maloomat</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -788,16 +864,22 @@ export default function JamiaChatbot() {
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto bg-emerald-50/60 p-3">
             {msgs.map((m, i) => (
-              <div key={i} className={`max-w-[88%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
-                m.from === 'user' ? 'ml-auto bg-emerald-700 text-white' : 'mr-auto border border-emerald-900/10 bg-white text-slate-800'}`}>
-                {renderText(m.text)}
+              <div key={i} className={`flex items-end gap-1.5 ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
+                {m.from === 'bot' && <BotLogo size={28} animated={false} className="mb-0.5 rounded-full ring-1 ring-emerald-900/15" />}
+                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
+                  m.from === 'user' ? 'bg-emerald-700 text-white' : 'border border-emerald-900/10 bg-white text-slate-800'}`}>
+                  {renderText(m.text)}
+                </div>
               </div>
             ))}
             {typing && (
-              <div className="mr-auto flex w-16 items-center justify-center gap-1 rounded-2xl border border-emerald-900/10 bg-white px-3 py-3" aria-label="Jawab likha ja raha hai">
+              <div className="flex items-end gap-1.5">
+                <BotLogo size={28} className="mb-0.5 rounded-full ring-1 ring-emerald-900/15" />
+                <div className="flex w-16 items-center justify-center gap-1 rounded-2xl border border-emerald-900/10 bg-white px-3 py-3" aria-label="Jawab likha ja raha hai">
                 <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-700 [animation-delay:0ms]" />
                 <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-700 [animation-delay:150ms]" />
                 <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-700 [animation-delay:300ms]" />
+                </div>
               </div>
             )}
             <div ref={bottomRef} />
@@ -823,8 +905,11 @@ export default function JamiaChatbot() {
         </div>
       )}
       <button onClick={() => setOpen((o) => !o)} aria-label="Jamia Assistant se sawal poochain"
-        className="flex items-center gap-2 rounded-full bg-emerald-800 px-4 py-3 text-sm font-bold text-white shadow-2xl transition-transform hover:scale-105 active:scale-95">
-        <MessageCircle size={20} />
+        className="jamia-bot-launcher flex items-center gap-2.5 rounded-full bg-emerald-800 py-1.5 pl-1.5 pr-5 text-sm font-bold text-white shadow-2xl transition-transform hover:scale-105 active:scale-95">
+        <span className="relative inline-flex">
+          <BotLogo size={44} className="rounded-full ring-2 ring-white/80" />
+          <span className="jamia-online-dot absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-emerald-800 bg-green-400" aria-hidden="true" />
+        </span>
         Sawal poochain
       </button>
     </div>
