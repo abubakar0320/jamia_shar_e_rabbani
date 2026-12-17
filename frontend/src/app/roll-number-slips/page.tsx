@@ -43,17 +43,20 @@ export default function RollNumberSlipsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="max-w-3xl mx-auto">
             <div className="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold px-4 py-1.5 mb-6 uppercase tracking-wide rounded-full">
-              وفاق المدارس • سالانہ امتحان 2027
+              جامعہ شیرِ ربانی، مانانوالہ • وفاق المدارس سالانہ امتحان 2027
             </div>
+            <p className="text-2xl md:text-3xl font-black text-amber-300 mb-3 leading-tight" dir="rtl">
+              جامعہ شیرِ ربانی، مانانوالہ
+            </p>
             <h1 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
               رول نمبر <span className="text-amber-300">سلپس</span>
             </h1>
             <p className="text-lg text-teal-100/90 max-w-2xl mx-auto mb-4" dir="rtl">
-              اپنا نام یا رول نمبر لکھ کر اپنا ریکارڈ تلاش کریں۔ رول نمبر سلپس ابھی جاری نہیں ہوئیں،
+              جامعہ شیرِ ربانی کے طلبہ اپنا نام یا رول نمبر لکھ کر اپنا ریکارڈ تلاش کریں۔ رول نمبر سلپس ابھی جاری نہیں ہوئیں،
               چند دنوں میں یہیں سے ڈاؤن لوڈ ہو سکیں گی، ان شاء اللہ۔
             </p>
             <p className="text-sm text-teal-100/70 max-w-2xl mx-auto">
-              Search your record by name or roll number. Roll number slips are coming soon
+              Jamia Sher-e-Rabbani students: search your record by name or roll number. Roll number slips are coming soon
               and will be downloadable from this page.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-bold">
@@ -73,6 +76,9 @@ export default function RollNumberSlipsPage() {
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
         <div className="max-w-2xl mx-auto bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-3xl shadow-xl p-6 sm:p-8">
+          <h2 className="text-center text-xl sm:text-2xl font-black text-emerald-900 mb-5 leading-tight" dir="rtl">
+            جامعہ شیرِ ربانی <span className="text-amber-600">رول نمبر سلپ</span> تلاش کریں
+          </h2>
           <div className="grid grid-cols-2 gap-3 mb-6" dir="rtl">
             <button
               type="button"
@@ -159,6 +165,9 @@ export default function RollNumberSlipsPage() {
                   key={candidate.rollNumber}
                   className="bg-white border border-emerald-100 rounded-3xl shadow-md hover:shadow-xl transition p-6"
                 >
+                  <p className="text-center text-sm font-black text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-full px-4 py-1.5 mb-5" dir="rtl">
+                    جامعہ شیرِ ربانی، مانانوالہ • وفاق المدارس سالانہ امتحان 2027
+                  </p>
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div dir="rtl" className="text-right">
                       <h2 className="text-2xl font-black text-slate-900">{candidate.candidateName}</h2>

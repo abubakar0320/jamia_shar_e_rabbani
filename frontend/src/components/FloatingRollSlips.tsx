@@ -18,7 +18,7 @@ export default function FloatingRollSlips() {
     <Link
       href="/roll-number-slips"
       prefetch={false}
-      aria-label="رول نمبر سلپس دیکھیں"
+      aria-label="جامعہ شیرِ ربانی رول نمبر سلپس دیکھیں"
       dir="rtl"
       className="lg:hidden fixed bottom-24 right-4 sm:right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-slate-950 shadow-2xl ring-2 ring-amber-200/90 font-urdu font-black text-sm print:hidden active:scale-95 transition-transform animate-bounce [animation-duration:2.5s]"
     >
@@ -27,7 +27,7 @@ export default function FloatingRollSlips() {
         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600" />
       </span>
       <Ticket size={18} className="shrink-0" />
-      <span className="leading-tight">رول نمبر سلپس</span>
+      <span className="flex flex-col items-start leading-tight"><span className="text-[10px] font-bold">جامعہ شیرِ ربانی</span><span>رول نمبر سلپس</span></span>
     </Link>
   );
 }
