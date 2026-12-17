@@ -126,6 +126,18 @@ export default function RollNumberSlipsPage() {
               </button>
             </div>
 
+            <div
+              className="mt-5 rounded-xl border-2 border-[#c9a227] bg-[#fdf6e0] px-4 py-3 text-center shadow-sm"
+              dir="rtl"
+            >
+              <p className="text-[#14532d] text-base sm:text-lg font-bold leading-[2.1]" style={nastaliq}>
+                نام سے تلاش کرنے کے لیے نام اردو میں لکھیں، مثلاً ابو بکر صدیق
+              </p>
+              <p className="text-slate-700 text-base sm:text-lg font-semibold leading-[2.1]" style={nastaliq}>
+                رول نمبر سے تلاش کرنے کے لیے رول نمبر لکھیں، مثلاً 1-8010237
+              </p>
+            </div>
+
             <form onSubmit={(e) => { e.preventDefault(); setSearched(true); }} className="mt-5 space-y-4">
               <div className="relative">
                 <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#b8912a]" />
@@ -134,7 +146,7 @@ export default function RollNumberSlipsPage() {
                   onChange={(e) => { setQuery(e.target.value); setSearched(true); }}
                   dir={mode === 'name' ? 'rtl' : 'ltr'}
                   inputMode={mode === 'roll' ? 'numeric' : 'text'}
-                  placeholder={mode === 'name' ? 'طالب علم کا نام لکھیں، مثلاً ابو بکر' : 'Enter roll number, e.g. 1-8010237'}
+                  placeholder={mode === 'name' ? 'نام اردو میں لکھیں، مثلاً ابو بکر صدیق' : 'Enter roll number, e.g. 1-8010237'}
                   className="w-full rounded-xl border-2 border-[#c9a227] bg-white px-12 py-4 text-lg font-bold text-slate-900 placeholder:text-slate-400 shadow-inner focus:outline-none focus:border-[#14532d]"
                   style={mode === 'name' ? nastaliq : undefined}
                 />
