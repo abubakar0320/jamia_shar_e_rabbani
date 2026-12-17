@@ -69,7 +69,10 @@ export default function RollNumberSlipsPage() {
               مانانوالہ، ضلع شیخوپورہ
             </p>
             <p className="mt-4 text-slate-700 text-base sm:text-lg font-semibold" style={nastaliq} dir="rtl">
-              وفاق المدارس سالانہ امتحان 2027
+              وفاق المدارس الاسلامیہ الرضویہ، سالانہ امتحان 2027
+            </p>
+            <p className="mt-1 text-slate-500 text-xs sm:text-sm font-bold tracking-wide">
+              Wafaq ul Madaris Al Islamiya Al Rizviya
             </p>
 
             <h2
@@ -184,7 +187,7 @@ export default function RollNumberSlipsPage() {
                         جامعہ شیرِ ربانی، مانانوالہ
                       </p>
                       <p className="text-center text-[#8a6d1f] text-sm sm:text-base font-bold leading-[2]" style={nastaliq} dir="rtl">
-                        وفاق المدارس سالانہ امتحان 2027
+                        وفاق المدارس الاسلامیہ الرضویہ، سالانہ امتحان 2027
                       </p>
                       <div className="mx-auto my-4 flex items-center justify-center gap-3" aria-hidden="true">
                         <span className="h-px w-20 bg-gradient-to-l from-[#c9a227] to-transparent" />
