@@ -12,6 +12,8 @@ const normalizeRoll = (value: string) => value.replace(/[^0-9]/g, '');
 const normalizeText = (value: string) =>
   value.replace(/[ً-ٰٟ]/g, '').replace(/\s+/g, ' ').trim();
 
+const nastaliq = { fontFamily: "'Noto Nastaliq Urdu', 'Traditional Arabic', serif" } as React.CSSProperties;
+
 export default function RollNumberSlipsPage() {
   const [mode, setMode] = useState<SearchMode>('name');
   const [query, setQuery] = useState('');
@@ -36,177 +38,226 @@ export default function RollNumberSlipsPage() {
   const showResults = searched || selectedClass !== 'all';
 
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#f7efdb] text-slate-900 flex flex-col">
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');`}</style>
       <Header />
 
-      <section className="relative pt-24 pb-20 bg-gradient-to-br from-emerald-950 via-teal-900 to-indigo-950 text-white border-b-4 border-amber-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="max-w-3xl mx-auto">
-            <div className="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold px-4 py-1.5 mb-6 uppercase tracking-wide rounded-full">
-              جامعہ شیرِ ربانی، مانانوالہ • وفاق المدارس سالانہ امتحان 2027
+      <main className="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-24 sm:pt-28 pb-16">
+        {/* Certificate frame */}
+        <div className="relative bg-[#fdf8ec] border-2 border-[#c9a227] rounded-sm shadow-[0_20px_60px_rgba(120,90,20,0.25)] px-4 py-8 sm:px-10 sm:py-12">
+          <div className="pointer-events-none absolute inset-2 border border-[#c9a227]/60 rounded-sm" />
+          <div className="pointer-events-none absolute inset-3.5 border border-[#14532d]/20 rounded-sm" />
+
+          <div className="relative text-center px-2">
+            <p className="text-[#14532d] text-sm sm:text-base font-bold tracking-wide" style={nastaliq} dir="rtl">
+              بسم اللہ الرحمن الرحیم
+            </p>
+            <div className="mx-auto mt-3 mb-5 flex items-center justify-center gap-3" aria-hidden="true">
+              <span className="h-px w-16 sm:w-24 bg-gradient-to-l from-[#c9a227] to-transparent" />
+              <span className="text-[#c9a227] text-lg leading-none">✦</span>
+              <span className="h-px w-16 sm:w-24 bg-gradient-to-r from-[#c9a227] to-transparent" />
             </div>
-            <p className="text-2xl md:text-3xl font-black text-amber-300 mb-3 leading-tight" dir="rtl">
-              جامعہ شیرِ ربانی، مانانوالہ
-            </p>
-            <h1 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
-              رول نمبر <span className="text-amber-300">سلپس</span>
+
+            <h1
+              className="text-[#14532d] text-4xl sm:text-6xl font-bold leading-[1.9] sm:leading-[1.9]"
+              style={nastaliq}
+              dir="rtl"
+            >
+              جامعہ شیرِ ربانی
             </h1>
-            <p className="text-lg text-teal-100/90 max-w-2xl mx-auto mb-4" dir="rtl">
-              جامعہ شیرِ ربانی کے طلبہ اپنا نام یا رول نمبر لکھ کر اپنا ریکارڈ تلاش کریں۔ رول نمبر سلپس ابھی جاری نہیں ہوئیں،
-              چند دنوں میں یہیں سے ڈاؤن لوڈ ہو سکیں گی، ان شاء اللہ۔
+            <p className="mt-1 text-[#8a6d1f] text-base sm:text-xl font-bold" style={nastaliq} dir="rtl">
+              مانانوالہ، ضلع شیخوپورہ
             </p>
-            <p className="text-sm text-teal-100/70 max-w-2xl mx-auto">
-              Jamia Sher-e-Rabbani students: search your record by name or roll number. Roll number slips are coming soon
-              and will be downloadable from this page.
+            <p className="mt-4 text-slate-700 text-base sm:text-lg font-semibold" style={nastaliq} dir="rtl">
+              وفاق المدارس سالانہ امتحان 2027
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm font-bold">
-              <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2">
-                <Users className="w-4 h-4 text-amber-300" /> {wafaqGazette2027.length} طلبہ
+
+            <h2
+              className="mt-5 inline-block border-y-2 border-[#c9a227] px-6 sm:px-10 py-2 text-[#14532d] text-3xl sm:text-4xl font-bold leading-[1.9]"
+              style={nastaliq}
+              dir="rtl"
+            >
+              رول نمبر سلپس
+            </h2>
+
+            <p className="mt-6 mx-auto max-w-xl text-slate-700 text-base sm:text-lg leading-[2.2]" style={nastaliq} dir="rtl">
+              جامعہ شیرِ ربانی کے طلبہ اپنا نام یا رول نمبر لکھ کر اپنا ریکارڈ تلاش کریں۔ رول نمبر سلپس ابھی جاری نہیں
+              ہوئیں، چند دنوں میں یہیں سے ڈاؤن لوڈ ہو سکیں گی، ان شاء اللہ۔
+            </p>
+
+            <div className="mt-6 flex flex-wrap justify-center gap-2.5 text-sm font-bold">
+              <span className="inline-flex items-center gap-2 bg-white/70 border border-[#c9a227]/70 text-[#14532d] rounded-full px-4 py-2">
+                <Users className="w-4 h-4 text-[#b8912a]" /> {wafaqGazette2027.length} طلبہ
               </span>
-              <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2">
-                <GraduationCap className="w-4 h-4 text-amber-300" /> {wafaqClasses2027.length} کلاسیں
+              <span className="inline-flex items-center gap-2 bg-white/70 border border-[#c9a227]/70 text-[#14532d] rounded-full px-4 py-2">
+                <GraduationCap className="w-4 h-4 text-[#b8912a]" /> {wafaqClasses2027.length} کلاسیں
               </span>
-              <span className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 text-amber-200 rounded-full px-4 py-2">
+              <span className="inline-flex items-center gap-2 bg-[#14532d] text-amber-100 rounded-full px-4 py-2">
                 <Clock className="w-4 h-4" /> سلپ: Coming Soon
               </span>
             </div>
           </div>
-        </div>
-      </section>
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
-        <div className="max-w-2xl mx-auto bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-3xl shadow-xl p-6 sm:p-8">
-          <h2 className="text-center text-xl sm:text-2xl font-black text-emerald-900 mb-5 leading-tight" dir="rtl">
-            جامعہ شیرِ ربانی <span className="text-amber-600">رول نمبر سلپ</span> تلاش کریں
-          </h2>
-          <div className="grid grid-cols-2 gap-3 mb-6" dir="rtl">
-            <button
-              type="button"
-              onClick={() => { setMode('name'); setQuery(''); setSearched(false); }}
-              className={`rounded-2xl px-4 py-3 font-black text-base transition ${
-                mode === 'name'
-                  ? 'bg-emerald-800 text-white shadow-lg'
-                  : 'bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
-              }`}
-            >
-              نام سے تلاش کریں
-            </button>
-            <button
-              type="button"
-              onClick={() => { setMode('roll'); setQuery(''); setSearched(false); }}
-              className={`rounded-2xl px-4 py-3 font-black text-base transition ${
-                mode === 'roll'
-                  ? 'bg-emerald-800 text-white shadow-lg'
-                  : 'bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
-              }`}
-            >
-              رول نمبر سے تلاش کریں
-            </button>
-          </div>
-
-          <form
-            onSubmit={(e) => { e.preventDefault(); setSearched(true); }}
-            className="space-y-4"
-          >
-            <div className="relative">
-              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-emerald-700" />
-              <input
-                value={query}
-                onChange={(e) => { setQuery(e.target.value); setSearched(true); }}
-                dir={mode === 'name' ? 'rtl' : 'ltr'}
-                inputMode={mode === 'roll' ? 'numeric' : 'text'}
-                placeholder={
-                  mode === 'name'
-                    ? 'طالب علم کا نام لکھیں، مثلاً محمد عثمان'
-                    : 'Enter roll number, e.g. 1-8010237'
-                }
-                className="w-full rounded-2xl border-2 border-emerald-200 bg-white px-12 py-4 text-lg font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600"
-              />
-            </div>
-
-            <div dir="rtl">
-              <label className="block text-sm font-black text-emerald-900 mb-2">
-                کلاس منتخب کریں (اختیاری)
-              </label>
-              <select
-                value={selectedClass}
-                onChange={(e) => setSelectedClass(e.target.value)}
-                className="w-full rounded-2xl border-2 border-emerald-200 bg-white px-4 py-3.5 text-base font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
+          {/* Search */}
+          <div className="relative mt-10 mx-auto max-w-xl">
+            <div className="grid grid-cols-2 gap-2 p-1.5 bg-white/80 border border-[#c9a227]/70 rounded-full" dir="rtl">
+              <button
+                type="button"
+                onClick={() => { setMode('name'); setQuery(''); setSearched(false); }}
+                className={`rounded-full px-3 py-2.5 text-base sm:text-lg font-bold transition leading-[1.9] ${
+                  mode === 'name' ? 'bg-[#14532d] text-white shadow' : 'text-[#14532d] hover:bg-[#f3e9cf]'
+                }`}
+                style={nastaliq}
               >
-                <option value="all">تمام کلاسیں</option>
-                {wafaqClasses2027.map((cls) => (
-                  <option key={cls} value={cls}>
-                    {cls} ({wafaqGazette2027.filter((c) => c.program === cls).length})
-                  </option>
-                ))}
-              </select>
+                نام سے تلاش کریں
+              </button>
+              <button
+                type="button"
+                onClick={() => { setMode('roll'); setQuery(''); setSearched(false); }}
+                className={`rounded-full px-3 py-2.5 text-base sm:text-lg font-bold transition leading-[1.9] ${
+                  mode === 'roll' ? 'bg-[#14532d] text-white shadow' : 'text-[#14532d] hover:bg-[#f3e9cf]'
+                }`}
+                style={nastaliq}
+              >
+                رول نمبر سے تلاش کریں
+              </button>
             </div>
 
-            <button
-              type="submit"
-              className="w-full rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-700 text-white font-black text-lg py-4 shadow-lg hover:from-emerald-700 hover:to-teal-600 transition"
-            >
-              تلاش کریں
-            </button>
-          </form>
-        </div>
+            <form onSubmit={(e) => { e.preventDefault(); setSearched(true); }} className="mt-5 space-y-4">
+              <div className="relative">
+                <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#b8912a]" />
+                <input
+                  value={query}
+                  onChange={(e) => { setQuery(e.target.value); setSearched(true); }}
+                  dir={mode === 'name' ? 'rtl' : 'ltr'}
+                  inputMode={mode === 'roll' ? 'numeric' : 'text'}
+                  placeholder={mode === 'name' ? 'طالب علم کا نام لکھیں، مثلاً ابو بکر' : 'Enter roll number, e.g. 1-8010237'}
+                  className="w-full rounded-xl border-2 border-[#c9a227] bg-white px-12 py-4 text-lg font-bold text-slate-900 placeholder:text-slate-400 shadow-inner focus:outline-none focus:border-[#14532d]"
+                  style={mode === 'name' ? nastaliq : undefined}
+                />
+              </div>
 
-        {showResults && (
-          <div className="max-w-4xl mx-auto mt-12">
-            <p className="text-center font-black text-emerald-900 text-lg mb-6" dir="rtl">
-              {results.length > 0
-                ? `${results.length} ریکارڈ ملے`
-                : 'کوئی ریکارڈ نہیں ملا، نام یا رول نمبر دوبارہ چیک کریں'}
-            </p>
-
-            <div className="space-y-4">
-              {results.map((candidate) => (
-                <article
-                  key={candidate.rollNumber}
-                  className="bg-white border border-emerald-100 rounded-3xl shadow-md hover:shadow-xl transition p-6"
+              <div dir="rtl">
+                <label className="block text-base font-bold text-[#14532d] mb-2 leading-[2]" style={nastaliq}>
+                  کلاس منتخب کریں (اختیاری)
+                </label>
+                <select
+                  value={selectedClass}
+                  onChange={(e) => setSelectedClass(e.target.value)}
+                  className="w-full rounded-xl border-2 border-[#c9a227]/80 bg-white px-4 py-3.5 text-base font-bold text-slate-900 focus:outline-none focus:border-[#14532d]"
                 >
-                  <p className="text-center text-sm font-black text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-full px-4 py-1.5 mb-5" dir="rtl">
-                    جامعہ شیرِ ربانی، مانانوالہ • وفاق المدارس سالانہ امتحان 2027
-                  </p>
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div dir="rtl" className="text-right">
-                      <h2 className="text-2xl font-black text-slate-900">{candidate.candidateName}</h2>
-                      <p className="text-slate-600 font-bold mt-1">والد: {candidate.fatherName}</p>
-                      <p className="text-emerald-800 font-black mt-1">{candidate.program}</p>
-                    </div>
-                    <div className="text-left">
-                      <p className="text-xs font-black uppercase tracking-wide text-slate-400">Roll Number</p>
-                      <p className="text-xl font-black text-indigo-900" dir="ltr">{candidate.rollNumber}</p>
-                      <p className="text-sm font-bold text-slate-500 mt-1" dir="rtl">
-                        سیشن: {candidate.academicSession}
-                      </p>
-                    </div>
-                  </div>
+                  <option value="all">تمام کلاسیں</option>
+                  {wafaqClasses2027.map((cls) => (
+                    <option key={cls} value={cls}>
+                      {cls} ({wafaqGazette2027.filter((c) => c.program === cls).length})
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
-                    {candidate.slipUrl ? (
-                      <a
-                        href={candidate.slipUrl}
-                        download
-                        className="inline-flex items-center gap-2 rounded-full bg-emerald-800 text-white font-black px-5 py-2.5 shadow hover:bg-emerald-700 transition"
-                      >
-                        <Download className="w-4 h-4" /> رول نمبر سلپ ڈاؤن لوڈ کریں
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-2 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-black px-5 py-2.5">
-                        <Clock className="w-4 h-4" />
-                        رول نمبر سلپ چند دنوں میں آ رہی ہے، Coming Soon
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-500">
-                      <FileText className="w-4 h-4" /> الحاق نمبر: {candidate.affiliationNumber}
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </div>
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xl font-bold py-3.5 shadow-lg transition leading-[1.9]"
+                style={nastaliq}
+              >
+                تلاش کریں
+              </button>
+            </form>
           </div>
-        )}
+
+          {/* Results as official slip documents */}
+          {showResults && (
+            <div className="relative mt-12 mx-auto max-w-2xl">
+              <p className="text-center font-bold text-[#14532d] text-xl mb-6 leading-[2]" style={nastaliq} dir="rtl">
+                {results.length > 0 ? `${results.length} ریکارڈ ملے` : 'کوئی ریکارڈ نہیں ملا، نام یا رول نمبر دوبارہ چیک کریں'}
+              </p>
+
+              <div className="space-y-6">
+                {results.map((candidate) => (
+                  <article
+                    key={candidate.rollNumber}
+                    className="relative bg-white border-2 border-[#c9a227] rounded-sm shadow-[0_12px_35px_rgba(120,90,20,0.18)] px-5 py-6 sm:px-8 overflow-hidden"
+                  >
+                    <div className="pointer-events-none absolute inset-1.5 border border-[#c9a227]/50 rounded-sm" />
+                    <div className="relative">
+                      <p className="text-center text-[#14532d] text-xl sm:text-2xl font-bold leading-[2]" style={nastaliq} dir="rtl">
+                        جامعہ شیرِ ربانی، مانانوالہ
+                      </p>
+                      <p className="text-center text-[#8a6d1f] text-sm sm:text-base font-bold leading-[2]" style={nastaliq} dir="rtl">
+                        وفاق المدارس سالانہ امتحان 2027
+                      </p>
+                      <div className="mx-auto my-4 flex items-center justify-center gap-3" aria-hidden="true">
+                        <span className="h-px w-20 bg-gradient-to-l from-[#c9a227] to-transparent" />
+                        <span className="text-[#c9a227] leading-none">✦</span>
+                        <span className="h-px w-20 bg-gradient-to-r from-[#c9a227] to-transparent" />
+                      </div>
+
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div dir="rtl" className="text-right">
+                          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-[2]" style={nastaliq}>
+                            {candidate.candidateName}
+                          </h3>
+                          <p className="text-slate-600 font-bold leading-[2]" style={nastaliq}>
+                            والد: {candidate.fatherName}
+                          </p>
+                          <p className="text-[#14532d] font-bold text-lg leading-[2]" style={nastaliq}>
+                            {candidate.program}
+                          </p>
+                        </div>
+                        <div className="text-left">
+                          <p className="text-xs font-black uppercase tracking-wide text-slate-400">Roll Number</p>
+                          <p className="text-2xl font-black text-[#14532d]" dir="ltr">{candidate.rollNumber}</p>
+                          <p className="text-sm font-bold text-slate-500 mt-1 leading-[2]" style={nastaliq} dir="rtl">
+                            سیشن: {candidate.academicSession}
+                          </p>
+                          <p className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500">
+                            <FileText className="w-4 h-4 text-[#b8912a]" /> الحاق نمبر: {candidate.affiliationNumber}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                        {candidate.slipUrl ? (
+                          <a
+                            href={candidate.slipUrl}
+                            download
+                            className="inline-flex items-center gap-2 rounded-full bg-[#14532d] text-white font-bold px-6 py-2.5 shadow hover:bg-[#166534] transition leading-[2]"
+                            style={nastaliq}
+                          >
+                            <Download className="w-4 h-4" /> رول نمبر سلپ ڈاؤن لوڈ کریں
+                          </a>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-[#c9a227] text-[#8a6d1f] font-bold px-5 py-2 leading-[2]"
+                            style={nastaliq}
+                          >
+                            <Clock className="w-4 h-4" />
+                            رول نمبر سلپ چند دنوں میں آ رہی ہے، Coming Soon
+                          </span>
+                        )}
+
+                        {/* Stamp seal */}
+                        <div
+                          className="relative flex h-24 w-24 shrink-0 rotate-[-8deg] items-center justify-center rounded-full border-[3px] border-[#14532d]/70 text-center"
+                          aria-hidden="true"
+                        >
+                          <div className="absolute inset-1 rounded-full border border-[#14532d]/50" />
+                          <div className="px-2 text-[#14532d]/80">
+                            <p className="text-[11px] font-bold leading-[1.9]" style={nastaliq} dir="rtl">جامعہ شیرِ ربانی</p>
+                            <p className="text-[10px] font-black uppercase tracking-wider">
+                              {candidate.slipUrl ? 'Issued' : 'Coming Soon'}
+                            </p>
+                            <p className="text-[11px] font-bold leading-[1.9]" style={nastaliq} dir="rtl">مانانوالہ</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </main>
 
       <Footer />
