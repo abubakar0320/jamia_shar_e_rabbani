@@ -1573,18 +1573,32 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   // rehna. "Tamam/saari/sab/all classes" wazeh ho to poori list aayegi.
   // "Sab ki fees" jaisi aam baat tab tamam classes hai jab is sawal mein
   // kisi ek class ka naam na ho; naam ho to sirf usi class ki fees.
-  const wantsAllClassesStrong = has(q, [
-    'tamam classes', 'tamam class', 'tamam clasess', 'saari classes', 'sari classes',
-    'saari class', 'sari class', 'sab classes', 'sab class', 'har class', 'har ek class',
-    'all classes', 'all class', 'every class', 'each class', 'fees of all', 'fee of all',
-    'تمام کلاسز', 'تمام کلاسوں', 'تمام کلاس', 'ساری کلاسز', 'ساری کلاسوں', 'سب کلاسز',
-    'سب کلاسوں', 'ہر کلاس', 'ہر ایک کلاس',
+  // Pehchan alfaaz ki tarteeb par nahi rakhi: "tamam classes ki fees",
+  // "classes ki tamam fees", "tamam classon ki fees", "fees tamam classes
+  // ki" sab ek hi sawal hai. Sirf jumla-ba-jumla list par bharosa karne se
+  // koi nayi tarteeb ya spelling reh jati thi aur bot pichli class ki fees
+  // dohra deta tha, is liye ab all-word aur class-word alag alag dekhe
+  // jate hain, chahe darmiyan mein kitne hi alfaaz hon.
+  const allWords = ['tamam', 'tamaam', 'saari', 'sari', 'sab', 'all', 'every', 'each',
+    'har', 'kul', 'poori', 'puri', 'mukammal', 'complete',
+    'تمام', 'ساری', 'سب', 'ہر', 'کل', 'پوری', 'مکمل'];
+  const classWords = ['classes', 'class', 'classon', 'classoun', 'clases', 'classess',
+    'klaas', 'classain', 'کلاسز', 'کلاسوں', 'کلاس', 'جماعتوں', 'جماعتیں'];
+  const hasAllWord = words.some((w) => allWords.includes(w));
+  const hasClassWord = words.some((w) => classWords.includes(w));
+  const wantsAllClassesStrong = (hasAllWord && hasClassWord) || has(q, [
+    'fees of all', 'fee of all', 'poori list', 'puri list', 'mukammal list',
+    'complete list', 'fees ki list', 'fee list', 'fees list',
+    'پوری لسٹ', 'مکمل لسٹ', 'فیس کی لسٹ',
   ]);
-  const wantsAllClassesWeak = has(q, [
-    'sab ki fees', 'sab ki fee', 'tamam ki fees', 'saari ki fees', 'sari ki fees',
-    'sab fees', 'tamam fees', 'saari fees', 'sari fees', 'all fees',
-    'سب کی فیس', 'تمام کی فیس', 'ساری فیس', 'تمام فیس',
-  ]);
+  // "Sab ki fees" jaisi baat baghair class lafz ke bhi tamam classes hai,
+  // lekin is sawal mein ek class ka naam ho to sirf usi ki fees aayegi.
+  // "Sab mila kar / total" pichli class ki kul fees hai, tamam list nahi.
+  const weakAllWords = ['tamam', 'tamaam', 'saari', 'sari', 'sab', 'all',
+    'تمام', 'ساری', 'سب'];
+  const wantsAllClassesWeak = words.some((w) => weakAllWords.includes(w)) &&
+    has(q, feeWords) &&
+    !has(q, ['sab mila', 'total', 'kul fees', 'سب ملا', 'کل فیس']);
   const wantsAllFees = wantsAllClassesStrong || (wantsAllClassesWeak && !cls);
   if (wantsAllFees && (wantsFee || ctx.topic === 'fees' || ctx.topic === 'fees-total')) wantsFee = true;
 
