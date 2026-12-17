@@ -155,8 +155,8 @@ const Header = () => {
 
       {/* 2. NAVBAR: Dedicated bar containing Mobile Sidebar Toggle + ALL options / menu items */}
       <nav className="bg-gradient-to-r from-emerald-900 via-teal-800 to-indigo-900 text-white shadow-md border-t border-white/10" dir="rtl">
-        <div className="max-w-[1600px] mx-auto px-2 sm:px-4 md:px-8">
-          <div className="flex items-center justify-between h-12 gap-2">
+        <div className="max-w-[1600px] xl:max-w-none mx-auto px-2 sm:px-4 md:px-8 xl:px-3 2xl:px-4">
+          <div className="flex items-center justify-between h-12 xl:h-auto xl:min-h-12 gap-2">
             
             {/* Mobile Sidebar / Hamburger Toggle Button - Placed directly in the options line */}
             <button
@@ -169,7 +169,7 @@ const Header = () => {
             </button>
 
             {/* All Navigation Links visible on ALL screen sizes right in options line */}
-            <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-1 w-full rtl:space-x-reverse">
+            <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto xl:overflow-visible xl:flex-wrap xl:justify-center xl:min-w-0 xl:gap-x-0.5 xl:gap-y-1 2xl:gap-x-1 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-1 xl:py-1.5 w-full rtl:space-x-reverse">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
                 return (
@@ -177,7 +177,7 @@ const Header = () => {
                     key={item.href}
                     href={item.href}
                     prefetch={false}
-                    className={`group relative px-2.5 sm:px-3 pt-1 pb-1.5 flex flex-col items-center justify-center text-[13px] md:text-[14px] font-bold tracking-normal rounded-md transition-all whitespace-nowrap flex-shrink-0 font-urdu ${
+                    className={`group relative px-2.5 sm:px-3 xl:px-2 2xl:px-2.5 pt-1 pb-1.5 flex flex-col items-center justify-center text-[13px] md:text-[14px] xl:text-[13px] 2xl:text-[14px] font-bold tracking-normal rounded-md transition-all whitespace-nowrap flex-shrink-0 font-urdu ${
                       item.highlight
                         ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-slate-950 font-black rounded-full shadow-md ring-2 ring-amber-200/80 hover:from-amber-300 hover:to-orange-300 animate-pulse [animation-duration:2.5s]'
                         : isActive
@@ -211,11 +211,11 @@ const Header = () => {
             </div>
 
             {/* Desktop / Tablet Right CTA: Apply Now */}
-            <div className="flex-shrink-0 ml-3 pl-3 border-l border-white/20 hidden md:flex items-center">
+            <div className="flex-shrink-0 ml-3 pl-3 xl:ml-2 xl:pl-2 border-l border-white/20 hidden md:flex items-center">
               <Link
                 href="/admissions"
                 prefetch={false}
-                className="px-4 py-1.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-[13px] font-bold rounded-full shadow-sm hover:shadow transition-all whitespace-nowrap font-urdu"
+                className="px-4 xl:px-3.5 py-1.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-[13px] font-bold rounded-full shadow-sm hover:shadow transition-all whitespace-nowrap font-urdu"
               >
                 آن لائن داخلہ
               </Link>
