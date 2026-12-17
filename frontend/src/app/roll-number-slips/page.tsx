@@ -5,6 +5,7 @@ import { Search, FileText, Clock, Download, Users, GraduationCap } from 'lucide-
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { wafaqGazette2027, wafaqClasses2027 } from '@/data/wafaqGazette2027';
+import { jamiaOfficialStamp } from '@/data/jamiaOfficialStamp';
 
 type SearchMode = 'name' | 'roll';
 
@@ -251,19 +252,14 @@ export default function RollNumberSlipsPage() {
                           </span>
                         )}
 
-                        {/* Stamp seal */}
-                        <div
-                          className="relative flex h-24 w-24 shrink-0 rotate-[-8deg] items-center justify-center rounded-full border-[3px] border-[#14532d]/70 text-center"
-                          aria-hidden="true"
-                        >
-                          <div className="absolute inset-1 rounded-full border border-[#14532d]/50" />
-                          <div className="px-2 text-[#14532d]/80">
-                            <p className="text-[11px] font-bold leading-[1.9]" style={nastaliq} dir="rtl">جامعہ شیرِ ربانی</p>
-                            <p className="text-[10px] font-black uppercase tracking-wider">
-                              {candidate.slipUrl ? 'Issued' : 'Coming Soon'}
-                            </p>
-                            <p className="text-[11px] font-bold leading-[1.9]" style={nastaliq} dir="rtl">مانانوالہ</p>
-                          </div>
+                        {/* Official Jamia stamp */}
+                        <div className="shrink-0 rotate-[-6deg]" aria-hidden="true">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={jamiaOfficialStamp}
+                            alt=""
+                            className="h-24 w-24 sm:h-28 sm:w-28 rounded-full object-cover mix-blend-multiply opacity-90"
+                          />
                         </div>
                       </div>
                     </div>
