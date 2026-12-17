@@ -152,23 +152,23 @@ const CLASSES = [
   'Hifz-ul-Quran', "Tajweed-o-Qira'at", 'Takhassus Awal', 'Takhassus Dom',
 ];
 const CLASS_ALIASES: Record<string, string[]> = {
-  'Mutawassitah': ['mutawassitah', 'mutawassita', 'mutawasta', 'متوسطہ'],
-  'Sanawiya Aamma Awal': ['sanawiya aamma awal', 'sanvia amma awal', 'aamma awal', 'amma awal', 'ثانویہ عامہ اول'],
-  'Sanawiya Aamma Dom': ['sanawiya aamma dom', 'aamma dom', 'amma dom', 'ثانویہ عامہ دوم'],
-  'Sanawiya Khasa Awal': ['sanawiya khasa awal', 'khasa awal', 'ثانویہ خاصہ اول'],
-  'Sanawiya Khasa Dom': ['sanawiya khasa dom', 'khasa dom', 'ثانویہ خاصہ دوم'],
+  'Mutawassitah': ['mutawassitah', 'mutawassita', 'mutawasta', 'متوسطہ', 'متوسطة'],
+  'Sanawiya Aamma Awal': ['sanawiya aamma awal', 'sanvia amma awal', 'aamma awal', 'amma awal', 'ثانویہ عامہ اول', 'عامہ اول'],
+  'Sanawiya Aamma Dom': ['sanawiya aamma dom', 'aamma dom', 'amma dom', 'ثانویہ عامہ دوم', 'عامہ دوم'],
+  'Sanawiya Khasa Awal': ['sanawiya khasa awal', 'khasa awal', 'ثانویہ خاصہ اول', 'خاصہ اول'],
+  'Sanawiya Khasa Dom': ['sanawiya khasa dom', 'khasa dom', 'ثانویہ خاصہ دوم', 'خاصہ دوم'],
   'Aliya Awal': ['aliya awal', 'aaliya awal', 'عالیہ اول'],
   'Aliya Dom': ['aliya dom', 'aaliya dom', 'عالیہ دوم'],
   'Alamiya Awal': ['alamiya awal', 'almia awal', 'aalamiya awal', 'almiya awal', 'عالمیہ اول'],
   'Alamiya Dom': ['alamiya dom', 'almia dom', 'almiya dom', 'almia part 2', 'alamiya part 2', 'dora e hadees', 'dora hadees', 'عالمیہ دوم', 'دورہ حدیث'],
   'Amma Khasusi': ['amma khasusi', 'aamma khasusi', 'عامہ خصوصی'],
   'Khasa Khasusi': ['khasa khasusi', 'خاصہ خصوصی'],
-  'Almiya Khasusi Part One': ['almiya khasusi part one', 'almia khasusi 1', 'khasusi part one', 'khasusi part 1', 'almiya khasusi awal'],
-  'Almiya Khasusi Part Two': ['almiya khasusi part two', 'almia khasusi 2', 'khasusi part two', 'khasusi part 2', 'almiya khasusi dom'],
-  'Hifz-ul-Quran': ['hifz', 'hafiz', 'hifz ul quran', 'حفظ'],
-  "Tajweed-o-Qira'at": ['tajweed', 'tajwid', 'qirat', 'qiraat', 'qira\'at', 'تجوید', 'قراءت'],
-  'Takhassus Awal': ['takhassus awal', 'takhasus awal', 'takhassus 1', 'تخصص اول'],
-  'Takhassus Dom': ['takhassus dom', 'takhasus dom', 'takhassus 2', 'تخصص دوم'],
+  'Almiya Khasusi Part One': ['almiya khasusi part one', 'almia khasusi 1', 'khasusi part one', 'khasusi part 1', 'almiya khasusi awal', 'عالمیہ خصوصی سال اول', 'عالمیہ خصوصی اول', 'خصوصی عالمیہ سال اول', 'خصوصی الشہادۃ العالمیۃ سال اول'],
+  'Almiya Khasusi Part Two': ['almiya khasusi part two', 'almia khasusi 2', 'khasusi part two', 'khasusi part 2', 'almiya khasusi dom', 'عالمیہ خصوصی سال دوم', 'عالمیہ خصوصی دوم', 'خصوصی عالمیہ سال دوم', 'خصوصی الشہادۃ العالمیۃ سال دوم'],
+  'Hifz-ul-Quran': ['hifz', 'hafiz', 'hifz ul quran', 'حفظ', 'حفظ القرآن', 'حفظ قرآن'],
+  "Tajweed-o-Qira'at": ['tajweed', 'tajwid', 'qirat', 'qiraat', 'qira\'at', 'تجوید', 'قراءت', 'تجوید و قراءت', 'تجوید وقراءت'],
+  'Takhassus Awal': ['takhassus awal', 'takhasus awal', 'takhassus 1', 'تخصص اول', 'تخصص فی الفقہ سال اول', 'تخصص فی الفقہ اول', 'تخصص فی الحدیث سال اول'],
+  'Takhassus Dom': ['takhassus dom', 'takhasus dom', 'takhassus 2', 'تخصص دوم', 'تخصص فی الفقہ سال دوم', 'تخصص فی الفقہ دوم', 'تخصص فی الحدیث سال دوم'],
 };
 // Course ids in ALL_COURSES: 1 Hifz, 2 Dars-e-Nizami, 3 Tajweed, 4 Arabic, 5 Takhassus, 6 Khasusi college, 7 Almiya Khasusi BA
 const COURSE_KEYS: Record<number, string[]> = {
@@ -282,21 +282,75 @@ function findTeacher(q: string): Teacher | null {
 }
 
 type FeeMode = 'all' | 'monthly' | 'admission' | 'phase';
-function feeBlock(f: FeeStructure, mode: FeeMode = 'all'): string {
+type FeeLang = 'roman' | 'urdu';
+// Har class ka Urdu naam, taake Urdu sawal ka jawab Urdu mein hi aaye.
+const CLASS_URDU: Record<string, string> = {
+  'Mutawassitah': 'متوسطہ',
+  'Sanawiya Aamma Awal': 'ثانویہ عامہ اول',
+  'Sanawiya Aamma Dom': 'ثانویہ عامہ دوم',
+  'Sanawiya Khasa Awal': 'ثانویہ خاصہ اول',
+  'Sanawiya Khasa Dom': 'ثانویہ خاصہ دوم',
+  'Aliya Awal': 'عالیہ اول',
+  'Aliya Dom': 'عالیہ دوم',
+  'Alamiya Awal': 'عالمیہ اول',
+  'Alamiya Dom': 'عالمیہ دوم',
+  'Amma Khasusi': 'عامہ خصوصی',
+  'Khasa Khasusi': 'خاصہ خصوصی',
+  'Almiya Khasusi Part One': 'عالمیہ خصوصی سال اول',
+  'Almiya Khasusi Part Two': 'عالمیہ خصوصی سال دوم',
+  'Hifz-ul-Quran': 'حفظ القرآن',
+  "Tajweed-o-Qira'at": 'تجوید و قراءت',
+  'Takhassus Awal': 'تخصص اول',
+  'Takhassus Dom': 'تخصص دوم',
+};
+const feeLangOf = (raw: string): FeeLang => (/[؀-ۿ]/.test(raw) ? 'urdu' : 'roman');
+const classLabel = (cls: string, lang: FeeLang) =>
+  lang === 'urdu' ? (CLASS_URDU[cls] || cls) : cls;
+function sectionLabel(sectionType: string | undefined, lang: FeeLang): string {
+  const t = (sectionType || '').toLowerCase();
+  if (t.includes('talibat')) return lang === 'urdu' ? 'طالبات سیکشن' : 'Talibat Section';
+  if (t.includes('tulba')) return lang === 'urdu' ? 'طلبہ سیکشن' : 'Tulba Section';
+  return (sectionType || '').replace(/\s+/g, ' ').trim();
+}
+// Fees ke tamam adad ek saath, taake list mein koi fees chhup na jaye.
+function feeBits(f: FeeStructure, lang: FeeLang): string[] {
+  const ur = lang === 'urdu';
+  const bits: string[] = [];
+  const add = (roman: string, urdu: string, v?: number) => {
+    const amount = rs(v);
+    if (amount) bits.push(`${ur ? urdu : roman} ${ur ? amount.replace('Rs ', '') + ' روپے' : amount}`);
+  };
+  add('admission', 'داخلہ فیس', f.admissionFee);
+  add('registration', 'رجسٹریشن فیس', f.registrationFee);
+  add('phase 1', 'پہلی قسط', f.phase1Fee);
+  add('phase 2', 'دوسری قسط', f.phase2Fee);
+  add('phase 3', 'تیسری قسط', f.phase3Fee);
+  add('monthly', 'ماہانہ فیس', f.monthlyFee);
+  add('annual charges', 'سالانہ چارجز', f.annualCharges ?? f.annualFee);
+  add('exam', 'امتحانی فیس', f.examFee);
+  return bits;
+}
+function feeBlock(f: FeeStructure, mode: FeeMode = 'all', lang: FeeLang = 'roman'): string {
+  const ur = lang === 'urdu';
   const parts: string[] = [];
-  const add = (label: string, v?: number) => { const s = rs(v); if (s) parts.push(`• ${label}: ${s}`); };
-  if (mode === 'all' || mode === 'admission') { add('Admission fee', f.admissionFee); add('Registration fee', f.registrationFee); }
-  if (mode === 'all' || mode === 'phase') { add('Phase 1 fee', f.phase1Fee); add('Phase 2 fee', f.phase2Fee); add('Phase 3 fee', f.phase3Fee); }
-  if (mode === 'all' || mode === 'monthly') add('Monthly fee', f.monthlyFee);
-  if (mode === 'all') { add('Annual charges', f.annualCharges ?? f.annualFee); add('Exam fee', f.examFee); }
-  const sec = f.sectionType ? ` (${f.sectionType} Section)` : '';
+  const add = (roman: string, urdu: string, v?: number) => {
+    const amount = rs(v);
+    if (amount) parts.push(`• ${ur ? urdu : roman}: ${ur ? amount.replace('Rs ', '') + ' روپے' : amount}`);
+  };
+  if (mode === 'all' || mode === 'admission') { add('Admission fee', 'داخلہ فیس', f.admissionFee); add('Registration fee', 'رجسٹریشن فیس', f.registrationFee); }
+  if (mode === 'all' || mode === 'phase') { add('Phase 1 fee', 'پہلی قسط', f.phase1Fee); add('Phase 2 fee', 'دوسری قسط', f.phase2Fee); add('Phase 3 fee', 'تیسری قسط', f.phase3Fee); }
+  if (mode === 'all' || mode === 'monthly') add('Monthly fee', 'ماہانہ فیس', f.monthlyFee);
+  if (mode === 'all') { add('Annual charges', 'سالانہ چارجز', f.annualCharges ?? f.annualFee); add('Exam fee', 'امتحانی فیس', f.examFee); }
+  const sec = sectionLabel(f.sectionType, lang);
   const empty = mode === 'monthly'
-    ? 'Is class ki monthly fee admin dashboard mein darj nahi hai.'
-    : 'Fee ki tafseel admin dashboard mein abhi darj nahi hai.';
-  return `**${f.classProgram}${sec}**\n${parts.length ? parts.join('\n') : empty}`;
+    ? (ur ? 'اس کلاس کی ماہانہ فیس ایڈمن ڈیش بورڈ میں درج نہیں ہے۔' : 'Is class ki monthly fee admin dashboard mein darj nahi hai.')
+    : (ur ? 'فیس کی تفصیل ایڈمن ڈیش بورڈ میں ابھی درج نہیں ہے۔' : 'Fee ki tafseel admin dashboard mein abhi darj nahi hai.');
+  return `**${classLabel(f.classProgram, lang)}${sec ? ` (${sec})` : ''}**\n${parts.length ? parts.join('\n') : empty}`;
 }
 
-function classFees(data: BotData, cls: string, section?: string, mode: FeeMode = 'all'): string {
+function classFees(data: BotData, cls: string, section?: string, mode: FeeMode = 'all', lang: FeeLang = 'roman'): string {
+  const ur = lang === 'urdu';
+  const head = ur ? '**جامعہ شیرِ ربانی، مانانوالہ — فیس**\n' : '**Jamia Sher-e-Rabbani, Mananwala — Fees**\n';
   let rows = data.fees.filter((f) => f.classProgram?.toLowerCase() === cls.toLowerCase());
   if (section) {
     const filtered = rows.filter((f) => (f.sectionType || '').toLowerCase().includes(section));
@@ -304,44 +358,92 @@ function classFees(data: BotData, cls: string, section?: string, mode: FeeMode =
   }
   const special = data.schedule?.specialFees?.[cls];
   if (rows.length) {
-    let out = rows.map((f) => feeBlock(f, mode)).join('\n\n');
+    // Dono sections ki fees ek jaisi hon to ek hi block, dohra jawab nahi.
+    const sig = (f: FeeStructure) => feeBits(f, 'roman').join('|');
+    const sameAll = rows.length > 1 && rows.every((f) => sig(f) === sig(rows[0]));
+    let out = sameAll
+      ? feeBlock({ ...rows[0], sectionType: '' }, mode, lang) +
+        (ur ? '\nطلبہ اور طالبات دونوں سیکشنز کی فیس ایک جیسی ہے۔' : '\nTulba aur Talibat dono sections ki fees ek jaisi hai.')
+      : rows.map((f) => feeBlock(f, mode, lang)).join('\n\n');
     if (special && mode !== 'monthly') {
-      out += `\n\n**Khusoosi admission fee**\n• Normal: ${rs(special.normal) || ''}` +
-        (special.urgent ? `\n• Urgent: ${rs(special.urgent)}` : '');
+      out += ur
+        ? `\n\n**خصوصی داخلہ فیس**\n• نارمل: ${rs(special.normal)?.replace('Rs ', '') || ''} روپے` +
+          (special.urgent ? `\n• ارجنٹ: ${rs(special.urgent)?.replace('Rs ', '')} روپے` : '')
+        : `\n\n**Khusoosi admission fee**\n• Normal: ${rs(special.normal) || ''}` +
+          (special.urgent ? `\n• Urgent: ${rs(special.urgent)}` : '');
     }
-    out += '\n\nYe fees admin dashboard ke current data se hain, asaan aqsaat mein hai.';
-    return out;
+    out += ur
+      ? '\n\nیہ فیس ایڈمن ڈیش بورڈ کے موجودہ ڈیٹا سے ہے اور آسان اقساط میں ہے۔ جو فیس اوپر درج نہیں، وہ ڈیش بورڈ میں درج نہیں ہے۔'
+      : '\n\nYe fees admin dashboard ke current data se hain, asaan aqsaat mein hai. Jo fees upar nahi likhi, wo dashboard mein mojood nahi hai.';
+    return head + out;
   }
   if (special && mode !== 'monthly') {
-    return `**${cls}**\n• Admission fee (normal): ${rs(special.normal) || ''}` +
-      (special.urgent ? `\n• Admission fee (urgent): ${rs(special.urgent)}` : '');
+    return head + (ur
+      ? `**${classLabel(cls, lang)}**\n• داخلہ فیس (نارمل): ${rs(special.normal)?.replace('Rs ', '') || ''} روپے` +
+        (special.urgent ? `\n• داخلہ فیس (ارجنٹ): ${rs(special.urgent)?.replace('Rs ', '')} روپے` : '')
+      : `**${cls}**\n• Admission fee (normal): ${rs(special.normal) || ''}` +
+        (special.urgent ? `\n• Admission fee (urgent): ${rs(special.urgent)}` : ''));
   }
-  if (!data.fees.length) return 'Fees ka data abhi load ho raha hai, chand second baad dobara poochain.';
-  return `${cls} ki fees admin dashboard mein abhi darj nahi mili. ${CONTACT_LINE}`;
+  if (!data.fees.length) return ur
+    ? 'جامعہ شیرِ ربانی کی فیس کا ڈیٹا ابھی لوڈ ہو رہا ہے، چند سیکنڈ بعد دوبارہ پوچھیں۔'
+    : 'Jamia Sher-e-Rabbani ki fees ka data abhi load ho raha hai, chand second baad dobara poochain.';
+  return ur
+    ? `جامعہ شیرِ ربانی میں ${classLabel(cls, lang)} کی فیس ایڈمن ڈیش بورڈ میں ابھی درج نہیں ملی۔ ${CONTACT_LINE}`
+    : `Jamia Sher-e-Rabbani mein ${cls} ki fees admin dashboard mein abhi darj nahi mili. ${CONTACT_LINE}`;
 }
 
-function generalFees(data: BotData, wantAllList: boolean): string {
+function generalFees(data: BotData, wantAllList: boolean, lang: FeeLang = 'roman'): string {
+  const ur = lang === 'urdu';
   const head = data.feeConfig?.admissionFee || data.feeConfig?.registrationFee
-    ? `**Fees**\nSession ${data.feeConfig.session || ''} ki aam admission fee ${rs(data.feeConfig.admissionFee) || ''}` +
-      (data.feeConfig.registrationFee ? ` aur registration fee ${rs(data.feeConfig.registrationFee)} hai.` : ' hai.')
-    : '**Fees**\nFees har class ki alag hai aur admin dashboard ke current data se aati hai.';
-  if (wantAllList && data.fees.length) {
-    const seen = new Set<string>();
-    const lines: string[] = [];
+    ? (ur
+      ? `**جامعہ شیرِ ربانی، مانانوالہ — فیس**\nسیشن ${data.feeConfig.session || ''} کی عام داخلہ فیس ${rs(data.feeConfig.admissionFee)?.replace('Rs ', '') || ''} روپے` +
+        (data.feeConfig.registrationFee ? ` اور رجسٹریشن فیس ${rs(data.feeConfig.registrationFee)?.replace('Rs ', '')} روپے ہے۔` : ' ہے۔')
+      : `**Jamia Sher-e-Rabbani, Mananwala — Fees**\nSession ${data.feeConfig.session || ''} ki aam admission fee ${rs(data.feeConfig.admissionFee) || ''}` +
+        (data.feeConfig.registrationFee ? ` aur registration fee ${rs(data.feeConfig.registrationFee)} hai.` : ' hai.'))
+    : (ur
+      ? '**جامعہ شیرِ ربانی، مانانوالہ — فیس**\nفیس ہر کلاس کی الگ ہے اور ایڈمن ڈیش بورڈ کے موجودہ ڈیٹا سے آتی ہے۔'
+      : '**Jamia Sher-e-Rabbani, Mananwala — Fees**\nFees har class ki alag hai aur admin dashboard ke current data se aati hai.');
+  // Aam fees poochay to saari classes ki list wazeh de do, sirf sawal wapas nahi.
+  if (data.fees.length) {
+    const byClass = new Map<string, FeeStructure[]>();
     for (const f of data.fees) {
-      const key = `${f.classProgram}|${f.sectionType || ''}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const bits = [rs(f.admissionFee) && `admission ${rs(f.admissionFee)}`,
-        rs(f.registrationFee) && `registration ${rs(f.registrationFee)}`,
-        rs(f.monthlyFee) && `monthly ${rs(f.monthlyFee)}`].filter(Boolean).join(', ');
-      lines.push(`• **${f.classProgram}${f.sectionType ? ` (${f.sectionType})` : ''}**: ${bits || 'dashboard mein darj nahi'}`);
+      const list = byClass.get(f.classProgram) || [];
+      list.push(f);
+      byClass.set(f.classProgram, list);
     }
-    return head + '\n\n**Tamam classes ki fees**\n' + lines.join('\n') +
-      '\n\nKisi ek class ki mukammal tafseel ke liye class ka naam likh dein.';
+    const lines: string[] = [];
+    for (const cls of CLASSES) {
+      const rows = byClass.get(cls);
+      if (!rows?.length) continue;
+      const sig = (f: FeeStructure) => feeBits(f, 'roman').join('|');
+      if (rows.length > 1 && rows.every((f) => sig(f) === sig(rows[0]))) {
+        lines.push(`• **${classLabel(cls, lang)}** (${ur ? 'طلبہ و طالبات' : 'Tulba + Talibat'}): ${feeBits(rows[0], lang).join(', ') || (ur ? 'ڈیش بورڈ میں درج نہیں' : 'dashboard mein darj nahi')}`);
+      } else {
+        for (const f of rows) {
+          lines.push(`• **${classLabel(cls, lang)}** (${sectionLabel(f.sectionType, lang)}): ${feeBits(f, lang).join(', ') || (ur ? 'ڈیش بورڈ میں درج نہیں' : 'dashboard mein darj nahi')}`);
+        }
+      }
+    }
+    // Dashboard mein koi class CLASSES se bahar ho to wo bhi list mein aaye.
+    for (const [cls, rows] of byClass) {
+      if (CLASSES.includes(cls)) continue;
+      for (const f of rows) {
+        lines.push(`• **${classLabel(cls, lang)}** (${sectionLabel(f.sectionType, lang)}): ${feeBits(f, lang).join(', ') || (ur ? 'ڈیش بورڈ میں درج نہیں' : 'dashboard mein darj nahi')}`);
+      }
+    }
+    return head + (ur ? '\n\n**تمام کلاسز کی فیس**\n' : '\n\n**Tamam classes ki fees**\n') + lines.join('\n') +
+      (ur
+        ? '\n\nیہ فیس ایڈمن ڈیش بورڈ کے موجودہ ڈیٹا سے ہے اور آسان اقساط میں ہے۔ کسی ایک کلاس کی مکمل تفصیل کے لیے کلاس کا نام لکھ دیں، مثلاً ”عالمیہ دوم کی فیس“۔'
+        : '\n\nYe fees admin dashboard ke current data se hain, asaan aqsaat mein hai. Kisi ek class ki mukammal tafseel ke liye class ka naam likh dein, maslan "Alamiya Dom ki fees".');
   }
-  return head + '\n\nKis class ki fees janna chahte hain? Class ka naam likh dein, maslan "Alamiya Dom", "Hifz" ya "Sanawiya Khasa Awal".\n' +
-    'Classes: ' + CLASSES.join(', ') + '.';
+  if (!wantAllList) {
+    return head + (ur
+      ? '\n\nفیس کا ڈیٹا ابھی لوڈ ہو رہا ہے، چند سیکنڈ بعد دوبارہ پوچھیں۔'
+      : '\n\nFees ka data abhi load ho raha hai, chand second baad dobara poochain.');
+  }
+  return head + (ur
+    ? '\n\nفیس کا ڈیٹا ابھی لوڈ ہو رہا ہے، چند سیکنڈ بعد دوبارہ پوچھیں۔'
+    : '\n\nFees ka data abhi load ho raha hai, chand second baad dobara poochain.');
 }
 
 function admissionWhen(data: BotData): string {
@@ -884,14 +986,14 @@ function findAllCourses(q: string): number[] {
 }
 
 // Kul fees: admin dashboard ke adad jod kar, andaza nahi.
-function totalFees(data: BotData, cls: string, section?: string): string {
+function totalFees(data: BotData, cls: string, section?: string, lang: FeeLang = 'roman'): string {
   let rows = data.fees.filter((f) => f.classProgram?.toLowerCase() === cls.toLowerCase());
   if (section) {
     const filtered = rows.filter((f) => (f.sectionType || '').toLowerCase().includes(section));
     if (filtered.length) rows = filtered;
   }
-  if (!rows.length) return classFees(data, cls, section);
-  const lines = [`**${cls} ki kul fees, sab mila kar**`];
+  if (!rows.length) return classFees(data, cls, section, 'all', lang);
+  const lines = [lang === 'urdu' ? `**جامعہ شیرِ ربانی، مانانوالہ — ${classLabel(cls, lang)} کی کل فیس، سب ملا کر**` : `**Jamia Sher-e-Rabbani, Mananwala — ${cls} ki kul fees, sab mila kar**`];
   for (const f of rows) {
     const bits: [string, number | undefined][] = [
       ['Admission', f.admissionFee], ['Registration', f.registrationFee],
@@ -900,11 +1002,11 @@ function totalFees(data: BotData, cls: string, section?: string): string {
     ];
     const present = bits.filter(([, v]) => typeof v === 'number' && v > 0) as [string, number][];
     const total = present.reduce((sum, [, v]) => sum + v, 0);
-    const sec = f.sectionType ? ` (${f.sectionType} Section)` : '';
-    lines.push(`• **${cls}${sec}**: ${present.map(([l, v]) => `${l} ${rs(v)}`).join(' + ')} = **Total ${rs(total)}**` +
-      (f.monthlyFee ? `\n  Monthly fee alag hai: ${rs(f.monthlyFee)} har mahina` : ''));
+    const sec = sectionLabel(f.sectionType, lang);
+    lines.push(`• **${classLabel(cls, lang)}${sec ? ` (${sec})` : ''}**: ${present.map(([l, v]) => `${l} ${rs(v)}`).join(' + ')} = **${lang === 'urdu' ? 'کل' : 'Total'} ${rs(total)}**` +
+      (f.monthlyFee ? (lang === 'urdu' ? `\n  ماہانہ فیس الگ ہے: ${rs(f.monthlyFee)?.replace('Rs ', '')} روپے ہر مہینہ` : `\n  Monthly fee alag hai: ${rs(f.monthlyFee)} har mahina`) : ''));
   }
-  lines.push('Ye adad admin dashboard ke current data se hain aur asaan aqsaat mein diye ja sakte hain.');
+  lines.push(lang === 'urdu' ? 'یہ اعداد ایڈمن ڈیش بورڈ کے موجودہ ڈیٹا سے ہیں اور آسان اقساط میں دیے جا سکتے ہیں۔' : 'Ye adad admin dashboard ke current data se hain aur asaan aqsaat mein diye ja sakte hain.');
   return lines.join('\n');
 }
 
@@ -1410,7 +1512,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     ? 'talibat'
     : has(q, ['tulba', 'male', 'boys', 'طلبہ']) ? 'tulba' : undefined;
 
-  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'paisay', 'paise', 'paisa', 'rakam', 'kitni lagat', 'lagat kitni', 'kul lagat', 'kitne paisay', 'فیس', 'پیسے', 'رقم', 'फीस', 'शुल्क', 'पैसे'];
+  const feeWords = ['fee', 'fees', 'fess', 'feez', 'charges', 'charge', 'kharcha', 'kharch', 'cost', 'price', 'qeemat', 'paisay', 'paise', 'paisa', 'rakam', 'kitni lagat', 'lagat kitni', 'kul lagat', 'kitne paisay', 'فیس', 'پیسے', 'رقم', 'اخراجات', 'لاگت', 'داخلہ فیس', 'ماہانہ فیس', 'رجسٹریشن فیس', 'फीस', 'शुल्क', 'पैसे'];
   const admissionWords = ['admission', 'admisson', 'admision', 'dakhla', 'dakhila', 'dakhlay', 'bharti', 'bhartee', 'apply', 'enroll', 'داخلہ', 'بھرتی', 'दाखिला', 'प्रवेश', 'एडमिशन'];
   const docsWords = ['document', 'documents', 'kagaz', 'kaghaz', 'kagazat', 'requirements', 'requirement', 'kya chahiye', 'kya kya chahiye', 'darkaar', 'دستاویز', 'کاغذات', 'दस्तावेज़', 'कागजात'];
   const teacherWords = ['teacher', 'teachers', 'teachr', 'ustad', 'ustaad', 'ustaz', 'faculty', 'professor', 'asatiza', 'asataza', 'shikshak', 'adhyapak', 'parhane wale', 'parhanay walay', 'استاد', 'اساتذہ', 'ٹیچر', 'शिक्षक', 'अध्यापक'];
@@ -1424,8 +1526,8 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     'پتہ', 'جگہ', 'کہاں', 'کدھر', 'مقام', 'شہر', 'علاقہ', 'पता', 'जगह', 'कहाँ', 'किधर', 'स्थान', 'शहर'];
   const contactWords = ['contact', 'rabta', 'rabte', 'phone', 'number', 'mobile', 'cell', 'whatsapp', 'email', 'call', 'رابطہ', 'نمبر', 'موبائل', 'संपर्क', 'नंबर'];
   const timingWords = ['timing', 'timings', 'timming', 'auqat', 'auqaat', 'waqt', 'khulta', 'band hota', 'class kab', 'classes kab', 'اوقات', 'وقت', 'समय'];
-  const countWords = ['kitni', 'kitna', 'kitne', 'kitnay', 'tadaad', 'how many', 'कितनी', 'कितने', 'संख्या'];
-  const listWords = ['list', 'kon kon', 'kaun kaun', 'tamam', 'sab ki', 'sab ke', 'all', 'کون کون', 'कौन कौन', 'सभी'];
+  const countWords = ['kitni', 'kitna', 'kitne', 'kitnay', 'tadaad', 'how many', 'کتنی', 'کتنا', 'کتنے', 'कितनी', 'कितने', 'संख्या'];
+  const listWords = ['list', 'kon kon', 'kaun kaun', 'tamam', 'sab ki', 'sab ke', 'all', 'کون کون', 'تمام', 'سب کی', 'ہر کلاس', 'सभी क्लास', 'कौन कौन', 'सभी'];
 
   const wantsHostel = has(q, hostelWords);
   const wantsFood = has(q, ['khana', 'taam', 'mess', 'کھانا', 'खाना']);
@@ -1594,34 +1696,37 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   }
 
   // Fees
-  const wantsTotal = has(q, ['total', 'kul fees', 'sab mila kar', 'sab mila ke', 'mukammal kharcha', 'کل فیس', 'कुल फीस']);
+  const wantsTotal = has(q, ['total', 'kul fees', 'sab mila kar', 'sab mila ke', 'mukammal kharcha', 'کل فیس', 'سب ملا کر', 'कुल फीस']);
+    const feeLang = feeLangOf(raw);
   if (wantsFee && !(unknownHit && !effCls && !effCourse)) {
     const mode: FeeMode = has(q, ['monthly', 'mahana', 'mahina', 'ماہانہ', 'मासिक']) ? 'monthly'
-      : has(q, ['phase', 'qist', 'aqsaat', 'installment', 'قسط', 'किस्त']) ? 'phase'
-      : has(q, ['admission fee', 'dakhla fee']) ? 'admission' : 'all';
+      : has(q, ['phase', 'qist', 'aqsaat', 'installment', 'قسط', 'اقساط', 'किस्त']) ? 'phase'
+      : has(q, ['admission fee', 'dakhla fee', 'داخلہ فیس']) ? 'admission' : 'all';
     if (wantsTotal && effCls) {
-      push('fees-total', posOf(q, feeWords), totalFees(data, effCls, effSection));
+      push('fees-total', posOf(q, feeWords), totalFees(data, effCls, effSection, feeLang));
     } else if (wantsHostel && !cls && !courseId) {
-      push('hostel-fee', posOf(q, hostelWords),
-        '**Hostel ki fees**\nHostel ki alag fees website ya admin dashboard mein darj nahi hai, is liye main andaza nahi laga sakta. ' +
-        'Class ki fees alag hai, class ka naam bata dein to wo bata deta hoon.\n' + CONTACT_LINE);
+      push('hostel-fee', posOf(q, hostelWords), feeLang === 'urdu'
+        ? '**جامعہ شیرِ ربانی، مانانوالہ — ہاسٹل کی فیس**\nہاسٹل کی الگ فیس ویب سائٹ یا ایڈمن ڈیش بورڈ میں درج نہیں ہے، اس لیے میں اندازہ نہیں لگا سکتا۔ کلاس کی فیس الگ ہے، کلاس کا نام بتا دیں تو وہ بتا دیتا ہوں۔\n' + CONTACT_LINE
+        : '**Jamia Sher-e-Rabbani, Mananwala — Hostel ki fees**\nHostel ki alag fees website ya admin dashboard mein darj nahi hai, is liye main andaza nahi laga sakta. ' +
+          'Class ki fees alag hai, class ka naam bata dein to wo bata deta hoon.\n' + CONTACT_LINE);
     } else if (effCls) {
-      push('fees', posOf(q, feeWords), classFees(data, effCls, effSection, mode));
+      push('fees', posOf(q, feeWords), classFees(data, effCls, effSection, mode, feeLang));
     } else if (effCourse === 1) {
-      push('fees', posOf(q, feeWords), classFees(data, 'Hifz-ul-Quran', effSection, mode));
+      push('fees', posOf(q, feeWords), classFees(data, 'Hifz-ul-Quran', effSection, mode, feeLang));
     } else if (effCourse === 3) {
-      push('fees', posOf(q, feeWords), classFees(data, "Tajweed-o-Qira'at", effSection, mode));
+      push('fees', posOf(q, feeWords), classFees(data, "Tajweed-o-Qira'at", effSection, mode, feeLang));
     } else if (effCourse === 5) {
       push('fees', posOf(q, feeWords),
-        classFees(data, 'Takhassus Awal', effSection, mode) + '\n\n' + classFees(data, 'Takhassus Dom', effSection, mode));
+        classFees(data, 'Takhassus Awal', effSection, mode, feeLang) + '\n\n' + classFees(data, 'Takhassus Dom', effSection, mode, feeLang));
     } else if (effCourse === 7) {
       push('fees', posOf(q, feeWords),
-        classFees(data, 'Almiya Khasusi Part One', effSection, mode) + '\n\n' + classFees(data, 'Almiya Khasusi Part Two', effSection, mode));
+        classFees(data, 'Almiya Khasusi Part One', effSection, mode, feeLang) + '\n\n' + classFees(data, 'Almiya Khasusi Part Two', effSection, mode, feeLang));
     } else if (effCourse) {
-      push('fees', posOf(q, feeWords),
-        'Is course ki fees class ke hisaab se hai. Apni class ka naam bata dein, maslan "Alamiya Awal" ya "Sanawiya Khasa Dom", to exact fees bata deta hoon.');
+      push('fees', posOf(q, feeWords), feeLang === 'urdu'
+        ? 'جامعہ شیرِ ربانی میں اس کورس کی فیس کلاس کے حساب سے ہے۔ اپنی کلاس کا نام بتا دیں، مثلاً ”عالمیہ اول“ یا ”ثانویہ خاصہ دوم“، تو درست فیس بتا دیتا ہوں۔'
+        : 'Jamia Sher-e-Rabbani mein is course ki fees class ke hisaab se hai. Apni class ka naam bata dein, maslan "Alamiya Awal" ya "Sanawiya Khasa Dom", to exact fees bata deta hoon.');
     } else {
-      push('fees', posOf(q, feeWords), generalFees(data, wantsList || has(q, ['tamam classes', 'sab classes', 'har class'])));
+      push('fees', posOf(q, feeWords), generalFees(data, wantsList || has(q, ['tamam classes', 'sab classes', 'har class', 'تمام کلاسز', 'سب کلاسز']), feeLang));
     }
     nextChips = ['Admission', 'Hostel', 'Courses', 'Contact'];
   }
@@ -1745,7 +1850,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
       };
     }
     if (followUp && ctx.cls && wantsCount && !wantsDurationQ) {
-      return { text: classFees(data, ctx.cls, ctx.section), chips: ['Admission', 'Hostel', 'Contact'] };
+      return { text: classFees(data, ctx.cls, ctx.section, 'all', feeLangOf(raw)), chips: ['Admission', 'Hostel', 'Contact'] };
     }
     // Jamia se bahar ka aam sawal: general knowledge se jawab do.
     // Sirf wo lafz jiska matlab/tarjuma tayar list mein nahi, wo AI ko
@@ -1796,8 +1901,11 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   // Jahan local jawab kamzor ya aadha ho (maloomat darj nahi, data load
   // nahi hua) wahan bhi pehle Gemini se poocho. AI ko hidayat hai ke
   // Jamia ki baat invent na kare, is liye fees waghera mehfooz rehti hain.
+  // Fees ka jawab hamesha dashboard data se local hi aayega, AI ko nahi jayega,
+  // warna adad badal sakte hain. Baqi kamzor jawab par Gemini ki koshish hoti hai.
   const weakLocal = parts.some((p) =>
-    p.text.includes('darj nahi') || p.text.includes('load nahi hua'));
+    !['fees', 'fees-total', 'hostel-fee'].includes(p.key) &&
+    (p.text.includes('darj nahi') || p.text.includes('load nahi hua')));
   return {
     text: friendlyPrefix + parts.map((p) => p.text).join('\n\n'),
     chips: nextChips,
