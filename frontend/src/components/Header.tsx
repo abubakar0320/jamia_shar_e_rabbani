@@ -14,12 +14,20 @@ interface OfficialLogoItem {
   title: string;
 }
 
+interface NavItem {
+  label: string;
+  href: string;
+  color: string;
+  highlight?: boolean;
+}
+
 const Header = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { label: 'ہوم', href: '/', color: '#fbbf24' }, // Vibrant Amber Gold
+    { label: 'رول نمبر سلپس', href: '/roll-number-slips', color: '#f59e0b', highlight: true }, // Highlighted gold pill - Roll Number Slips
     { label: 'ہمارے بارے میں', href: '/about', color: '#38bdf8' }, // Sky Blue
     { label: 'ڈاکٹر فاروق علی', href: '/dr-farooq-ali', color: '#14b8a6' }, // Royal Teal - Vice Chancellor
     { label: 'شعبہ جات و کورسز', href: '/courses', color: '#34d399' }, // Emerald Mint
@@ -30,7 +38,6 @@ const Header = () => {
     { label: 'سید زادے', href: '/syed-zady', color: '#f59e0b' }, // Amber - Syed Zady
     { label: 'خبریں و اعلانات', href: '/news', color: '#60a5fa' }, // Royal Blue
     { label: 'نتائج وفاق المدارس', href: '/wafaq-results', color: '#fb923c' }, // Bright Orange
-    { label: 'رول نمبر سلپس', href: '/roll-number-slips', color: '#facc15' }, // Yellow - Roll Number Slips
     { label: 'عطیات و صدقات', href: '/donations', color: '#a3e635' }, // Lime Green
     { label: 'آن لائن داخلہ', href: '/admissions', color: '#f87171' }, // Coral Red
     { label: 'انٹرن شپ', href: '/internship', color: '#2dd4bf' }, // Cyan Teal
@@ -171,12 +178,17 @@ const Header = () => {
                     href={item.href}
                     prefetch={false}
                     className={`group relative px-2.5 sm:px-3 pt-1 pb-1.5 flex flex-col items-center justify-center text-[13px] md:text-[14px] font-bold tracking-normal rounded-md transition-all whitespace-nowrap flex-shrink-0 font-urdu ${
-                      isActive
-                        ? 'bg-slate-950/60 text-white shadow-xs'
-                        : 'text-white/95 hover:text-white hover:bg-white/15'
+                      item.highlight
+                        ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-slate-950 font-black rounded-full shadow-md ring-2 ring-amber-200/80 hover:from-amber-300 hover:to-orange-300 animate-pulse [animation-duration:2.5s]'
+                        : isActive
+                          ? 'bg-slate-950/60 text-white shadow-xs'
+                          : 'text-white/95 hover:text-white hover:bg-white/15'
                     }`}
                   >
-                    <span className="leading-tight pb-1">{item.label}</span>
+                    <span className="leading-tight pb-1 flex items-center gap-1.5">
+                      {item.highlight && <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" /><span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" /></span>}
+                      {item.label}
+                    </span>
                     {/* Distinct Bold Colored Line under each option */}
                     <span 
                       className={`h-[3.5px] w-full rounded-full transition-all duration-200 shadow-xs ${
@@ -254,9 +266,11 @@ const Header = () => {
                       prefetch={false}
                       onClick={() => setIsOpen(false)}
                       className={`flex items-center justify-between px-4 py-2.5 text-sm font-bold rounded-lg transition-all font-urdu ${
-                        isActive
-                          ? 'bg-emerald-50 text-emerald-900 shadow-xs'
-                          : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
+                        item.highlight
+                          ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-slate-950 font-black shadow-md ring-2 ring-amber-200'
+                          : isActive
+                            ? 'bg-emerald-50 text-emerald-900 shadow-xs'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-emerald-800'
                       }`}
                       style={{ borderRight: `4px solid ${item.color}` }}
                     >
