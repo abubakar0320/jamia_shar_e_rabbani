@@ -30,6 +30,7 @@ const Header = () => {
     { label: 'سید زادے', href: '/syed-zady', color: '#f59e0b' }, // Amber - Syed Zady
     { label: 'خبریں و اعلانات', href: '/news', color: '#60a5fa' }, // Royal Blue
     { label: 'نتائج وفاق المدارس', href: '/wafaq-results', color: '#fb923c' }, // Bright Orange
+    { label: 'رول نمبر سلپس', href: '/roll-number-slips', color: '#facc15' }, // Yellow - Roll Number Slips
     { label: 'عطیات و صدقات', href: '/donations', color: '#a3e635' }, // Lime Green
     { label: 'آن لائن داخلہ', href: '/admissions', color: '#f87171' }, // Coral Red
     { label: 'انٹرن شپ', href: '/internship', color: '#2dd4bf' }, // Cyan Teal
