@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Send, X, RotateCcw } from 'lucide-react';
 import { ALL_COURSES } from '@/data/coursesData';
+import { wafaqGazette2027, type WafaqCandidate } from '@/data/wafaqGazette2027';
 
 /**
  * Jamia Sher-e-Rabbani expert assistant.
@@ -52,6 +53,9 @@ interface Ctx {
   cls?: string; courseId?: number; topic?: string; section?: string;
   // Guftagu ka flow: pichla jawab, haan/nahi ka muntazir sawal, user ka naam.
   lastBot?: string; pending?: string; userName?: string; greeted?: boolean;
+  // Roll number slip ke ek se zyada records mile hon to un ke roll numbers,
+  // taake user number ya walid ka naam bata kar apna record chun sakay.
+  slipChoices?: string[];
 }
 
 const MAPS = 'https://maps.app.goo.gl/5ECkmfSHpbL54Rtu7';
@@ -244,7 +248,7 @@ function posOf(q: string, words: string[]): number {
   return best === Number.MAX_SAFE_INTEGER ? 9999 : best;
 }
 
-const QUICK = ['Fees', 'Admission', 'Courses', 'Teachers', 'Hostel', 'Location', 'Contact'];
+const QUICK = ['Roll Number Slip', 'Fees', 'Admission', 'Courses', 'Teachers', 'Hostel', 'Location', 'Contact'];
 
 function findClass(q: string): string | null {
   let best: string | null = null; let bestLen = 0;
@@ -1133,8 +1137,265 @@ function generalAnswer(raw: string, q: string): string | null {
   return null;
 }
 
+
+// ---------------------------------------------------------------------------
+// Roll Number Slips: Wafaq Gazette 2027 ke 141 records bot ke paas bhi hain.
+// User naam (Urdu ya Roman) ya roll number bata kar apna record le sakta hai.
+// Slip abhi jaari nahi hui, is liye jawab mein Coming Soon wazeh likha jata
+// hai; jis din data mein slipUrl aa jayega, download link khud aa jayega.
+// Ye jawab hamesha local data se banta hai, AI ko kabhi nahi jata, taake
+// koi ghalat record na ban sakay.
+// ---------------------------------------------------------------------------
+const SLIPS_LINK = 'https://jamiashererabbani.com/roll-number-slips';
+const SLIP_CHIPS = ['Roll Number Slip', 'Fees', 'Admission', 'Contact'];
+
+// Urdu naam ki mukhtalif likhai ek jaisi kar do: ي/ی, ك/ک, ه/ہ, ة/ۃ, ى/ی,
+// hamza wali shaklein, tatweel aur airaab hata kar.
+function normUrdu(s: string): string {
+  return norm(s)
+    .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ه/g, 'ہ')
+    .replace(/ة/g, 'ۃ').replace(/ى/g, 'ی').replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ی').replace(/أ|إ|آ/g, 'ا').replace(/ـ/g, '')
+    .replace(/ٰ/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Roman naam ko Urdu naam se milane ke liye aam naamoon ki fehrist.
+// Sirf wohi tokens jo gazette ke naamoon mein aate hain.
+const ROMAN_NAME_TOKENS: Record<string, string[]> = {
+  muhammad: ['محمد'], mohammad: ['محمد'], mohammed: ['محمد'], md: ['محمد'],
+  ali: ['علی'], ahmad: ['احمد'], ahmed: ['احمد'], usman: ['عثمان'], osman: ['عثمان'],
+  hafiz: ['حافظ'], hussain: ['حسین'], husain: ['حسین'], shah: ['شاہ'],
+  abdullah: ['عبداللہ'], khan: ['خان'], shahzad: ['شہزاد'], shehzad: ['شہزاد'],
+  ashraf: ['اشرف'], hassan: ['حسن'], hasan: ['حسن'], syed: ['سید'], sayed: ['سید'],
+  siddique: ['صدیق'], siddiq: ['صدیق'], zain: ['زین'], javed: ['جاوید'], javaid: ['جاوید'],
+  khalil: ['خلیل'], haider: ['حیدر'], hyder: ['حیدر'], allah: ['اللہ'],
+  iqbal: ['اقبال'], nawaz: ['نواز'], aamir: ['عامر'], amir: ['عامر'],
+  ejaz: ['اعجاز'], ijaz: ['اعجاز'], hamid: ['حامد'], shoaib: ['شعیب'], shuaib: ['شعیب'],
+  ramzan: ['رمضان'], ramadan: ['رمضان'], haseeb: ['حسیب'], hasib: ['حسیب'],
+  abidin: ['العابدین'], zulfiqar: ['ذوالفقار'], atif: ['عاطف'], ahtisham: ['احتشام'],
+  ehtisham: ['احتشام'], bilal: ['بلال'], rehman: ['رحمان'], rahman: ['رحمان'],
+  bashir: ['بشیر'], raza: ['رضا'], mubashir: ['مبشر'], mubashar: ['مبشر'],
+  qasim: ['قاسم'], maqsood: ['مقصود'], nisar: ['نثار'], azhar: ['اظہر'],
+  naeem: ['نعیم'], riaz: ['ریاض'], sajjad: ['سجاد'], aqeel: ['عقیل'], aqil: ['عقیل'],
+  ghulam: ['غلام'], aslam: ['اسلم'], mudassar: ['مدثر'], mudassir: ['مدثر'],
+  asim: ['عاصم'], shakir: ['شاکر'], awais: ['اویس'], owais: ['اویس'],
+  abu: ['ابو'], bakar: ['بکر'], bakr: ['بکر'], zaman: ['الزمان'], bin: ['بن'],
+  islam: ['اسلام'], nafees: ['نفیس'], talha: ['طلحہ'], saleem: ['سلیم'], salim: ['سلیم'],
+  noman: ['نعمان'], numan: ['نعمان'], mujahid: ['مجاہد'], zaka: ['ذکاء'],
+  umair: ['عمیر'], saif: ['سیف'], asad: ['اسد'], ahsan: ['احسن'], akhtar: ['اختر'],
+  arman: ['ارمان'], faiz: ['فیض'], hanzala: ['حنظلہ'], kamran: ['کامران'],
+  abrar: ['ابرار'], farooqi: ['فاروقی'], muneeb: ['منیب'], ismat: ['عصمت'],
+  mubeen: ['مبین'], hammad: ['حماد'], tanveer: ['تنویر'], shakaib: ['شکیب'],
+  shakeeb: ['شکیب'], usama: ['اسامہ'], sajid: ['ساجد'], iftikhar: ['افتخار'],
+  naveed: ['نوید'], haroon: ['ہارون'], walid: ['ولید'], rashid: ['رشید'],
+  raashid: ['راشد'], zia: ['ضیاء'], mustafa: ['المصطفٰی'], mohsin: ['محسن'],
+  babar: ['بابر'], shabbir: ['شبیر'], muzamil: ['مزمل'], muzammil: ['مزمل'],
+  zafar: ['ظفر'], basit: ['باسط'], fareed: ['فرید'], farid: ['فرید'],
+  umar: ['عمر'], omer: ['عمر'], farooq: ['فاروق'], waqas: ['وقاص'],
+  saeed: ['سعید'], sarfraz: ['سرفراز'], mukhtar: ['مختار'], saroor: ['سرور'],
+  sarwar: ['سرور'], salah: ['صلاح'], deen: ['الدین'], din: ['الدین'],
+  rabbani: ['ربانی'], chand: ['چاند'], rana: ['رانا'], sadiq: ['صادق'],
+  hanif: ['حنیف'], zahid: ['زاہد'], jameel: ['جمیل'], jamil: ['جمیل'],
+  ghazanfar: ['غضنفر'], tehseen: ['تحسین'], tahseen: ['تحسین'],
+  inayat: ['عنایت'], tauqeer: ['توقیر'], awaisi: ['اویسی'], owaisi: ['اویسی'],
+  zakaria: ['زکریا'], murtaza: ['مرتضٰی'], malik: ['مالک'], nabeel: ['نبیل'],
+  hasnian: ['حسنین'], hasnain: ['حسنین'], zaib: ['زیب'], hamza: ['حمزہ'],
+  faisal: ['فیصل'], muneer: ['منیر'], munir: ['منیر'], sabir: ['صابر'],
+  fida: ['فدا'], akif: ['عاکف'], adeel: ['عدیل'], akram: ['اکرم'],
+  ishaq: ['اسحاق'], aziz: ['عزیز'], rizwan: ['رضوان'], arsalan: ['ارسلان'],
+  arslan: ['ارسلان'], younas: ['یونس'], younus: ['یونس'], sikandar: ['سکندر'],
+  sultan: ['سلطان'], fayyaz: ['فیاض'], yasir: ['یاسر'], safdar: ['صفدر'],
+  shahbaz: ['شہباز'], anwar: ['انور'], mustansar: ['مستنصر'], afzal: ['افضل'],
+  butt: ['بٹ'], tahir: ['طاہر'], raees: ['رئیس'], gulzar: ['گلزار'],
+  shahid: ['شاہد'], mujtaba: ['مجتبٰی'], abubakar: ['ابوبکر', 'ابو'], abdulghafoor: ['عبدالغفور'],
+  abdul: ['عبد'], ghafoor: ['الغفور'],
+};
+
+const SLIP_STOPWORDS = new Set([
+  'roll', 'number', 'no', 'num', 'slip', 'slips', 'mera', 'meri', 'mere', 'mujhe',
+  'mujhy', 'apna', 'apni', 'record', 'gazette', 'wafaq', 'chahiye', 'chahye',
+  'batao', 'bata', 'batain', 'bataen', 'dikhao', 'dikha', 'de', 'do', 'den',
+  'please', 'plz', 'hai', 'hain', 'ka', 'ki', 'ke', 'ko', 'se', 'sy', 'par',
+  'my', 'me', 'the', 'of', 'for', 'is', 'what', 'find', 'search', 'check',
+  'naam', 'name', 'student', 'talib', 'ilm', 'class', 'jamia', 'sher', 'rabbani',
+  'mananwala', 'kab', 'kabh', 'aayegi', 'ayegi', 'aayengi', 'ayengi', 'issue',
+  'jaari', 'jari', 'download', 'kab', 'when', 'will', 'come', 'coming', 'soon',
+  'رول', 'نمبر', 'سلپ', 'میرا', 'میری', 'مجھے', 'اپنا', 'ریکارڈ', 'چاہیے',
+  'بتاؤ', 'بتا', 'بتائیں', 'دکھاؤ', 'دے', 'دو', 'دیں', 'ہے', 'ہیں', 'کا',
+  'کی', 'کے', 'کو', 'سے', 'پر', 'نام', 'طالب', 'علم', 'کلاس', 'جامعہ',
+  'شیر', 'ربانی', 'مانانوالہ', 'کب', 'آئے', 'گی', 'جاری', 'وفاق', 'گیزٹ',
+  'wala', 'wali', 'walay', 'bhai', 'janab', 'sahib', 'sahab', 'give', 'show', 'tell', 'bataiye', 'batayein', 'walid', 'father', 'والد',
+]);
+
+function slipRecordText(c: WafaqCandidate): string {
+  const slipLine = c.slipUrl
+    ? `• **Roll number slip download:** ${c.slipUrl}`
+    : '• **Roll number slip:** abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hai (Coming Soon). ' +
+      'Jis din jaari hogi, yehi record par download bhi mil jayega.';
+  return (
+    '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip Record**\n' +
+    `• **Naam:** ${c.candidateName}\n` +
+    `• **Walid ka naam:** ${c.fatherName}\n` +
+    `• **Class:** ${c.program}\n` +
+    `• **Roll Number:** ${c.rollNumber}\n` +
+    `• **Session:** ${c.academicSession}\n` +
+    `• **Ilhaaq Number:** ${c.affiliationNumber}\n` +
+    slipLine + '\n' +
+    `Apna record khud bhi yahan search kar sakte hain: ${SLIPS_LINK}\n` +
+    'Agar ye aap ka record nahi hai to pura naam walid ke naam ke saath, ya roll number likh dein.'
+  );
+}
+
+function slipInfoText(): string {
+  const classes = new Set(wafaqGazette2027.map((c) => c.program)).size;
+  return (
+    '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips**\n' +
+    `Wafaq-ul-Madaris saalana imtihan 2027 ke liye Jamia Sher-e-Rabbani ke ${wafaqGazette2027.length} talba ka record ` +
+    `(${classes} classes) website par darj hai.\n` +
+    'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon).\n' +
+    'Apna record lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", ' +
+    'main naam, walid ka naam, class aur roll number bata dunga.\n' +
+    `Khud search karna ho to yahan karein: ${SLIPS_LINK}`
+  );
+}
+
+// Naam ke tokens: Urdu seedha, Roman mapping se. Jo token pehchana na jaye
+// wo chor diya jata hai, lekin kam az kam ek pehchana token lazmi hai.
+function slipNameTokens(q: string): { urdu: string[]; known: boolean; unknown: boolean } {
+  const rawTokens = q.split(' ').filter((t) => t && !SLIP_STOPWORDS.has(t) && !/^\d+$/.test(t));
+  const urdu: string[] = [];
+  let unknown = false;
+  for (const t of rawTokens) {
+    if (/[؀-ۿ]/.test(t)) urdu.push(normUrdu(t));
+    else if (ROMAN_NAME_TOKENS[t]) urdu.push(...ROMAN_NAME_TOKENS[t].map(normUrdu));
+    // Na-pehchana Roman lafz naam ka hissa ho sakta hai. Usay chor kar
+    // aadhe naam par record dena ghalat record de sakta hai, is liye
+    // aisi surat mein record nahi diya jata, spelling check karne ko kaha jata hai.
+    else unknown = true;
+  }
+  return { urdu, known: urdu.length > 0, unknown };
+}
+
+function findSlipCandidates(q: string): WafaqCandidate[] {
+  // Pehle roll number: "1-8010237", "8010237" ya Urdu hindson mein.
+  const digitsOnly = q.replace(/[^0-9]/g, '');
+  const rollLike = q.match(/\d[\d\s-]{5,}\d/);
+  if (rollLike && digitsOnly.length >= 7) {
+    const byRoll = wafaqGazette2027.filter((c) => {
+      const cd = c.rollNumber.replace(/[^0-9]/g, '');
+      return cd === digitsOnly || cd.endsWith(digitsOnly) || digitsOnly.endsWith(cd);
+    });
+    if (byRoll.length) return byRoll;
+  }
+  const { urdu, known, unknown } = slipNameTokens(q);
+  if (!known || unknown) return [];
+  // Pura naam exact mil jaye to sirf wohi record, milta julta doosra nahi.
+  const exact = wafaqGazette2027.filter(
+    (c) => normUrdu(c.candidateName).replace(/ /g, '') === urdu.join(''));
+  if (exact.length) return exact;
+  // Har pehchana token naam, walid ke naam ya class mein hona chahiye,
+  // tabhi record milega. Is se ghalat record kabhi nahi aata.
+  return wafaqGazette2027.filter((c) => {
+    const hay = normUrdu(`${c.candidateName} ${c.fatherName} ${c.program}`);
+    const hayTokens = hay.split(' ');
+    return urdu.every((t) => hayTokens.includes(t) || hay.includes(t));
+  });
+}
+
+function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: string[] } | null {
+  const slipWords = ['roll number slip', 'roll slip', 'roll number', 'roll no', 'slip', 'slips',
+    'gazette', 'mera record', 'apna record', 'my record', 'رول نمبر', 'سلپ', 'گیزٹ', 'میرا ریکارڈ'];
+  const wantsSlip = has(q, slipWords);
+  const rollLike = /\d[\d\s-]{5,}\d/.test(q) && q.replace(/[^0-9]/g, '').length >= 7;
+
+  // Pichli list se intikhab: user ne number, walid ka naam ya class bata di.
+  if (ctx.slipChoices && ctx.slipChoices.length && !wantsSlip && !rollLike) {
+    const choices = ctx.slipChoices
+      .map((r) => wafaqGazette2027.find((c) => c.rollNumber === r))
+      .filter((c): c is WafaqCandidate => !!c);
+    const numMatch = q.match(/^\s*(\d{1,2})\s*$/);
+    if (numMatch) {
+      const pick = choices[parseInt(numMatch[1], 10) - 1];
+      if (pick) { ctx.slipChoices = undefined; return { text: slipRecordText(pick), chips: SLIP_CHIPS }; }
+    }
+    const { urdu, known } = slipNameTokens(q);
+    if (known) {
+      const narrowed = choices.filter((c) => {
+        const father = normUrdu(c.fatherName);
+        const prog = normUrdu(c.program);
+        return urdu.every((t) => father.includes(t) || prog.includes(t) || normUrdu(c.candidateName).includes(t));
+      });
+      if (narrowed.length === 1) {
+        ctx.slipChoices = undefined;
+        return { text: slipRecordText(narrowed[0]), chips: SLIP_CHIPS };
+      }
+    }
+    // Intikhab samajh na aaye to purani list bhool kar aam jawab par jao.
+    if (!/^\s*\d{1,2}\s*$/.test(q)) ctx.slipChoices = undefined;
+  }
+
+  if (!wantsSlip && !rollLike) {
+    // Bina slip kahe sirf pura naam likha ho aur wo gazette mein exact
+    // mil jaye to wohi record de do. Aadha naam ya aam sawal yahan nahi aata.
+    const { urdu, known } = slipNameTokens(q);
+    if (known && urdu.length >= 2) {
+      const exact = wafaqGazette2027.filter(
+        (c) => normUrdu(c.candidateName) === urdu.join(' '));
+      if (exact.length === 1) return { text: slipRecordText(exact[0]), chips: SLIP_CHIPS };
+    }
+    return null;
+  }
+
+  const found = findSlipCandidates(q);
+  if (found.length === 1) {
+    ctx.slipChoices = undefined;
+    return { text: slipRecordText(found[0]), chips: SLIP_CHIPS };
+  }
+  if (found.length > 1) {
+    const shown = found.slice(0, 10);
+    ctx.slipChoices = shown.map((c) => c.rollNumber);
+    const lines = shown.map((c, i) =>
+      `${i + 1}. **${c.candidateName}** — walid: ${c.fatherName}, class: ${c.program}, roll number: ${c.rollNumber}`);
+    return {
+      text:
+        '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip Record**\n' +
+        `Is naam se ${found.length} records mile hain. Apna wala konsa hai? ` +
+        'Number likh dein, ya walid ka naam bata dein:\n' +
+        lines.join('\n') +
+        (found.length > shown.length
+          ? `\nMazeed ${found.length - shown.length} records bhi hain, pura naam ya roll number likhne se exact record mil jayega.`
+          : '') +
+        '\nRoll number slips abhi jaari nahi hui, kuch dinon mein aa rahi hain (Coming Soon).\n' +
+        `Khud search: ${SLIPS_LINK}`,
+      chips: SLIP_CHIPS,
+    };
+  }
+
+  // Naam ya roll number diya tha lekin record nahi mila: saaf kaho.
+  const { known, unknown } = slipNameTokens(q);
+  if (known || unknown || rollLike) {
+    return {
+      text:
+        '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip**\n' +
+        'Maazrat, is naam ya roll number se Jamia Sher-e-Rabbani ke Wafaq Gazette 2027 record mein koi record nahi mila. ' +
+        'Naam ki spelling check kar ke pura naam likhein, ya apna roll number likh dein, maslan "1-6010183".\n' +
+        `Khud search yahan bhi kar sakte hain: ${SLIPS_LINK}\n` + CONTACT_LINE,
+      chips: SLIP_CHIPS,
+    };
+  }
+
+  // Sirf slip ki maloomat poochi, naam nahi diya.
+  return { text: slipInfoText(), chips: SLIP_CHIPS };
+}
+
 function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
   const q = norm(raw);
+  // Roll number slip / apna record: jawab hamesha gazette data se, AI ko nahi.
+  const slip = slipAnswer(raw, q, ctx);
+  if (slip) {
+    ctx.topic = 'roll-number-slip';
+    return { text: slip.text, chips: slip.chips, needsAi: false };
+  }
   const words = q.split(' ').filter(Boolean);
   const parts: { key: string; pos: number; text: string }[] = [];
   const push = (key: string, pos: number, text: string) => {
@@ -1431,7 +1692,9 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   if (wantsDonation) { push('donation', posOf(q, ['donation', 'zakat', 'sadqa', 'atiya']), DONATIONS); }
   if (wantsResult) {
     push('result', posOf(q, ['result', 'roll']),
-      '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai, roll number slip bhi website se milti hai.');
+      '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai. ' +
+      'Jamia Sher-e-Rabbani ke Wafaq Gazette 2027 ka apna record naam ya roll number se yahan search karein: ' + SLIPS_LINK + ' ' +
+      'Roll number slips abhi jaari nahi hui, kuch dinon mein aa rahi hain (Coming Soon). Mujhe apna naam ya roll number likh dein to main yahin record bata deta hoon.');
   }
   if (wantsNews) {
     push('news', posOf(q, ['news', 'khabar', 'event']),
