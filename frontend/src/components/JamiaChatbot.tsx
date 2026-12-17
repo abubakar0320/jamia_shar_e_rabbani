@@ -1569,8 +1569,29 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   // "Total kitni bane gi?" pichli class ki kul fees hai, naya sawal nahi.
   if (!wantsFee && has(q, ['total', 'kul fees', 'sab mila kar', 'sab mila ke']) && (cls || ctx.cls)) wantsFee = true;
 
-  const effCls = cls || ((followUp || wantsFee) && (wantsFee || wantsAdmission) && !courseId ? ctx.cls : undefined);
-  const effCourse = courseId || (followUp && (wantsContent || wantsTiming || wantsFee) ? ctx.courseId : undefined);
+  // Tamam classes ki fees: ye naya sawal hai, pichli class par atka nahi
+  // rehna. "Tamam/saari/sab/all classes" wazeh ho to poori list aayegi.
+  // "Sab ki fees" jaisi aam baat tab tamam classes hai jab is sawal mein
+  // kisi ek class ka naam na ho; naam ho to sirf usi class ki fees.
+  const wantsAllClassesStrong = has(q, [
+    'tamam classes', 'tamam class', 'tamam clasess', 'saari classes', 'sari classes',
+    'saari class', 'sari class', 'sab classes', 'sab class', 'har class', 'har ek class',
+    'all classes', 'all class', 'every class', 'each class', 'fees of all', 'fee of all',
+    'تمام کلاسز', 'تمام کلاسوں', 'تمام کلاس', 'ساری کلاسز', 'ساری کلاسوں', 'سب کلاسز',
+    'سب کلاسوں', 'ہر کلاس', 'ہر ایک کلاس',
+  ]);
+  const wantsAllClassesWeak = has(q, [
+    'sab ki fees', 'sab ki fee', 'tamam ki fees', 'saari ki fees', 'sari ki fees',
+    'sab fees', 'tamam fees', 'saari fees', 'sari fees', 'all fees',
+    'سب کی فیس', 'تمام کی فیس', 'ساری فیس', 'تمام فیس',
+  ]);
+  const wantsAllFees = wantsAllClassesStrong || (wantsAllClassesWeak && !cls);
+  if (wantsAllFees && (wantsFee || ctx.topic === 'fees' || ctx.topic === 'fees-total')) wantsFee = true;
+
+  const effCls = wantsAllFees ? undefined
+    : cls || ((followUp || wantsFee) && (wantsFee || wantsAdmission) && !courseId ? ctx.cls : undefined);
+  const effCourse = wantsAllFees ? undefined
+    : courseId || (followUp && (wantsContent || wantsTiming || wantsFee) ? ctx.courseId : undefined);
   const effSection = section || (followUp ? ctx.section : undefined);
 
   let anyIntent = wantsFee || wantsAdmission || wantsDocs || wantsTeacher || wantsHostel || wantsFood ||
@@ -1702,7 +1723,10 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     const mode: FeeMode = has(q, ['monthly', 'mahana', 'mahina', 'ماہانہ', 'मासिक']) ? 'monthly'
       : has(q, ['phase', 'qist', 'aqsaat', 'installment', 'قسط', 'اقساط', 'किस्त']) ? 'phase'
       : has(q, ['admission fee', 'dakhla fee', 'داخلہ فیس']) ? 'admission' : 'all';
-    if (wantsTotal && effCls) {
+    if (wantsAllFees) {
+      // Tamam classes: poori list, pichli class ki fees nahi dohrayegi.
+      push('fees', posOf(q, feeWords), generalFees(data, true, feeLang));
+    } else if (wantsTotal && effCls) {
       push('fees-total', posOf(q, feeWords), totalFees(data, effCls, effSection, feeLang));
     } else if (wantsHostel && !cls && !courseId) {
       push('hostel-fee', posOf(q, hostelWords), feeLang === 'urdu'
@@ -1837,8 +1861,12 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   }
 
   // Context yaad rakho taake agla follow-up sawal samajh aaye.
-  if (cls) ctx.cls = cls;
-  if (courseId) ctx.courseId = courseId;
+  // Tamam classes ki list ke baad koi ek class context mein nahi rehti.
+  if (wantsAllFees) { ctx.cls = undefined; ctx.courseId = undefined; }
+  else {
+    if (cls) ctx.cls = cls;
+    if (courseId) ctx.courseId = courseId;
+  }
   if (section) ctx.section = section;
   if (parts.length) ctx.topic = parts[parts.length - 1].key;
 
