@@ -5,6 +5,7 @@ import { Search, FileText, Clock, Download, Users, GraduationCap } from 'lucide-
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { wafaqGazette2027, wafaqClasses2027 } from '@/data/wafaqGazette2027';
+import { jamiaOfficialStamp } from '@/data/jamiaOfficialStamp';
 
 type SearchMode = 'name' | 'roll';
 
@@ -126,6 +127,18 @@ export default function RollNumberSlipsPage() {
               </button>
             </div>
 
+            <div
+              className="mt-5 rounded-xl border-2 border-[#c9a227] bg-[#fdf6e0] px-4 py-3 text-center shadow-sm"
+              dir="rtl"
+            >
+              <p className="text-[#14532d] text-base sm:text-lg font-bold leading-[2.1]" style={nastaliq}>
+                نام سے تلاش کرنے کے لیے نام اردو میں لکھیں، مثلاً ابو بکر صدیق
+              </p>
+              <p className="text-slate-700 text-base sm:text-lg font-semibold leading-[2.1]" style={nastaliq}>
+                رول نمبر سے تلاش کرنے کے لیے رول نمبر لکھیں، مثلاً 1-8010237
+              </p>
+            </div>
+
             <form onSubmit={(e) => { e.preventDefault(); setSearched(true); }} className="mt-5 space-y-4">
               <div className="relative">
                 <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#b8912a]" />
@@ -134,7 +147,7 @@ export default function RollNumberSlipsPage() {
                   onChange={(e) => { setQuery(e.target.value); setSearched(true); }}
                   dir={mode === 'name' ? 'rtl' : 'ltr'}
                   inputMode={mode === 'roll' ? 'numeric' : 'text'}
-                  placeholder={mode === 'name' ? 'طالب علم کا نام لکھیں، مثلاً ابو بکر' : 'Enter roll number, e.g. 1-8010237'}
+                  placeholder={mode === 'name' ? 'نام اردو میں لکھیں، مثلاً ابو بکر صدیق' : 'Enter roll number, e.g. 1-8010237'}
                   className="w-full rounded-xl border-2 border-[#c9a227] bg-white px-12 py-4 text-lg font-bold text-slate-900 placeholder:text-slate-400 shadow-inner focus:outline-none focus:border-[#14532d]"
                   style={mode === 'name' ? nastaliq : undefined}
                 />
@@ -239,19 +252,14 @@ export default function RollNumberSlipsPage() {
                           </span>
                         )}
 
-                        {/* Stamp seal */}
-                        <div
-                          className="relative flex h-24 w-24 shrink-0 rotate-[-8deg] items-center justify-center rounded-full border-[3px] border-[#14532d]/70 text-center"
-                          aria-hidden="true"
-                        >
-                          <div className="absolute inset-1 rounded-full border border-[#14532d]/50" />
-                          <div className="px-2 text-[#14532d]/80">
-                            <p className="text-[11px] font-bold leading-[1.9]" style={nastaliq} dir="rtl">جامعہ شیرِ ربانی</p>
-                            <p className="text-[10px] font-black uppercase tracking-wider">
-                              {candidate.slipUrl ? 'Issued' : 'Coming Soon'}
-                            </p>
-                            <p className="text-[11px] font-bold leading-[1.9]" style={nastaliq} dir="rtl">مانانوالہ</p>
-                          </div>
+                        {/* Official Jamia stamp */}
+                        <div className="shrink-0 rotate-[-6deg]" aria-hidden="true">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={jamiaOfficialStamp}
+                            alt=""
+                            className="h-24 w-24 sm:h-28 sm:w-28 rounded-full object-cover mix-blend-multiply opacity-90"
+                          />
                         </div>
                       </div>
                     </div>
