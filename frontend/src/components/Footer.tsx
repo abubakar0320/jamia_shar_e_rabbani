@@ -126,7 +126,7 @@ const Footer = () => {
       links: [
         { label: 'آن لائن داخلہ فارم', href: '/admissions' },
         { label: 'مناسب فیس، آسان اقساط', href: '/admissions' },
-        { label: 'آن لائن رول نمبر سلپ', href: '/roll-number-slip' },
+        { label: 'آن لائن رول نمبر سلپ', href: '/roll-number-slips' },
         { label: 'انٹرن شپ پروگرام', href: '/internship' },
         { label: 'پنجاب پبلک سروس کمیشن (PPSC)', href: 'https://www.ppsc.gop.pk' },
         { label: 'جامعہ کی تاریخ و تعارف', href: '/about' },
