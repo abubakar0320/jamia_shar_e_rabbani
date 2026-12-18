@@ -212,15 +212,15 @@ export default function HeroCarousel({ trustChecklist }: { trustChecklist: React
             </div>
 
             {/* Main Heading in Noori Nastaleeq */}
-            <h1 className="text-[26px] sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-semibold text-[#201f1e] leading-[2.6] sm:leading-[2.2] md:leading-[2.2] lg:leading-[2.2] xl:leading-[2.2] py-2 font-urdu">
-              <span>{slide.titleStart} </span>
+            <h1 className="text-[25px] sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-semibold text-[#201f1e] leading-[2.3] sm:leading-[2.2] md:leading-[2.2] lg:leading-[2.2] xl:leading-[2.2] py-3 sm:py-2 font-urdu">
+              <span className="block py-1.5 sm:inline sm:py-0">{slide.titleStart} </span>
               <span
-                className="font-bold underline decoration-[#0078d4]/30 decoration-2 underline-offset-8 transition-colors duration-300"
+                className="block py-1.5 sm:inline sm:py-0 font-bold underline decoration-[#0078d4]/30 decoration-2 underline-offset-8 transition-colors duration-300"
                 style={{ color: slide.fluentAccent }}
               >
                 {slide.titleAccent}{' '}
               </span>
-              <span>{slide.titleEnd}</span>
+              <span className="block py-1.5 sm:inline sm:py-0">{slide.titleEnd}</span>
             </h1>
 
             {/* Subtitle Urdu in Noori Nastaleeq */}
