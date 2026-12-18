@@ -43,16 +43,13 @@ export default function NoticePopup() {
     if (cached) setImageSrc(cached);
     else loadNoticeImage(current.id).then((src) => { if (!cancelled) setImageSrc(src); }).catch(() => {});
     const nextNotice = jamiaNotices[index + 1];
-    let idleId: number | undefined;
     let timerId: number | undefined;
     if (nextNotice && !cachedNoticeImage(nextNotice.id)) {
       const preload = () => { loadNoticeImage(nextNotice.id).catch(() => {}); };
-      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(preload, { timeout: 2000 });
-      else timerId = window.setTimeout(preload, 800);
+      timerId = window.setTimeout(preload, 800);
     }
     return () => {
       cancelled = true;
-      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
       if (timerId !== undefined) window.clearTimeout(timerId);
     };
   }, [open, index]);
@@ -89,13 +86,19 @@ export default function NoticePopup() {
           <X className="h-7 w-7" strokeWidth={3} />
         </button>
 
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={imageSrc}
-          alt={notice.title}
-          fetchPriority="high"
-          className="max-h-[78dvh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ring-2 ring-amber-300"
-        />
+        {imageSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={imageSrc}
+            alt={notice.title}
+            fetchPriority="high"
+            className="max-h-[78dvh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ring-2 ring-amber-300"
+          />
+        ) : (
+          <div className="flex min-h-[40dvh] w-full items-center justify-center rounded-2xl bg-white/95 px-4 text-center font-bold text-emerald-900 shadow-2xl ring-2 ring-amber-300" dir="rtl">
+            {notice.title}
+          </div>
+        )}
 
         {notice.note ? (
           <div dir="rtl" className="mt-3 w-full rounded-2xl bg-amber-100 px-4 py-3 text-center text-base font-bold leading-8 text-amber-950 shadow-xl ring-2 ring-amber-400 sm:text-lg">
