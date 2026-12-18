@@ -212,7 +212,7 @@ export default function HeroCarousel({ trustChecklist }: { trustChecklist: React
             </div>
 
             {/* Main Heading in Noori Nastaleeq */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-semibold text-[#201f1e] tracking-tight leading-[1.9] sm:leading-[2.0] md:leading-[2.1] lg:leading-[2.2] xl:leading-[2.2] pb-1 font-urdu">
+            <h1 className="text-[26px] sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-semibold text-[#201f1e] leading-[2.6] sm:leading-[2.2] md:leading-[2.2] lg:leading-[2.2] xl:leading-[2.2] py-2 font-urdu">
               <span>{slide.titleStart} </span>
               <span
                 className="font-bold underline decoration-[#0078d4]/30 decoration-2 underline-offset-8 transition-colors duration-300"
@@ -224,13 +224,13 @@ export default function HeroCarousel({ trustChecklist }: { trustChecklist: React
             </h1>
 
             {/* Subtitle Urdu in Noori Nastaleeq */}
-            <p className="text-[#107c41] font-semibold text-base sm:text-lg md:text-xl leading-[2.2] md:leading-[2.3] flex items-center gap-2 font-urdu">
-              <span className="w-2 h-2 rounded-full bg-[#107c41] shrink-0" />
+            <p className="text-[#107c41] font-semibold text-[15px] sm:text-lg md:text-xl leading-[2.6] sm:leading-[2.3] md:leading-[2.3] py-1 font-urdu">
+              <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-[#107c41] shrink-0 ms-2 align-middle" />
               <span>{slide.subtitleUrdu}</span>
             </p>
 
             {/* Description in Noori Nastaleeq */}
-            <p className="text-[#605e5c] text-sm sm:text-base md:text-[17px] leading-[2.3] md:leading-[2.4] max-w-2xl font-normal font-urdu">
+            <p className="text-[#605e5c] text-sm sm:text-base md:text-[17px] leading-[2.7] sm:leading-[2.4] md:leading-[2.4] max-w-2xl font-normal py-1 font-urdu">
               {slide.description}
             </p>
 
