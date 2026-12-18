@@ -12,7 +12,7 @@ export default function NoticePopup() {
 
   useEffect(() => {
     if (pathname?.startsWith("/admin")) return;
-    if (sessionStorage.getItem("jamia-notice-popup-seen")) return;
+    if (sessionStorage.getItem("jamia-notice-popup-seen-v2")) return;
     const t = setTimeout(() => setOpen(true), 700);
     return () => clearTimeout(t);
   }, [pathname]);
@@ -33,7 +33,7 @@ export default function NoticePopup() {
   }, [open, index]);
 
   const close = () => {
-    sessionStorage.setItem("jamia-notice-popup-seen", "1");
+    sessionStorage.setItem("jamia-notice-popup-seen-v2", "1");
     setOpen(false);
   };
   const next = () => setIndex((i) => (i + 1) % jamiaNotices.length);
