@@ -7,6 +7,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import OptimizedImage from '@/components/OptimizedImage';
+import { jamiaNotices } from '@/data/jamiaNotices';
 
 interface NewsItem {
   id: number;
@@ -221,6 +222,30 @@ export default function News() {
                 جامعہ شیرِ ربانی کی علمی کامیابیوں، سالانہ اجتماعات، کانووکیشنز، تربیتی سیمینارز اور کمیونٹی سرگرمیوں کی تفاصیل سے باخبر رہیں۔
               </p>
             </motion.div>
+          </div>
+        </section>
+
+        {/* --- IMPORTANT NOTICES FOR STUDENTS --- */}
+        <section className="py-14 bg-gradient-to-b from-emerald-50 via-white to-amber-50 border-b-2 border-amber-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl md:text-4xl font-black text-emerald-950 text-center mb-3 leading-[1.9]">اہم اعلانات برائے طلبہ</h2>
+            <p className="text-center text-slate-600 mb-10 leading-[2.2]">جامعہ شیرِ ربانی، مانانوالہ، ضلع شیخوپورہ کے تازہ ترین اعلانات</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {jamiaNotices.map((notice) => (
+                <article key={notice.id} className="flex flex-col overflow-hidden rounded-3xl border-2 border-emerald-200 bg-white shadow-sm hover:shadow-xl transition-shadow">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={notice.image} alt={notice.title} className="aspect-square w-full object-contain bg-emerald-50" loading="lazy" />
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="mb-4 w-fit rounded-md bg-emerald-700 px-3 py-1 text-xs font-bold text-white">اہم اعلان</span>
+                    <h3 className="mb-4 text-xl font-black text-slate-900 leading-[2.2]">{notice.title}</h3>
+                    <p className="text-sm md:text-base text-slate-600 leading-[2.3]">{notice.desc}</p>
+                    {notice.id === 'roll-number-slip' && (
+                      <Link href="/roll-number-slips" className="mt-5 w-fit rounded-xl bg-emerald-800 px-5 py-2.5 font-bold text-white hover:bg-emerald-900">رول نمبر سلپ تلاش کریں</Link>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
