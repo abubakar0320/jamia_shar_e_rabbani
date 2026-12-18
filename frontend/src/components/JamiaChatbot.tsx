@@ -1311,6 +1311,12 @@ const ROMAN_NAME_TOKENS: Record<string, string[]> = {
   butt: ['بٹ'], tahir: ['طاہر'], raees: ['رئیس'], gulzar: ['گلزار'],
   shahid: ['شاہد'], mujtaba: ['مجتبٰی'], abubakar: ['ابوبکر', 'ابو'], abdulghafoor: ['عبدالغفور'],
   abdul: ['عبد'], ghafoor: ['الغفور'],
+  rafique: ['رفیق'], rafiq: ['رفیق'], yousuf: ['یوسف'], yusuf: ['یوسف'],
+  irfan: ['عرفان'], ilyas: ['الیاس'], asghar: ['اصغر'], baig: ['بیگ'], beg: ['بیگ'],
+  mushtaq: ['مشتاق'], imran: ['عمران'], chaudhry: ['چوہدری'], choudhry: ['چوہدری'],
+  ghaffar: ['الغفار'], habib: ['حبیب'], mansha: ['منشا'], yaseen: ['یٰسین'], yasin: ['یٰسین'],
+  mazhar: ['مظہر'], irshad: ['ارشاد'], shafique: ['شفیق'], shafiq: ['شفیق'],
+  latif: ['لطیف'], rafi: ['رفیع'], anwarul: ['انوار'], haq: ['الحق'],
 };
 
 const SLIP_STOPWORDS = new Set([
@@ -1327,38 +1333,189 @@ const SLIP_STOPWORDS = new Set([
   'کی', 'کے', 'کو', 'سے', 'پر', 'نام', 'طالب', 'علم', 'کلاس', 'جامعہ',
   'شیر', 'ربانی', 'مانانوالہ', 'کب', 'آئے', 'گی', 'جاری', 'وفاق', 'گیزٹ',
   'wala', 'wali', 'walay', 'bhai', 'janab', 'sahib', 'sahab', 'give', 'show', 'tell', 'bataiye', 'batayein', 'walid', 'father', 'والد',
+  'kab', 'kahan', 'kaise', 'kesy', 'kese', 'kitne', 'kitni', 'kitna', 'fee', 'fees', 'print', 'download',
+  'mobile', 'kambal', 'chaddar', 'chadar', 'qayaam', 'qayam', 'muft', 'free', 'imtihan', 'exam', 'exams',
+  'january', 'jan', 'bhool', 'gaya', 'gayi', 'nahi', 'mil', 'raha', 'rahi', 'spelling', 'ghalat', 'galat',
+  'when', 'where', 'how', 'many', 'much', 'students', 'total', 'board', 'wafaq', 'madaris', 'islamiya', 'rizviya',
+  'کب', 'کہاں', 'کیسے', 'کتنے', 'کتنی', 'فیس', 'پرنٹ', 'موبائل', 'کمبل', 'چادر', 'قیام', 'مفت', 'امتحان',
+  'بھول', 'گیا', 'نہیں', 'مل', 'رہا', 'غلط', 'جنوری', 'طلبہ', 'کل', 'بورڈ', 'مدارس', 'اسلامیہ', 'رضویہ',
 ]);
 
-function slipRecordText(c: WafaqCandidate): string {
+
+type SlipLang = 'urdu' | 'roman' | 'english';
+function slipLangOf(raw: string, q: string): SlipLang {
+  if (/[؀-ۿ]/.test(raw)) return 'urdu';
+  const english = ['when', 'where', 'how', 'what', 'please', 'students', 'total', 'forgot', 'lost', 'print', 'bring', 'allowed', 'free', 'stay', 'blanket', 'board', 'name', 'many', 'much', 'fee'];
+  const roman = ['hai', 'hain', 'karna', 'karoon', 'le', 'ja', 'sakte', 'kab', 'kahan', 'kaise', 'kesy', 'mera', 'meri', 'mujhe', 'mujhy', 'chahiye', 'batao', 'bata', 'kitne', 'kitni', 'nahi', 'aayegi', 'ayegi', 'bhool', 'gaya', 'imtihan', 'kambal', 'qayaam', 'muft', 'walid', 'naam'];
+  const tokens = q.split(' ');
+  const e = english.filter((w) => tokens.includes(w)).length;
+  const r = roman.filter((w) => tokens.includes(w)).length;
+  return e > r && e >= 1 ? 'english' : 'roman';
+}
+const BOARD_FULL = 'Wafaq ul Madaris Al Islamiya Al Rizviya';
+const BOARD_FULL_URDU = 'وفاق المدارس الاسلامیہ الرضویہ';
+
+function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
+  if (lang === 'urdu') {
+    const slipLine = c.slipUrl
+      ? `• **رول نمبر سلپ ڈاؤن لوڈ:** ${c.slipUrl}`
+      : '• **رول نمبر سلپ:** ابھی جاری نہیں ہوئی، ان شاء اللہ چند دنوں میں آ رہی ہے (Coming Soon)۔ جاری ہوتے ہی اسی ریکارڈ پر ڈاؤن لوڈ بھی مل جائے گا۔';
+    return (
+      '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپ ریکارڈ**\n' +
+      `• **نام:** ${c.candidateName}\n• **والد کا نام:** ${c.fatherName}\n• **کلاس:** ${c.program}\n` +
+      `• **رول نمبر:** ${c.rollNumber}\n• **سیشن:** ${c.academicSession}\n• **الحاق نمبر:** ${c.affiliationNumber}\n` +
+      `• **بورڈ:** ${BOARD_FULL_URDU}\n` + slipLine + '\n' +
+      `اپنا ریکارڈ خود بھی یہاں تلاش کر سکتے ہیں: ${SLIPS_LINK}\n` +
+      'اگر یہ آپ کا ریکارڈ نہیں ہے تو پورا نام والد کے نام کے ساتھ، یا رول نمبر لکھ دیں۔'
+    );
+  }
+  const en = lang === 'english';
   const slipLine = c.slipUrl
-    ? `• **Roll number slip download:** ${c.slipUrl}`
-    : '• **Roll number slip:** abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hai (Coming Soon). ' +
-      'Jis din jaari hogi, yehi record par download bhi mil jayega.';
+    ? `• **${en ? 'Roll number slip download' : 'Roll number slip download'}:** ${c.slipUrl}`
+    : en
+      ? '• **Roll number slip:** not issued yet, coming soon in shaa Allah. The download will appear on this same record once issued.'
+      : '• **Roll number slip:** abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hai (Coming Soon). Jis din jaari hogi, yehi record par download bhi mil jayega.';
   return (
-    '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip Record**\n' +
-    `• **Naam:** ${c.candidateName}\n` +
-    `• **Walid ka naam:** ${c.fatherName}\n` +
-    `• **Class:** ${c.program}\n` +
-    `• **Roll Number:** ${c.rollNumber}\n` +
-    `• **Session:** ${c.academicSession}\n` +
-    `• **Ilhaaq Number:** ${c.affiliationNumber}\n` +
-    slipLine + '\n' +
-    `Apna record khud bhi yahan search kar sakte hain: ${SLIPS_LINK}\n` +
-    'Agar ye aap ka record nahi hai to pura naam walid ke naam ke saath, ya roll number likh dein.'
+    `**${en ? 'Jamia Sher-e-Rabbani, Mananwala — Roll Number Slip Record' : 'جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip Record'}**\n` +
+    `• **${en ? 'Name' : 'Naam'}:** ${c.candidateName}\n` +
+    `• **${en ? "Father's name" : 'Walid ka naam'}:** ${c.fatherName}\n` +
+    `• **Class:** ${c.program}\n• **Roll Number:** ${c.rollNumber}\n` +
+    `• **Session:** ${c.academicSession}\n• **${en ? 'Affiliation Number' : 'Ilhaaq Number'}:** ${c.affiliationNumber}\n` +
+    `• **Board:** ${BOARD_FULL}\n` + slipLine + '\n' +
+    (en ? `You can also search your record here: ${SLIPS_LINK}\nIf this is not your record, write your full name with your father's name, or your roll number.`
+        : `Apna record khud bhi yahan search kar sakte hain: ${SLIPS_LINK}\nAgar ye aap ka record nahi hai to pura naam walid ke naam ke saath, ya roll number likh dein.`)
   );
 }
 
-function slipInfoText(): string {
+function slipInfoText(lang: SlipLang = 'roman'): string {
   const classes = new Set(wafaqGazette2027.map((c) => c.program)).size;
+  if (lang === 'urdu') return (
+    '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپس**\n' +
+    `${BOARD_FULL_URDU} کے سالانہ امتحان 2027 کے لیے جامعہ شیرِ ربانی کے ${wafaqGazette2027.length} طلبہ کا ریکارڈ (${classes} کلاسیں) ویب سائٹ پر درج ہے۔\n` +
+    'رول نمبر سلپس ابھی جاری نہیں ہوئیں، ان شاء اللہ چند دنوں میں آ رہی ہیں (Coming Soon)۔ کوئی پکی تاریخ ابھی نہیں دی گئی۔\n' +
+    'اپنا ریکارڈ لینے کے لیے پورا نام اردو میں یا رول نمبر لکھ دیں، مثلاً "ابو بکر صدیق" یا "1-6010183"، میں نام، والد کا نام، کلاس اور رول نمبر بتا دوں گا۔\n' +
+    `خود تلاش کرنا ہو تو یہاں کریں: ${SLIPS_LINK}`
+  );
+  if (lang === 'english') return (
+    '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slips**\n' +
+    `Records of ${wafaqGazette2027.length} Jamia Sher-e-Rabbani students (${classes} classes) for the ${BOARD_FULL} annual examination 2027 are on the website.\n` +
+    'Roll number slips are not issued yet, coming soon in shaa Allah. No confirmed date has been given yet.\n' +
+    'Write your full name or roll number, for example "1-6010183", and I will tell you the name, father name, class and roll number.\n' +
+    `Search yourself here: ${SLIPS_LINK}`
+  );
   return (
     '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips**\n' +
-    `Wafaq-ul-Madaris saalana imtihan 2027 ke liye Jamia Sher-e-Rabbani ke ${wafaqGazette2027.length} talba ka record ` +
-    `(${classes} classes) website par darj hai.\n` +
-    'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon).\n' +
-    'Apna record lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", ' +
-    'main naam, walid ka naam, class aur roll number bata dunga.\n' +
+    `${BOARD_FULL} saalana imtihan 2027 ke liye Jamia Sher-e-Rabbani ke ${wafaqGazette2027.length} talba ka record (${classes} classes) website par darj hai.\n` +
+    'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon). Koi pakki date abhi nahi di gayi.\n' +
+    'Apna record lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", main naam, walid ka naam, class aur roll number bata dunga.\n' +
     `Khud search karna ho to yahan karein: ${SLIPS_LINK}`
   );
+}
+
+// Slips se mutalliq har aam sawal ka jawab, usi zubaan mein jis mein sawal hai.
+// Sach yehi hai: slips abhi jaari nahi hui, koi jhooti date nahi.
+function slipFaqText(q: string, lang: SlipLang): string | null {
+  const topics: string[] = [];
+  const add = (key: string, words: string[]) => { if (has(q, words)) topics.push(key); };
+  add('when', ['kab aayegi', 'kab ayegi', 'kab aayengi', 'kab ayengi', 'kab milegi', 'kab milengi', 'kab jaari', 'kab jari', 'when will', 'when are', 'issue kab', 'آئے گی', 'کب آئے', 'کب جاری', 'کب ملے']);
+  add('where', ['kahan se download', 'kahan se milegi', 'download kahan', 'download kaise', 'download kesy', 'where can i download', 'how to download', 'کہاں سے ڈاؤن لوڈ', 'ڈاؤن لوڈ کیسے', 'ڈاؤن لوڈ کہاں']);
+  add('print', ['print', 'پرنٹ']);
+  add('bring', ['saath lana', 'sath lana', 'saath le kar', 'exam din', 'imtihan ke din', 'bring', 'ساتھ لانا', 'ساتھ لے کر', 'امتحان کے دن']);
+  add('notfound', ['nahi mil raha', 'nahi mil rahi', 'naam nahi', 'record nahi', 'not found', 'name is not', 'نہیں مل رہا', 'نام نہیں', 'ریکارڈ نہیں']);
+  add('spelling', ['spelling', 'ghalat naam', 'galat naam', 'naam ghalat', 'correction', 'theek karwana', 'durust', 'غلط نام', 'نام غلط', 'درست']);
+  add('forgot', ['bhool gaya', 'bhool gayi', 'yaad nahi', 'forgot', 'lost my roll', 'بھول گیا', 'یاد نہیں']);
+  add('fee', ['slip ki fee', 'slip fee',  'kitne paise', 'kitnay paisay', 'charges', 'سلپ کی فیس', 'فیس کتنی', 'کتنے پیسے']);
+  add('mobile', ['mobile', 'موبائل']);
+  add('blanket', ['kambal', 'chaddar', 'chadar', 'blanket', 'کمبل', 'چادر']);
+  add('stay', ['qayaam', 'qayam', 'muft qayaam', 'rehaish', 'khana', 'taam', 'stay', 'accommodation', 'قیام', 'رہائش', 'کھانا', 'طعام']);
+  add('examdate', ['imtihan kab', 'exam kab', 'papers kab', 'paper kab', '2 january', 'january se', 'امتحان کب', 'پیپر کب', '2 جنوری', 'جنوری سے']);
+  add('board', ['board ka naam', 'board name', 'wafaq ka pura', 'poora naam', 'pura naam board', 'بورڈ کا نام', 'وفاق کا پورا', 'پورا نام']);
+  add('counts', ['kitne students', 'kitne talba', 'total students', 'kul talba', 'class wise', 'class mein kitne', 'har class', 'how many students', 'کتنے طلبہ', 'کل طلبہ', 'کلاس میں کتنے', 'ہر کلاس']);
+  add('without', ['slip ke baghair', 'baghair slip', 'without slip', 'slip na ho', 'سلپ کے بغیر', 'بغیر سلپ']);
+  add('lost', ['slip gum', 'gum ho gayi', 'kho gayi', 'lost my slip', 'duplicate', 'گم ہو گئی', 'کھو گئی']);
+  if (!topics.length) return null;
+  const anySlip = wafaqGazette2027.some((c) => c.slipUrl);
+  const L = (urdu: string, roman: string, english: string) =>
+    lang === 'urdu' ? urdu : lang === 'english' ? english : roman;
+  const out: string[] = [];
+  for (const t of topics) {
+    if (t === 'when') out.push(anySlip
+      ? L('رول نمبر سلپس جاری ہو چکی ہیں، اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔',
+          'Roll number slips jaari ho chuki hain, apna naam ya roll number likhein to download link de dunga.',
+          'Roll number slips have been issued. Write your name or roll number and I will give the download link.')
+      : L('رول نمبر سلپس ابھی جاری نہیں ہوئیں، ان شاء اللہ چند دنوں میں آ رہی ہیں (Coming Soon)۔ کوئی پکی تاریخ ابھی نہیں دی گئی، جاری ہوتے ہی اسی ویب سائٹ پر ڈاؤن لوڈ ہو سکیں گی۔',
+          'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon). Koi pakki date abhi nahi di gayi, jaari hotay hi isi website par download ho sakengi.',
+          'Roll number slips are not issued yet, coming soon in shaa Allah. No confirmed date has been given yet; once issued they will be downloadable from this website.'));
+    if (t === 'where') out.push(L(
+      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — نام اردو میں لکھ کر یا رول نمبر لکھ کر تلاش کریں۔ ابھی سلپس جاری نہیں ہوئیں، اس لیے ابھی صرف ریکارڈ نظر آئے گا، ڈاؤن لوڈ جاری ہونے پر آئے گا۔`,
+      `Slip yahan se milegi: ${SLIPS_LINK} — naam Urdu mein likh kar ya roll number likh kar search karein. Abhi slips jaari nahi hui, is liye abhi sirf record nazar aayega, download jaari honay par aayega.`,
+      `Get your slip here: ${SLIPS_LINK} — search by writing your name in Urdu or your roll number. Slips are not issued yet, so only the record shows now; the download will appear once issued.`));
+    if (t === 'print') out.push(L(
+      'سلپ جاری ہونے پر ڈاؤن لوڈ کر کے پرنٹ نکال لیں اور امتحان کے دن ساتھ لے کر آئیں۔',
+      'Slip jaari honay par download kar ke print nikal lein aur imtihan ke din saath le kar aayein.',
+      'Once issued, download the slip, print it, and bring it on the examination day.'));
+    if (t === 'bring') out.push(L(
+      'جی ہاں، رول نمبر سلپ پرنٹ کر کے امتحان کے دن اپنے ساتھ لے کر آئیں۔',
+      'Ji haan, roll number slip print kar ke imtihan ke din apne saath le kar aayein.',
+      'Yes, print your roll number slip and bring it with you on the examination day.'));
+    if (t === 'notfound') out.push(L(
+      'اگر نام نہیں مل رہا تو نام اردو میں پورا لکھیں، والد کے نام کے ساتھ لکھیں، یا رول نمبر لکھ دیں۔ پھر بھی نہ ملے تو جامعہ سے رابطہ کریں، ہو سکتا ہے نام کی لکھائی مختلف ہو۔ ' + CONTACT_LINE,
+      'Agar naam nahi mil raha to naam Urdu mein pura likhein, walid ke naam ke saath likhein, ya roll number likh dein. Phir bhi na mile to Jamia se rabta karein, ho sakta hai naam ki likhai mukhtalif ho. ' + CONTACT_LINE,
+      'If your name is not found, write your full name in Urdu, add your father name, or write your roll number. If still not found, contact Jamia; the spelling may differ. ' + CONTACT_LINE));
+    if (t === 'spelling') out.push(L(
+      'نام کی غلطی یا لکھائی کی درستی کے لیے جامعہ شیرِ ربانی سے رابطہ کریں، میں ریکارڈ خود تبدیل نہیں کر سکتا۔ ' + CONTACT_LINE,
+      'Naam ki ghalti ya spelling ki durusti ke liye Jamia Sher-e-Rabbani se rabta karein, main record khud tabdeel nahi kar sakta. ' + CONTACT_LINE,
+      'For a name correction, please contact Jamia Sher-e-Rabbani; I cannot change the record myself. ' + CONTACT_LINE));
+    if (t === 'forgot') out.push(L(
+      'کوئی بات نہیں، اپنا پورا نام اردو میں لکھ دیں، والد کا نام بھی لکھ دیں تو میں آپ کا رول نمبر بتا دوں گا۔',
+      'Koi baat nahi, apna pura naam Urdu mein likh dein, walid ka naam bhi likh dein to main aap ka roll number bata dunga.',
+      'No problem, write your full name in Urdu with your father name and I will tell you your roll number.'));
+    if (t === 'fee') out.push(L(
+      'رول نمبر سلپ کی کوئی فیس نہیں ہے۔',
+      'Roll number slip ki koi fee nahi hai.',
+      'There is no fee for the roll number slip.'));
+    if (t === 'mobile') out.push(L(
+      'امتحانی مرکز میں موبائل کی اجازت بالکل بھی نہیں ہے، موبائل ساتھ نہ لائیں۔',
+      'Imtihani markaz mein mobile ki ijazat bilkul bhi nahi hai, mobile saath na layein.',
+      'Mobile phones are not allowed at all in the examination centre. Do not bring a mobile.'));
+    if (t === 'blanket') out.push(L(
+      'سردی زیادہ ہے، اس لیے تمام طلبہ اپنا کمبل اور چادر ساتھ لے کر آئیں۔',
+      'Sardi zyada hai, is liye tamam talba apna kambal aur chaddar saath le kar aayein.',
+      'It is very cold, so all students should bring their own blanket and chadar.'));
+    if (t === 'stay') out.push(L(
+      'امتحان کے لیے دور دراز علاقوں سے آنے والے طلبہ کا قیام جامعہ میں مکمل طور پر مفت ہے۔ طعام کے لیے واجبات ادا کرنے ہوں گے، ان کی رقم کے لیے جامعہ سے رابطہ کریں۔ ' + CONTACT_LINE,
+      'Imtihan ke liye door daraz ilaqon se aane wale talba ka qayaam Jamia mein mukammal tor par muft hai. Taam ke liye wajibaat ada karne honge, un ki raqam ke liye Jamia se rabta karein. ' + CONTACT_LINE,
+      'Stay at Jamia is completely free for students coming from far areas for the examination. Food dues have to be paid; contact Jamia for the amount. ' + CONTACT_LINE));
+    if (t === 'examdate') out.push(L(
+      'جامعہ شیرِ ربانی، مانانوالہ میں 2 جنوری سے امتحانات شروع ہو رہے ہیں۔',
+      'Jamia Sher-e-Rabbani, Mananwala mein 2 January se imtihanat shuru ho rahe hain.',
+      'Examinations at Jamia Sher-e-Rabbani, Mananwala start from 2 January.'));
+    if (t === 'board') out.push(L(
+      `بورڈ کا پورا نام ${BOARD_FULL_URDU} ہے۔`,
+      `Board ka poora naam ${BOARD_FULL} hai.`,
+      `The board full name is ${BOARD_FULL}.`));
+    if (t === 'counts') {
+      const byClass = new Map<string, number>();
+      for (const c of wafaqGazette2027) byClass.set(c.program, (byClass.get(c.program) || 0) + 1);
+      const lines = [...byClass.entries()].map(([k, v]) => `• ${k}: ${v}`);
+      out.push(L(
+        `کل ${wafaqGazette2027.length} طلبہ ہیں، ${byClass.size} کلاسوں میں:\n` + lines.join('\n'),
+        `Kul ${wafaqGazette2027.length} talba hain, ${byClass.size} classes mein:\n` + lines.join('\n'),
+        `There are ${wafaqGazette2027.length} students in ${byClass.size} classes:\n` + lines.join('\n')));
+    }
+    if (t === 'without') out.push(L(
+      'سلپ کے بغیر امتحان کے بارے میں میں اندازہ نہیں لگا سکتا، جامعہ سے رابطہ کر کے تصدیق کر لیں۔ ' + CONTACT_LINE,
+      'Slip ke baghair imtihan ke baray mein main andaza nahi laga sakta, Jamia se rabta kar ke tasdeeq kar lein. ' + CONTACT_LINE,
+      'I cannot guess about sitting the exam without a slip; please confirm with Jamia. ' + CONTACT_LINE));
+    if (t === 'lost') out.push(L(
+      'سلپ گم ہو جائے تو جاری ہونے پر اسی ویب سائٹ سے دوبارہ ڈاؤن لوڈ کر کے پرنٹ نکال سکتے ہیں: ' + SLIPS_LINK,
+      'Slip gum ho jaye to jaari honay par isi website se dobara download kar ke print nikal sakte hain: ' + SLIPS_LINK,
+      'If you lose your slip, once issued you can download and print it again from this website: ' + SLIPS_LINK));
+  }
+  const head = L('**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپس**',
+    '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips**',
+    '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slips**');
+  return head + '\n' + out.join('\n');
 }
 
 // Naam ke tokens: Urdu seedha, Roman mapping se. Jo token pehchana na jaye
@@ -1405,9 +1562,15 @@ function findSlipCandidates(q: string): WafaqCandidate[] {
 }
 
 function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: string[] } | null {
+  const lang = slipLangOf(raw, q);
   const slipWords = ['roll number slip', 'roll slip', 'roll number', 'roll no', 'slip', 'slips',
-    'gazette', 'mera record', 'apna record', 'my record', 'رول نمبر', 'سلپ', 'گیزٹ', 'میرا ریکارڈ'];
-  const wantsSlip = has(q, slipWords);
+    'gazette', 'mera record', 'apna record', 'my record', 'رول نمبر', 'سلپ', 'گیزٹ', 'میرا ریکارڈ',
+    'rol number', 'roll nmbr', 'rol nmbr', 'sleap', 'slipps', 'gazat', 'gazzette', 'رول سلپ'];
+  const examWords = ['imtihan', 'exam', 'papers', 'kambal', 'chaddar', 'qayaam', 'امتحان', 'کمبل', 'چادر', 'قیام'];
+  const faq = slipFaqText(q, lang);
+  const inSlipTopic = ctx.topic === 'roll-number-slip';
+  const fatherSearch = has(q, ['walid', 'father', 'والد']) && slipNameTokens(q).known;
+  const wantsSlip = has(q, slipWords) || fatherSearch || (faq !== null && (has(q, examWords) || inSlipTopic));
   const rollLike = /\d[\d\s-]{5,}\d/.test(q) && q.replace(/[^0-9]/g, '').length >= 7;
 
   // Pichli list se intikhab: user ne number, walid ka naam ya class bata di.
@@ -1418,7 +1581,7 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
     const numMatch = q.match(/^\s*(\d{1,2})\s*$/);
     if (numMatch) {
       const pick = choices[parseInt(numMatch[1], 10) - 1];
-      if (pick) { ctx.slipChoices = undefined; return { text: slipRecordText(pick), chips: SLIP_CHIPS }; }
+      if (pick) { ctx.slipChoices = undefined; return { text: slipRecordText(pick, lang), chips: SLIP_CHIPS }; }
     }
     const { urdu, known } = slipNameTokens(q);
     if (known) {
@@ -1429,7 +1592,7 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
       });
       if (narrowed.length === 1) {
         ctx.slipChoices = undefined;
-        return { text: slipRecordText(narrowed[0]), chips: SLIP_CHIPS };
+        return { text: slipRecordText(narrowed[0], lang), chips: SLIP_CHIPS };
       }
     }
     // Intikhab samajh na aaye to purani list bhool kar aam jawab par jao.
@@ -1443,15 +1606,20 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
     if (known && urdu.length >= 2) {
       const exact = wafaqGazette2027.filter(
         (c) => normUrdu(c.candidateName) === urdu.join(' '));
-      if (exact.length === 1) return { text: slipRecordText(exact[0]), chips: SLIP_CHIPS };
+      if (exact.length === 1) return { text: slipRecordText(exact[0], lang), chips: SLIP_CHIPS };
     }
     return null;
   }
 
-  const found = findSlipCandidates(q);
+  let found = findSlipCandidates(q);
+  if (fatherSearch) {
+    const { urdu } = slipNameTokens(q);
+    const byFather = wafaqGazette2027.filter((c) => urdu.every((t) => normUrdu(c.fatherName).includes(t)));
+    if (byFather.length) found = byFather;
+  }
   if (found.length === 1) {
     ctx.slipChoices = undefined;
-    return { text: slipRecordText(found[0]), chips: SLIP_CHIPS };
+    return { text: slipRecordText(found[0], lang) + (faq ? '\n\n' + faq : ''), chips: SLIP_CHIPS };
   }
   if (found.length > 1) {
     const shown = found.slice(0, 10);
@@ -1468,26 +1636,30 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
           ? `\nMazeed ${found.length - shown.length} records bhi hain, pura naam ya roll number likhne se exact record mil jayega.`
           : '') +
         '\nRoll number slips abhi jaari nahi hui, kuch dinon mein aa rahi hain (Coming Soon).\n' +
-        `Khud search: ${SLIPS_LINK}`,
+        `Khud search: ${SLIPS_LINK}` + (faq ? '\n\n' + faq : ''),
       chips: SLIP_CHIPS,
     };
   }
 
   // Naam ya roll number diya tha lekin record nahi mila: saaf kaho.
   const { known, unknown } = slipNameTokens(q);
+  if (faq && !known && !rollLike) return { text: faq, chips: SLIP_CHIPS };
   if (known || unknown || rollLike) {
-    return {
-      text:
-        '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip**\n' +
-        'Maazrat, is naam ya roll number se Jamia Sher-e-Rabbani ke Wafaq Gazette 2027 record mein koi record nahi mila. ' +
-        'Naam ki spelling check kar ke pura naam likhein, ya apna roll number likh dein, maslan "1-6010183".\n' +
-        `Khud search yahan bhi kar sakte hain: ${SLIPS_LINK}\n` + CONTACT_LINE,
-      chips: SLIP_CHIPS,
-    };
+    const nf = lang === 'urdu'
+      ? '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپ**\nمعذرت، اس نام یا رول نمبر سے جامعہ شیرِ ربانی کے ریکارڈ میں کوئی ریکارڈ نہیں ملا۔ نام اردو میں پورا لکھیں، والد کے نام کے ساتھ لکھیں، یا رول نمبر لکھ دیں، مثلاً "1-6010183"۔\n' +
+        `خود تلاش یہاں بھی کر سکتے ہیں: ${SLIPS_LINK}\n` + CONTACT_LINE
+      : lang === 'english'
+      ? '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slip**\nSorry, no record was found with this name or roll number. Write your full name in Urdu, add your father name, or write your roll number, for example "1-6010183".\n' +
+        `Search yourself here: ${SLIPS_LINK}\n` + CONTACT_LINE
+      : '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip**\n' +
+        'Maazrat, is naam ya roll number se Jamia Sher-e-Rabbani ke record mein koi record nahi mila. ' +
+        'Naam Urdu mein pura likhein, walid ke naam ke saath likhein, ya roll number likh dein, maslan "1-6010183".\n' +
+        `Khud search yahan bhi kar sakte hain: ${SLIPS_LINK}\n` + CONTACT_LINE;
+    return { text: nf + (faq ? '\n\n' + faq : ''), chips: SLIP_CHIPS };
   }
 
   // Sirf slip ki maloomat poochi, naam nahi diya.
-  return { text: slipInfoText(), chips: SLIP_CHIPS };
+  return { text: faq || slipInfoText(lang), chips: SLIP_CHIPS };
 }
 
 function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
@@ -1836,7 +2008,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   if (wantsResult) {
     push('result', posOf(q, ['result', 'roll']),
       '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai. ' +
-      'Jamia Sher-e-Rabbani ke Wafaq Gazette 2027 ka apna record naam ya roll number se yahan search karein: ' + SLIPS_LINK + ' ' +
+      'Jamia Sher-e-Rabbani ke Wafaq ul Madaris Al Islamiya Al Rizviya Gazette 2027 ka apna record naam ya roll number se yahan search karein: ' + SLIPS_LINK + ' ' +
       'Roll number slips abhi jaari nahi hui, kuch dinon mein aa rahi hain (Coming Soon). Mujhe apna naam ya roll number likh dein to main yahin record bata deta hoon.');
   }
   if (wantsNews) {
