@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import OptimizedImage from '@/components/OptimizedImage';
 import { jamiaNotices } from '@/data/jamiaNotices';
+import NoticeImage from '@/components/NoticeImage';
 
 interface NewsItem {
   id: number;
@@ -234,7 +235,7 @@ export default function News() {
               {jamiaNotices.map((notice) => (
                 <article key={notice.id} className="flex flex-col overflow-hidden rounded-3xl border-2 border-emerald-200 bg-white shadow-sm hover:shadow-xl transition-shadow">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={notice.image} alt={notice.title} className="aspect-square w-full object-contain bg-emerald-50" loading="lazy" />
+                  <NoticeImage id={notice.id} alt={notice.title} className="aspect-square w-full bg-emerald-50" />
                   <div className="flex flex-1 flex-col p-6">
                     <span className="mb-4 w-fit rounded-md bg-emerald-700 px-3 py-1 text-xs font-bold text-white">اہم اعلان</span>
                     <h3 className="mb-4 text-xl font-black text-slate-900 leading-[2.2]">{notice.title}</h3>
