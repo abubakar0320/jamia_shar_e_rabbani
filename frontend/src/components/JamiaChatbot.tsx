@@ -1338,6 +1338,9 @@ const SLIP_STOPWORDS = new Set([
   'january', 'jan', 'bhool', 'gaya', 'gayi', 'nahi', 'mil', 'raha', 'rahi', 'spelling', 'ghalat', 'galat',
   'when', 'where', 'how', 'many', 'much', 'students', 'total', 'board', 'wafaq', 'madaris', 'islamiya', 'rizviya',
   'کب', 'کہاں', 'کیسے', 'کتنے', 'کتنی', 'فیس', 'پرنٹ', 'موبائل', 'کمبل', 'چادر', 'قیام', 'مفت', 'امتحان',
+  'rol', 'nmbr', 'sleap', 'slipps', 'gazat', 'gazzette', 'mein', 'le', 'ja', 'sakta', 'sakti', 'sakte',
+  'hun', 'hoon', 'hoga', 'hogi', 'karna', 'karoon', 'karun', 'milegi', 'milengi', 'aayega',
+  'ڈاؤن', 'لوڈ', 'ہوگی', 'ہوگا', 'ملے', 'گی', 'سکتا', 'سکتی', 'میں', 'لے', 'جا', 'ہوں', 'کروں', 'کرنا',
   'بھول', 'گیا', 'نہیں', 'مل', 'رہا', 'غلط', 'جنوری', 'طلبہ', 'کل', 'بورڈ', 'مدارس', 'اسلامیہ', 'رضویہ',
 ]);
 
@@ -1566,7 +1569,7 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
   const slipWords = ['roll number slip', 'roll slip', 'roll number', 'roll no', 'slip', 'slips',
     'gazette', 'mera record', 'apna record', 'my record', 'رول نمبر', 'سلپ', 'گیزٹ', 'میرا ریکارڈ',
     'rol number', 'roll nmbr', 'rol nmbr', 'sleap', 'slipps', 'gazat', 'gazzette', 'رول سلپ'];
-  const examWords = ['imtihan', 'exam', 'papers', 'kambal', 'chaddar', 'qayaam', 'امتحان', 'کمبل', 'چادر', 'قیام'];
+  const examWords = ['imtihan', 'exam', 'papers', 'kambal', 'chaddar', 'qayaam', 'mobile', 'امتحان', 'کمبل', 'چادر', 'قیام', 'موبائل'];
   const faq = slipFaqText(q, lang);
   const inSlipTopic = ctx.topic === 'roll-number-slip';
   const fatherSearch = has(q, ['walid', 'father', 'والد']) && slipNameTokens(q).known;
@@ -1642,8 +1645,17 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
   }
 
   // Naam ya roll number diya tha lekin record nahi mila: saaf kaho.
-  const { known, unknown } = slipNameTokens(q);
-  if (faq && !known && !rollLike) return { text: faq, chips: SLIP_CHIPS };
+  // Lekin aam slips sawal (kab, kahan se download, mobile) pehle hai:
+  // agar sawal ke lafz kisi record ke naam mein hain hi nahi to ye naam
+  // search nahi hai, sirf FAQ jawab do, no-record wala jawab nahi.
+  const { urdu: nameUrdu, known, unknown } = slipNameTokens(q);
+  const nameInRecords = nameUrdu.some((t) =>
+    wafaqGazette2027.some((c) =>
+      normUrdu(`${c.candidateName} ${c.fatherName}`).split(' ').includes(t)));
+  const explicitName = has(q, ['mera naam', 'my name', 'میرا نام']);
+  if (faq && !rollLike && !fatherSearch && !explicitName && !nameInRecords) {
+    return { text: faq, chips: SLIP_CHIPS };
+  }
   if (known || unknown || rollLike) {
     const nf = lang === 'urdu'
       ? '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپ**\nمعذرت، اس نام یا رول نمبر سے جامعہ شیرِ ربانی کے ریکارڈ میں کوئی ریکارڈ نہیں ملا۔ نام اردو میں پورا لکھیں، والد کے نام کے ساتھ لکھیں، یا رول نمبر لکھ دیں، مثلاً "1-6010183"۔\n' +
