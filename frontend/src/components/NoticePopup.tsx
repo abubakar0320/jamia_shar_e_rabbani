@@ -7,14 +7,14 @@ import { jamiaNotices } from "@/data/jamiaNotices";
 
 export default function NoticePopup() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // Open from the very first render so the popup shows immediately
+  // with the first paint, with no timer delay.
+  const [open, setOpen] = useState(true);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (pathname?.startsWith("/admin")) return;
-    if (sessionStorage.getItem("jamia-notice-popup-seen-v2")) return;
-    const t = setTimeout(() => setOpen(true), 700);
-    return () => clearTimeout(t);
+    if (pathname?.startsWith("/admin")) setOpen(false);
+    else if (sessionStorage.getItem("jamia-notice-popup-seen-v2")) setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -64,10 +64,16 @@ export default function NoticePopup() {
           <X className="h-7 w-7" strokeWidth={3} />
         </button>
 
+        {/* Preload every notice picture so switching is instant */}
+        {jamiaNotices.map((n) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={n.id} src={n.image} alt="" aria-hidden="true" className="hidden" />
+        ))}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={notice.image}
           alt={notice.title}
+          fetchPriority="high"
           className="max-h-[78dvh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ring-2 ring-amber-300"
         />
 
