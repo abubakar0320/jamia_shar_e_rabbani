@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { jamiaNotices } from "@/data/jamiaNotices";
+import { cachedNoticeImage, loadNoticeImage } from "@/data/jamiaNoticeImages";
 
 export default function NoticePopup() {
   const pathname = usePathname();
@@ -11,6 +12,7 @@ export default function NoticePopup() {
   // with the first paint, with no timer delay.
   const [open, setOpen] = useState(true);
   const [index, setIndex] = useState(0);
+  const [imageSrc, setImageSrc] = useState(() => cachedNoticeImage(jamiaNotices[0].id));
 
   useEffect(() => {
     if (pathname?.startsWith("/admin")) setOpen(false);
@@ -29,6 +31,29 @@ export default function NoticePopup() {
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+    };
+  }, [open, index]);
+
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    const current = jamiaNotices[index];
+    const cached = cachedNoticeImage(current.id);
+    if (cached) setImageSrc(cached);
+    else loadNoticeImage(current.id).then((src) => { if (!cancelled) setImageSrc(src); }).catch(() => {});
+    const nextNotice = jamiaNotices[index + 1];
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+    if (nextNotice && !cachedNoticeImage(nextNotice.id)) {
+      const preload = () => { loadNoticeImage(nextNotice.id).catch(() => {}); };
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(preload, { timeout: 2000 });
+      else timerId = window.setTimeout(preload, 800);
+    }
+    return () => {
+      cancelled = true;
+      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
     };
   }, [open, index]);
 
@@ -64,14 +89,9 @@ export default function NoticePopup() {
           <X className="h-7 w-7" strokeWidth={3} />
         </button>
 
-        {/* Preload every notice picture so switching is instant */}
-        {jamiaNotices.map((n) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={n.id} src={n.image} alt="" aria-hidden="true" className="hidden" />
-        ))}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={notice.image}
+          src={imageSrc}
           alt={notice.title}
           fetchPriority="high"
           className="max-h-[78dvh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ring-2 ring-amber-300"
