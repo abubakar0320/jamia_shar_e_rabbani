@@ -1,4 +1,4 @@
-import { rollSlipNotice, examsKambalNotice, examsMobileNotice } from "./jamiaNoticeImages";
+import { rollSlipNotice, examsKambalNotice, examsMobileNotice, examsStayNotice } from "./jamiaNoticeImages";
 
 export const jamiaNotices = [
   {
@@ -18,5 +18,11 @@ export const jamiaNotices = [
     image: examsMobileNotice,
     title: "ضروری ہدایت: امتحانی مرکز میں موبائل کی اجازت بالکل بھی نہیں ہے",
     desc: "جامعہ شیرِ ربانی، مانانوالہ، ضلع شیخوپورہ میں 2 جنوری سے امتحانات شروع ہو رہے ہیں۔ ضروری ہدایت یہ ہے کہ امتحانی مرکز میں موبائل کی اجازت بالکل بھی نہیں ہے، اس لیے تمام طلبہ موبائل ساتھ لانے سے گریز کریں۔ رابطہ نمبر: 03144081516",
+  },
+  {
+    id: "exams-stay",
+    image: examsStayNotice,
+    title: "اہم اطلاع برائے طلبہ: دور دراز سے آنے والے طلبہ کا قیام مکمل طور پر مفت ہے",
+    desc: "امتحان کے لیے جو طلبہ دور دراز علاقوں سے آئے ہیں، ان کا قیام جامعہ شیرِ ربانی، مانانوالہ، ضلع شیخوپورہ میں مکمل طور پر مفت ہے۔ طلبہ کو طعام کے لیے واجبات ادا کرنے ہوں گے۔ رابطہ نمبر: 03144081516",
   },
 ];
