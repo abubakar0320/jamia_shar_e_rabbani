@@ -45,7 +45,7 @@ export default function RollNumberSlipsPage() {
   const [nameSearched, setNameSearched] = useState(false);
   /* The slip PDF is only loaded after a search, for the shown student. */
   const [shown, setShown] = useState<Candidate | null>(null);
-  const [previewLoaded, setPreviewLoaded] = useState(false);
+  const [previewLoaded, setPreviewLoaded] = useState(false); const [previewError, setPreviewError] = useState(false);
 
   const readyCount = useMemo(
     () => wafaqGazette2027.filter((c) => c.slipUrl).length,
@@ -81,7 +81,7 @@ export default function RollNumberSlipsPage() {
 
   const showCandidate = (candidate: Candidate) => {
     setShown(candidate);
-    setPreviewLoaded(false);
+    setPreviewLoaded(false); setPreviewError(false);
     window.setTimeout(() => setPreviewLoaded(true), 10000);
     window.setTimeout(() => {
       document
@@ -471,13 +471,13 @@ export default function RollNumberSlipsPage() {
                       </p>
                     </div>
                   )}
-                  <iframe
+                  {/* eslint-disable-next-line @next/next/no-img-element */} <img
                     key={shown.rollNumber}
-                    src={`${shownSlipPath}#toolbar=1&navpanes=0&view=FitH`}
-                    title={`${shown.candidateName} — رول نمبر سلپ`}
+                    src={`/slips-2027/preview/${shown.rollNumber}.jpg`}
+                    alt={`${shown.candidateName} — رول نمبر سلپ`}
                     loading="lazy"
-                    onLoad={() => setPreviewLoaded(true)}
-                    className="h-[70vh] min-h-[480px] w-full"
+                    onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)}
+                    className={previewError ? 'hidden' : 'w-full'}
                   />
                 </div>
               </div>
