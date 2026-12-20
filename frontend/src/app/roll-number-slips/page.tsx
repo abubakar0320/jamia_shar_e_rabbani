@@ -85,9 +85,7 @@ export default function RollNumberSlipsPage() {
             </h2>
 
             <p className="mt-6 mx-auto max-w-xl text-slate-700 text-base sm:text-lg leading-[2.2]" style={nastaliq} dir="rtl">
-              جامعہ شیرِ ربانی کے طلبہ اپنا نام یا رول نمبر لکھ کر اپنی رول نمبر سلپ ڈاؤن لوڈ کریں۔ عالیہ، عامہ اور
-              عالمیہ اول و دوم کی سلپس جاری ہو گئی ہیں۔ باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں،
-              جاری ہوتے ہی یہیں شامل کر دی جائیں گی، ان شاء اللہ۔
+              جامعہ شیرِ ربانی کے طلبہ و طالبات اپنا نام یا رول نمبر لکھ کر اپنی رول نمبر سلپ اوپر دیکھیں اور ڈاؤن لوڈ کریں۔ 148 سلپس جاری ہو گئی ہیں۔ باقی 73 طلبہ کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں، جاری ہوتے ہی یہیں شامل کر دی جائیں گی، ان شاء اللہ۔
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 text-sm font-bold">
@@ -98,7 +96,7 @@ export default function RollNumberSlipsPage() {
                 <GraduationCap className="w-4 h-4 text-[#b8912a]" /> {wafaqClasses2027.length} کلاسیں
               </span>
               <span className="inline-flex items-center gap-2 bg-[#14532d] text-amber-100 rounded-full px-4 py-2">
-                <Download className="w-4 h-4" /> 68 سلپس ڈاؤن لوڈ کے لیے تیار
+                <Download className="w-4 h-4" /> 148 سلپس ڈاؤن لوڈ کے لیے تیار
               </span>
             </div>
           </div>
@@ -232,6 +230,12 @@ export default function RollNumberSlipsPage() {
                           </p>
                         </div>
                       </div>
+
+                      {candidate.slipUrl && (
+                        <div className="mt-6 overflow-hidden rounded-xl border-2 border-[#c9a227]/70 bg-slate-100">
+                          <iframe src={`${candidate.slipUrl}#toolbar=0&navpanes=0&view=FitH`} title={`Roll number slip ${candidate.rollNumber}`} className="h-[520px] w-full sm:h-[720px]" loading="lazy" />
+                        </div>
+                      )}
 
                       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                         {candidate.slipUrl ? (
