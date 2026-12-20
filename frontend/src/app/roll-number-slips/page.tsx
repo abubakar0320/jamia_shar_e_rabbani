@@ -85,8 +85,9 @@ export default function RollNumberSlipsPage() {
             </h2>
 
             <p className="mt-6 mx-auto max-w-xl text-slate-700 text-base sm:text-lg leading-[2.2]" style={nastaliq} dir="rtl">
-              جامعہ شیرِ ربانی کے طلبہ اپنا نام یا رول نمبر لکھ کر اپنا ریکارڈ تلاش کریں۔ رول نمبر سلپس ابھی جاری نہیں
-              ہوئیں، چند دنوں میں یہیں سے ڈاؤن لوڈ ہو سکیں گی، ان شاء اللہ۔
+              جامعہ شیرِ ربانی کے طلبہ اپنا نام یا رول نمبر لکھ کر اپنی رول نمبر سلپ ڈاؤن لوڈ کریں۔ عالیہ، عامہ اور
+              عالمیہ اول و دوم کی سلپس جاری ہو گئی ہیں۔ باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں،
+              جاری ہوتے ہی یہیں شامل کر دی جائیں گی، ان شاء اللہ۔
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 text-sm font-bold">
@@ -97,7 +98,7 @@ export default function RollNumberSlipsPage() {
                 <GraduationCap className="w-4 h-4 text-[#b8912a]" /> {wafaqClasses2027.length} کلاسیں
               </span>
               <span className="inline-flex items-center gap-2 bg-[#14532d] text-amber-100 rounded-full px-4 py-2">
-                <Clock className="w-4 h-4" /> سلپ: Coming Soon
+                <Download className="w-4 h-4" /> 68 سلپس ڈاؤن لوڈ کے لیے تیار
               </span>
             </div>
           </div>
@@ -248,7 +249,7 @@ export default function RollNumberSlipsPage() {
                             style={nastaliq}
                           >
                             <Clock className="w-4 h-4" />
-                            رول نمبر سلپ چند دنوں میں آ رہی ہے، Coming Soon
+                            اس کلاس کی سلپ ابھی وفاق پورٹل پر روکی ہوئی ہے
                           </span>
                         )}
 
