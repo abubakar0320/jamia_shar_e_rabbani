@@ -14,7 +14,7 @@ const withPWA = withPWAInit({
     "!drfarooqali/**/*",
     "!dr-farooq-articles/**/*",
     "!ChatGPT.png",
-    "!ahmad.png",
+    "!ahmad.png", "!slips-2027/**/*",
   ],
   workboxOptions: {
     disableDevLogs: true,
@@ -28,7 +28,7 @@ const cspPolicy = [
   "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://api.dicebear.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://www.google.com https://www.gstatic.com https://tpc.googlesyndication.com",
   "font-src 'self' data:",
   "connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://www.google.com https://res.cloudinary.com",
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com",
+  "frame-src 'self' https://jamiashererabbani.com https://www.jamiashererabbani.com https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com",
   "object-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -106,7 +106,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/:file(ahmad\\.webp|logo\\.jpeg|hadith\\.jpg|takhasus\\.jpeg|arabic-language\\.jpg|tajweed-o-qirat\\.jpg|contact_hero\\.jpg)',
+        source: '/slips-2027/:path*.pdf', headers: [ { key: 'Content-Type', value: 'application/pdf' }, { key: 'Content-Disposition', value: 'inline' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }, { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }, ], }, { source: '/:file(ahmad\\.webp|logo\\.jpeg|hadith\\.jpg|takhasus\\.jpeg|arabic-language\\.jpg|tajweed-o-qirat\\.jpg|contact_hero\\.jpg)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
         ],
