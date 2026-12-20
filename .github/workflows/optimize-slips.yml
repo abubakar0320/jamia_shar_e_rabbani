@@ -1,1 +1,82 @@
-{"name": "Optimize roll number slips", "on": {"pull_request": {"paths": ["frontend/public/slips-2027/**", "frontend/src/app/roll-number-slips/page.tsx", "frontend/next.config.ts", ".github/workflows/optimize-slips.yml"]}, "workflow_dispatch": {}}, "permissions": {"contents": "write"}, "concurrency": {"group": "optimize-slips-${{ github.head_ref || github.ref }}", "cancel-in-progress": false}, "jobs": {"optimize": {"name": "Compress slip PDFs", "if": "github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository", "runs-on": "ubuntu-latest", "steps": [{"uses": "actions/checkout@v4", "with": {"ref": "${{ github.head_ref || github.ref_name }}", "fetch-depth": 0}}, {"name": "Install Ghostscript and Prettier", "run": "sudo apt-get update -qq && sudo apt-get install -y -qq ghostscript poppler-utils && npm install --no-save --prefix /tmp/prettier prettier@3"}, {"name": "Format slips page and config", "run": "/tmp/prettier/node_modules/.bin/prettier --single-quote --trailing-comma all --write frontend/src/app/roll-number-slips/page.tsx frontend/next.config.ts"}, {"name": "Compress and linearize slip PDFs", "run": "before=$(du -sb frontend/public/slips-2027 | cut -f1); changed=0; for f in frontend/public/slips-2027/*.pdf; do out=\"$f.optimised.pdf\"; if gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dNOPAUSE -dQUIET -dBATCH -dDetectDuplicateImages=true -dCompressFonts=true -dSubsetFonts=true -dDownsampleColorImages=true -dColorImageResolution=200 -dColorImageFilter=/DCTEncode -dJPEGQ=80 -dDownsampleGrayImages=true -dGrayImageResolution=200 -dGrayImageFilter=/DCTEncode -dDownsampleMonoImages=true -dMonoImageResolution=400 -dFastWebView=true -sOutputFile=\"$out\" \"$f\"; then old=$(stat -c%s \"$f\"); new=$(stat -c%s \"$out\"); if [ \"$new\" -lt $((old * 95 / 100)) ] && [ \"$new\" -gt 10000 ]; then mv \"$out\" \"$f\"; changed=$((changed + 1)); else rm -f \"$out\"; fi; else rm -f \"$out\"; echo \"Ghostscript failed for $f, keeping original\"; fi; done; after=$(du -sb frontend/public/slips-2027 | cut -f1); mkdir -p frontend/public/slips-2027/preview; for f in frontend/public/slips-2027/*.pdf; do base=$(basename \"$f\" .pdf); pdftoppm -jpeg -jpegopt quality=72 -r 140 -f 1 -l 1 -singlefile \"$f\" \"frontend/public/slips-2027/preview/$base\" || echo \"Preview failed for $f\"; done; echo \"Optimised $changed PDFs: $before bytes -> $after bytes\"; echo \"### Slip PDF optimisation\" >> \"$GITHUB_STEP_SUMMARY\"; echo \"Optimised $changed PDFs: $before bytes -> $after bytes.\" >> \"$GITHUB_STEP_SUMMARY\""}, {"name": "Commit optimised files", "run": "git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; git add frontend/public/slips-2027 frontend/src/app/roll-number-slips/page.tsx frontend/next.config.ts; if git diff --cached --quiet; then echo 'Nothing to optimise'; else git commit -m 'perf(slips): compress slip PDFs and format slips page [skip ci]'; git push; fi"}]}}}
+name: Optimize roll number slips
+
+on:
+  pull_request:
+    paths:
+      - "frontend/public/slips-2027/**"
+      - "frontend/src/app/roll-number-slips/page.tsx"
+      - "frontend/next.config.ts"
+      - ".github/workflows/optimize-slips.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Strip blank first page from slip PDFs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils qpdf imagemagick
+          female=$(ls frontend/public/slips-2027/2-*.pdf | wc -l)
+          echo "Female slip PDFs: $female"
+          test "$female" -eq 80
+          stripped=0
+          for f in frontend/public/slips-2027/*.pdf; do
+            pages=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
+            if [ "$pages" -gt 1 ]; then
+              rm -f /tmp/page1.jpg
+              pdftoppm -jpeg -jpegopt quality=80 -r 40 -f 1 -l 1 -singlefile "$f" /tmp/page1
+              mean=$(convert /tmp/page1.jpg -colorspace Gray -format "%[fx:mean]" info:)
+              echo "$f pages=$pages first-page-mean=$mean"
+              if awk -v m="$mean" 'BEGIN { exit !(m > 0.995) }'; then
+                qpdf --pages "$f" 2-z -- /tmp/stripped.pdf || test -s /tmp/stripped.pdf
+                mv /tmp/stripped.pdf "$f"
+                stripped=$((stripped + 1))
+                echo "Stripped blank first page: $f"
+              fi
+            fi
+          done
+          echo "Stripped blank first pages: $stripped"
+      - name: Compress PDFs with Ghostscript
+        run: |
+          sudo apt-get install -y -qq ghostscript
+          for f in frontend/public/slips-2027/*.pdf; do
+            gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/printer -dNOPAUSE -dQUIET -dBATCH -sOutputFile=/tmp/out.pdf "$f" && mv /tmp/out.pdf "$f"
+          done
+          ls -lh frontend/public/slips-2027/*.pdf | head
+      - name: Regenerate preview JPGs
+        run: |
+          sudo apt-get install -y -qq poppler-utils imagemagick
+          mkdir -p frontend/public/slips-2027/preview
+          for f in frontend/public/slips-2027/*.pdf; do
+            base=$(basename "$f" .pdf)
+            pdftoppm -jpeg -jpegopt quality=72 -r 140 -f 1 -l 1 -singlefile "$f" "frontend/public/slips-2027/preview/$base"
+          done
+          ls -lh frontend/public/slips-2027/preview | head
+          for img in frontend/public/slips-2027/preview/2-*.jpg; do
+            size=$(stat -c%s "$img")
+            mean=$(convert "$img" -colorspace Gray -format "%[fx:mean]" info:)
+            echo "$img size=$size mean=$mean"
+            test "$size" -gt 20000
+            awk -v m="$mean" 'BEGIN { exit !(m < 0.995) }'
+          done
+          female_previews=$(ls frontend/public/slips-2027/preview/2-*.jpg | wc -l)
+          echo "Female preview JPGs: $female_previews"
+          test "$female_previews" -eq 80
+      - name: Commit optimized slips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/slips-2027
+          if git diff --cached --quiet; then
+            echo "No slip changes to commit"
+          else
+            git commit -m "chore(slips): strip blank first page and regenerate previews [skip ci]"
+            git push origin HEAD:${{ github.head_ref || github.ref_name }}
+          fi
