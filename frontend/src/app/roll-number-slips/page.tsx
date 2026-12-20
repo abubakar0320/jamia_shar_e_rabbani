@@ -81,7 +81,7 @@ export default function RollNumberSlipsPage() {
 
   const showCandidate = (candidate: Candidate) => {
     setShown(candidate);
-    setPreviewLoaded(false);
+    setPreviewLoaded(false); window.setTimeout(() => setPreviewLoaded(true), 10000);
     window.setTimeout(() => {
       document
         .getElementById('slip-result')
@@ -320,7 +320,7 @@ export default function RollNumberSlipsPage() {
                 style={nastaliq}
               >
                 <span className="text-slate-500">مثالیں:</span>
-                {['ابو بکر صدیق', 'عائشہ بی بی'].map((example) => (
+                {['ابو بکر صدیق'].map((example) => (
                   <button
                     key={example}
                     type="button"
@@ -460,7 +460,7 @@ export default function RollNumberSlipsPage() {
                 </div>
                 <div className="relative mt-5 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
                   {!previewLoaded && (
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-slate-50 text-slate-500">
+                    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-slate-50 text-slate-500">
                       <Clock
                         className="h-6 w-6 animate-pulse"
                         aria-hidden="true"
