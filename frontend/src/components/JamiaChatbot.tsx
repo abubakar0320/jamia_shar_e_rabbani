@@ -1241,9 +1241,9 @@ function generalAnswer(raw: string, q: string): string | null {
 
 
 // ---------------------------------------------------------------------------
-// Roll Number Slips: Wafaq Gazette 2027 ke 141 records bot ke paas bhi hain.
+// Roll Number Slips: Wafaq Gazette 2027 ke 221 records bot ke paas bhi hain.
 // User naam (Urdu ya Roman) ya roll number bata kar apna record le sakta hai.
-// 20 Dec 2026: 156 slips jaari ho gayi hain (76 talba, 80 talibaat;
+// 20 Dec 2026: 156 slips ready hain (76 talba, 80 talibaat;
 // Aaliya/Aamma/Almiya Awwal o Dom aur Qadeem Fuzala ke 8, slipUrl maujood
 // hai, download link jawab mein aa jata hai). Baqi 65 slips Wafaq portal
 // par roki hui hain, un ke liye yehi sach bataya
@@ -1372,7 +1372,7 @@ function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
       `• **نام:** ${c.candidateName}\n• **والد کا نام:** ${c.fatherName}\n• **کلاس:** ${c.program}\n` +
       `• **رول نمبر:** ${c.rollNumber}\n• **سیشن:** ${c.academicSession}\n• **الحاق نمبر:** ${c.affiliationNumber}\n` +
       `• **بورڈ:** ${BOARD_FULL_URDU}\n` + slipLine + '\n' +
-      `اپنا ریکارڈ خود بھی یہاں تلاش کر سکتے ہیں: ${SLIPS_LINK}\n` +
+      `ویب سائٹ پر کلاس، طلبہ یا طالبات اور نام منتخب کر کے سلپ یہاں سے ڈاؤن لوڈ کریں: ${SLIPS_LINK}\n` +
       'اگر یہ آپ کا ریکارڈ نہیں ہے تو پورا نام والد کے نام کے ساتھ، یا رول نمبر لکھ دیں۔'
     );
   }
@@ -1389,33 +1389,33 @@ function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
     `• **Class:** ${c.program}\n• **Roll Number:** ${c.rollNumber}\n` +
     `• **Session:** ${c.academicSession}\n• **${en ? 'Affiliation Number' : 'Ilhaaq Number'}:** ${c.affiliationNumber}\n` +
     `• **Board:** ${BOARD_FULL}\n` + slipLine + '\n' +
-    (en ? `You can also search your record here: ${SLIPS_LINK}\nIf this is not your record, write your full name with your father's name, or your roll number.`
-        : `Apna record khud bhi yahan search kar sakte hain: ${SLIPS_LINK}\nAgar ye aap ka record nahi hai to pura naam walid ke naam ke saath, ya roll number likh dein.`)
+    (en ? `On the website, select class, then Tulba or Talabat, then your name to download your slip here: ${SLIPS_LINK}\nIf this is not your record, write your full name with your father's name, or your roll number.`
+        : `Website par class, phir Tulba ya Talabat, phir naam select kar ke slip yahan se download karein: ${SLIPS_LINK}\nAgar ye aap ka record nahi hai to pura naam walid ke naam ke saath, ya roll number likh dein.`)
   );
 }
 
 function slipInfoText(lang: SlipLang = 'roman'): string {
-  const classes = new Set(wafaqGazette2027.map((c) => c.program)).size;
+  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const classes = new Set(wafaqGazette2027.map((c) => baseClassOf(c.program))).size;
   if (lang === 'urdu') return (
     '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپس**\n' +
     `${BOARD_FULL_URDU} کے سالانہ امتحان 2027 کے لیے جامعہ شیرِ ربانی کے ${wafaqGazette2027.length} طلبہ کا ریکارڈ (${classes} کلاسیں) ویب سائٹ پر درج ہے۔\n` +
-    '156 سلپس جاری ہو گئی ہیں، 76 طلبہ اور 80 طالبات، اور یہیں سے ڈاؤن لوڈ ہو سکتی ہیں۔ باقی 65 طلبہ کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔\n' +
-    'اپنا ریکارڈ لینے کے لیے پورا نام اردو میں یا رول نمبر لکھ دیں، مثلاً "ابو بکر صدیق" یا "1-6010183"، میں نام، والد کا نام، کلاس اور رول نمبر بتا دوں گا۔\n' +
-    `خود تلاش کرنا ہو تو یہاں کریں: ${SLIPS_LINK}`
+    '156 سلپس تیار ہیں، 76 طلبہ اور 80 طالبات، اور یہیں سے ڈاؤن لوڈ ہو سکتی ہیں۔ باقی 65 سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔\n' +
+    'سلپ ڈاؤن لوڈ کرنے کا طریقہ: پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ کریں۔ اپنا ریکارڈ یہیں سے بھی لینے کے لیے پورا نام اردو میں یا رول نمبر لکھ دیں، مثلاً "ابو بکر صدیق" یا "1-6010183"، میں نام، والد کا نام، کلاس اور رول نمبر بتا دوں گا۔\n' +
+    `ویب سائٹ پر سلپ یہاں سے ڈاؤن لوڈ کریں: ${SLIPS_LINK}`
   );
   if (lang === 'english') return (
     '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slips**\n' +
     `Records of ${wafaqGazette2027.length} Jamia Sher-e-Rabbani students (${classes} classes) for the ${BOARD_FULL} annual examination 2027 are on the website.\n` +
-    '156 slips have been issued, 76 male and 80 female, and can be downloaded here. Slips of the remaining 65 male students are currently withheld on the Wafaq portal.\n' +
-    'Write your full name or roll number, for example "1-6010183", and I will tell you the name, father name, class and roll number.\n' +
-    `Search yourself here: ${SLIPS_LINK}`
+    '156 slips are ready, 76 male and 80 female, and can be downloaded here. 65 slips are currently withheld on the Wafaq portal.\n' +
+    'To download your slip: first select your class, then select Tulba or Talabat, then select your name and download the slip. You can also write your full name or roll number here, for example "1-6010183", and I will tell you the name, father name, class and roll number.\n' +
+    `Download your slip on the website here: ${SLIPS_LINK}`
   );
   return (
     '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips**\n' +
     `${BOARD_FULL} saalana imtihan 2027 ke liye Jamia Sher-e-Rabbani ke ${wafaqGazette2027.length} talba ka record (${classes} classes) website par darj hai.\n` +
-    '156 slips jaari ho gayi hain, 76 talba aur 80 talibaat, aur yahin se download ho sakti hain. Baqi 65 talba ki slips abhi Wafaq portal par roki hui hain.\n' +
-    'Apna record lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", main naam, walid ka naam, class aur roll number bata dunga.\n' +
-    `Khud search karna ho to yahan karein: ${SLIPS_LINK}`
+    '156 slips ready hain, 76 talba aur 80 talibaat, aur yahin se download ho sakti hain. Baqi 65 slips abhi Wafaq portal par withheld (roki hui) hain.\n' +
+    'Slip download karne ka tareeqa: pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download karein. Apna record yahin se lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", main naam, walid ka naam, class aur roll number bata dunga.\n' +
+    `Website par slip yahan se download karein: ${SLIPS_LINK}`
   );
 }
 
@@ -1455,16 +1455,16 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
   const out: string[] = [];
   for (const t of topics) {
     if (t === 'when') out.push(anySlip
-      ? L('عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس جاری ہو چکی ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی جاری ہو گئی ہیں، اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔',
-          'Aaliya, Aamma aur Almiya Awwal o Dom ki slips jaari ho chuki hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain, apna naam ya roll number likhein to download link de dunga. Baqi classes ki slips abhi Wafaq portal par roki hui hain.',
-          'Slips of Aaliya, Aamma and Almiya Awwal o Dom have been issued, and slips of 8 Shahada Aalmiya Qadeem Fuzala students have also been issued. Write your name or roll number and I will give the download link. Slips of the remaining classes are currently withheld on the Wafaq portal.')
+      ? L('156 سلپس تیار ہیں (76 طلبہ، 80 طالبات) اور 65 سلپس روکی ہوئی ہیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس جاری ہو چکی ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی جاری ہو گئی ہیں، اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔',
+          '156 slips ready hain (76 talba, 80 talibaat), baqi 65 slips withheld hain. Aaliya, Aamma aur Almiya Awwal o Dom ki slips jaari ho chuki hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain, apna naam ya roll number likhein to download link de dunga. Baqi classes ki slips abhi Wafaq portal par roki hui hain.',
+          '156 slips are ready (76 male, 80 female) and 65 slips are withheld. Slips of Aaliya, Aamma and Almiya Awwal o Dom have been issued, and slips of 8 Shahada Aalmiya Qadeem Fuzala students have also been issued. Write your name or roll number and I will give the download link. Slips of the remaining classes are currently withheld on the Wafaq portal.')
       : L('رول نمبر سلپس ابھی جاری نہیں ہوئیں، ان شاء اللہ چند دنوں میں آ رہی ہیں (Coming Soon)۔ کوئی پکی تاریخ ابھی نہیں دی گئی، جاری ہوتے ہی اسی ویب سائٹ پر ڈاؤن لوڈ ہو سکیں گی۔',
           'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon). Koi pakki date abhi nahi di gayi, jaari hotay hi isi website par download ho sakengi.',
           'Roll number slips are not issued yet, coming soon in shaa Allah. No confirmed date has been given yet; once issued they will be downloadable from this website.'));
     if (t === 'where') out.push(L(
-      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — نام اردو میں لکھ کر یا رول نمبر لکھ کر تلاش کریں، پھر ڈاؤن لوڈ بٹن دبائیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس تیار ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی تیار ہیں، باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔`,
-      `Slip yahan se milegi: ${SLIPS_LINK} — naam Urdu mein likh kar ya roll number likh kar search karein, phir download button dabayein. Aaliya, Aamma aur Almiya Awwal o Dom ki slips tayyar hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi tayyar hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.`,
-      `Get your slip here: ${SLIPS_LINK} — search by your name in Urdu or your roll number, then press the download button. Slips of Aaliya, Aamma and Almiya Awwal o Dom are ready, and slips of 8 Shahada Aalmiya Qadeem Fuzala students are also ready; slips of the remaining classes are currently withheld on the Wafaq portal.`));
+      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ بٹن دبائیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس تیار ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی تیار ہیں، باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔`,
+      `Slip yahan se milegi: ${SLIPS_LINK} — pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download, phir download button dabayein. Aaliya, Aamma aur Almiya Awwal o Dom ki slips tayyar hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi tayyar hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.`,
+      `Get your slip here: ${SLIPS_LINK} — first select your class, then select Tulba or Talabat, then select your name and press the download button. Slips of Aaliya, Aamma and Almiya Awwal o Dom are ready, and slips of 8 Shahada Aalmiya Qadeem Fuzala students are also ready; slips of the remaining classes are currently withheld on the Wafaq portal.`));
     if (t === 'print') out.push(L(
       'سلپ ڈاؤن لوڈ کر کے پرنٹ نکال لیں اور امتحان کے دن ساتھ لے کر آئیں۔',
       'Slip download kar ke print nikal lein aur imtihan ke din saath le kar aayein.',
@@ -1650,8 +1650,8 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
         (found.length > shown.length
           ? `\nMazeed ${found.length - shown.length} records bhi hain, pura naam ya roll number likhne se exact record mil jayega.`
           : '') +
-        '\nAaliya, Aamma aur Almiya Awwal o Dom ki slips jaari ho gayi hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.\n' +
-        `Khud search: ${SLIPS_LINK}` + (faq ? '\n\n' + faq : ''),
+        '\n156 slips ready hain (76 talba, 80 talibaat), baqi 65 slips withheld hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.\n' +
+        `Website par class, Tulba/Talabat aur naam select kar ke slip download karein: ${SLIPS_LINK}` + (faq ? '\n\n' + faq : ''),
       chips: SLIP_CHIPS,
     };
   }
@@ -1671,14 +1671,14 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
   if (known || unknown || rollLike) {
     const nf = lang === 'urdu'
       ? '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپ**\nمعذرت، اس نام یا رول نمبر سے جامعہ شیرِ ربانی کے ریکارڈ میں کوئی ریکارڈ نہیں ملا۔ نام اردو میں پورا لکھیں، والد کے نام کے ساتھ لکھیں، یا رول نمبر لکھ دیں، مثلاً "1-6010183"۔\n' +
-        `خود تلاش یہاں بھی کر سکتے ہیں: ${SLIPS_LINK}\n` + CONTACT_LINE
+        `ویب سائٹ پر کلاس، طلبہ یا طالبات اور نام منتخب کر کے بھی سلپ ڈاؤن لوڈ کر سکتے ہیں: ${SLIPS_LINK}\n` + CONTACT_LINE
       : lang === 'english'
       ? '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slip**\nSorry, no record was found with this name or roll number. Write your full name in Urdu, add your father name, or write your roll number, for example "1-6010183".\n' +
-        `Search yourself here: ${SLIPS_LINK}\n` + CONTACT_LINE
+        `Download your slip on the website here: ${SLIPS_LINK}\n` + CONTACT_LINE
       : '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip**\n' +
         'Maazrat, is naam ya roll number se Jamia Sher-e-Rabbani ke record mein koi record nahi mila. ' +
         'Naam Urdu mein pura likhein, walid ke naam ke saath likhein, ya roll number likh dein, maslan "1-6010183".\n' +
-        `Khud search yahan bhi kar sakte hain: ${SLIPS_LINK}\n` + CONTACT_LINE;
+        `Website par class, Tulba/Talabat aur naam select kar ke bhi slip download kar sakte hain: ${SLIPS_LINK}\n` + CONTACT_LINE;
     return { text: nf + (faq ? '\n\n' + faq : ''), chips: SLIP_CHIPS };
   }
 
@@ -2032,8 +2032,8 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   if (wantsResult) {
     push('result', posOf(q, ['result', 'roll']),
       '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai. ' +
-      'Jamia Sher-e-Rabbani ke Wafaq ul Madaris Al Islamiya Al Rizviya Gazette 2027 ka apna record naam ya roll number se yahan search karein: ' + SLIPS_LINK + ' ' +
-      'Aaliya, Aamma aur Almiya Awwal o Dom ki slips jaari ho gayi hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain aur download ho sakti hain, baqi classes ki slips abhi Wafaq portal par roki hui hain. Mujhe apna naam ya roll number likh dein to main yahin record aur download link bata deta hoon.');
+      'Jamia Sher-e-Rabbani ke Wafaq ul Madaris Al Islamiya Al Rizviya Gazette 2027 ki slip download karne ke liye pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download karein: ' + SLIPS_LINK + ' ' +
+      '156 slips ready hain (76 talba, 80 talibaat) aur download ho sakti hain, baqi 65 slips abhi Wafaq portal par withheld (roki hui) hain. Mujhe apna naam ya roll number likh dein to main yahin record aur download link bata deta hoon.');
   }
   if (wantsNews) {
     push('news', posOf(q, ['news', 'khabar', 'event']),
