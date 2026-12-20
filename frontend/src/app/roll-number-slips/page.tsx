@@ -81,7 +81,8 @@ export default function RollNumberSlipsPage() {
 
   const showCandidate = (candidate: Candidate) => {
     setShown(candidate);
-    setPreviewLoaded(false); window.setTimeout(() => setPreviewLoaded(true), 10000);
+    setPreviewLoaded(false);
+    window.setTimeout(() => setPreviewLoaded(true), 10000);
     window.setTimeout(() => {
       document
         .getElementById('slip-result')
