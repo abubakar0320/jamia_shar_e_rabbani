@@ -1423,7 +1423,7 @@ function slipInfoText(lang: SlipLang = 'roman'): string {
 function slipFaqText(q: string, lang: SlipLang): string | null {
   const topics: string[] = [];
   const add = (key: string, words: string[]) => { if (has(q, words)) topics.push(key); };
-  add('when', ['kab aayegi', 'kab ayegi', 'kab aayengi', 'kab ayengi', 'kab milegi', 'kab milengi', 'kab jaari', 'kab jari', 'when will', 'when are', 'issue kab', 'آئے گی', 'کب آئے', 'کب جاری', 'کب ملے']);
+  add('when', ['kab aayegi', 'kab ayegi', 'kab aayengi', 'kab ayengi', 'kab milegi', 'kab milengi', 'kab jaari', 'kab jari', 'when will', 'when are', 'issue kab', 'آئے گی', 'آئیں گی', 'کب آئے', 'کب آئیں', 'کب جاری', 'کب ملے', 'کب ملیں']);
   add('where', ['kahan se download', 'kahan se milegi', 'download kahan', 'download kaise', 'download kesy', 'kaise download', 'kesy download', 'download karoon', 'download karun', 'download karna', 'where can i download', 'how to download', 'کہاں سے ڈاؤن لوڈ', 'ڈاؤن لوڈ کیسے', 'ڈاؤن لوڈ کہاں', 'کیسے ڈاؤن لوڈ', 'ڈاؤن لوڈ کروں', 'ڈاؤن لوڈ کریں', 'ڈاؤن لوڈ کرنا', 'کہاں سے ملے گی', 'کیسے ملے گی']);
   // Download sawal lafzon ke order par munhasir nahi: "کیسے ڈاؤن لوڈ کروں"
   // aur "ڈاؤن لوڈ کیسے کروں" dono ek hi aam sawal hain, naam search nahi.
