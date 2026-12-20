@@ -19,10 +19,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
-      - name: Strip blank first page from slip PDFs
+      - name: Diagnose female slip PDF structure
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils qpdf imagemagick
+          sudo apt-get install -y -qq poppler-utils qpdf imagemagick ghostscript mupdf-tools
+          pip install -q pikepdf
+          for f in frontend/public/slips-2027/2-5010358.pdf frontend/public/slips-2027/1-1010494.pdf; do
+            echo "=== $f ==="
+            ls -lh "$f"
+            pdfinfo -box "$f" || true
+            echo "-- pdfimages -list --"
+            pdfimages -list "$f" || true
+            echo "-- pdftotext (first 500 chars) --"
+            pdftotext -layout "$f" - | head -c 500; echo
+            echo "-- qpdf check --"
+            qpdf --check "$f" || true
+            echo "-- mutool draw info --"
+            mutool show "$f" trailer || true
+            python3 - "$f" <<'PY'
+          import pikepdf, sys
+          pdf = pikepdf.open(sys.argv[1])
+          print('pages', len(pdf.pages), 'docinfo', dict(pdf.docinfo))
+          for i, page in enumerate(pdf.pages):
+              print('page', i, 'mediabox', list(page.mediabox), 'cropbox', list(page.cropbox), 'rotate', page.get('/Rotate'))
+              print('keys', list(page.keys()))
+              res = page.get('/Resources')
+              print('resources', list(res.keys()) if res else None)
+              if res and '/XObject' in res:
+                  for name, obj in res.XObject.items():
+                      print('xobject', name, obj.get('/Subtype'), obj.get('/Width'), obj.get('/Height'), obj.get('/ColorSpace'), obj.get('/Filter'), obj.get('/SMask'), obj.get('/BBox'))
+              data = page.read_contents() if '/Contents' in page else b''
+              print('content bytes', len(data))
+              print(data[:2000].decode('latin1', 'replace'))
+          PY
+          done
+          identify frontend/public/slips-2027/preview/2-5010358.jpg frontend/public/slips-2027/preview/1-1010494.jpg || true
+      - name: Strip blank first page from slip PDFs
+        run: |
           female=$(ls frontend/public/slips-2027/2-*.pdf | wc -l)
           echo "Female slip PDFs: $female"
           test "$female" -eq 80
@@ -45,14 +78,12 @@ jobs:
           echo "Stripped blank first pages: $stripped"
       - name: Compress PDFs with Ghostscript
         run: |
-          sudo apt-get install -y -qq ghostscript
           for f in frontend/public/slips-2027/*.pdf; do
             gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/printer -dNOPAUSE -dQUIET -dBATCH -sOutputFile=/tmp/out.pdf "$f" && mv /tmp/out.pdf "$f"
           done
           ls -lh frontend/public/slips-2027/*.pdf | head
       - name: Regenerate preview JPGs
         run: |
-          sudo apt-get install -y -qq poppler-utils imagemagick
           mkdir -p frontend/public/slips-2027/preview
           for f in frontend/public/slips-2027/*.pdf; do
             base=$(basename "$f" .pdf)
