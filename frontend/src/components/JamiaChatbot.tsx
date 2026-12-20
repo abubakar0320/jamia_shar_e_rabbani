@@ -1464,7 +1464,7 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
     if (t === 'where') out.push(L(
       `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ بٹن دبائیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس تیار ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی تیار ہیں، باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔`,
       `Slip yahan se milegi: ${SLIPS_LINK} — pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download, phir download button dabayein. Aaliya, Aamma aur Almiya Awwal o Dom ki slips tayyar hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi tayyar hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.`,
-      `Get your slip here: ${SLIPS_LINK} — first select your class, then select Tulba or Talabat, then select your name and press the download button. Slips of Aaliya, Aamma and Almiya Awwal o Dom are ready, and slips of 8 Shahada Aalmiya Qadeem Fuzala students are also ready; slips of the remaining classes are currently withheld on the Wafaq portal.`));
+      `Get your slip here: ${SLIPS_LINK} — first select your class, then select Tulba or Talabat, then select your name and press the download button. 156 slips are ready (76 male, 80 female) and can be downloaded; 65 slips are currently withheld on the Wafaq portal.`));
     if (t === 'print') out.push(L(
       'سلپ ڈاؤن لوڈ کر کے پرنٹ نکال لیں اور امتحان کے دن ساتھ لے کر آئیں۔',
       'Slip download kar ke print nikal lein aur imtihan ke din saath le kar aayein.',
