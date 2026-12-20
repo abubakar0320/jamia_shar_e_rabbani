@@ -85,14 +85,12 @@ export default function RollNumberSlipsPage() {
             </h2>
 
             <p className="mt-6 mx-auto max-w-xl text-slate-700 text-base sm:text-lg leading-[2.2]" style={nastaliq} dir="rtl">
-              جامعہ شیرِ ربانی کے طلبہ و طالبات اپنا نام یا رول نمبر لکھ کر اپنی رول نمبر سلپ ڈاؤن لوڈ کریں۔ عالیہ، عامہ اور
-              عالمیہ اول و دوم کی سلپس جاری ہو گئی ہیں۔ طالبات کی تمام 80 سلپس بھی جاری ہیں۔ طلبہ کی باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں،
-              جاری ہوتے ہی یہیں شامل کر دی جائیں گی، ان شاء اللہ۔
+              جامعہ شیرِ ربانی کے طلبہ و طالبات اپنا نام یا رول نمبر لکھ کر اپنی رول نمبر سلپ اوپر دیکھیں اور ڈاؤن لوڈ کریں۔ 148 سلپس جاری ہو گئی ہیں۔ باقی 73 طلبہ کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں، جاری ہوتے ہی یہیں شامل کر دی جائیں گی، ان شاء اللہ۔
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 text-sm font-bold">
               <span className="inline-flex items-center gap-2 bg-white/70 border border-[#c9a227]/70 text-[#14532d] rounded-full px-4 py-2">
-                <Users className="w-4 h-4 text-[#b8912a]" /> {wafaqGazette2027.length} طلبہ و طالبات
+                <Users className="w-4 h-4 text-[#b8912a]" /> {wafaqGazette2027.length} طلبہ
               </span>
               <span className="inline-flex items-center gap-2 bg-white/70 border border-[#c9a227]/70 text-[#14532d] rounded-full px-4 py-2">
                 <GraduationCap className="w-4 h-4 text-[#b8912a]" /> {wafaqClasses2027.length} کلاسیں
@@ -209,7 +207,7 @@ export default function RollNumberSlipsPage() {
                         <span className="h-px w-20 bg-gradient-to-r from-[#c9a227] to-transparent" />
                       </div>
 
-                      {candidate.slipUrl && (<div className="mb-6 overflow-hidden rounded-xl border-2 border-[#c9a227]/60 bg-white"><iframe src={candidate.slipUrl + '#toolbar=0&navpanes=0'} title={'رول نمبر سلپ ' + candidate.rollNumber} className="h-[60vh] min-h-[360px] w-full sm:h-[75vh]" loading="lazy" /><p className="px-3 py-2 text-center text-sm text-slate-600" dir="rtl">اگر سلپ اوپر نظر نہ آئے تو نیچے ڈاؤن لوڈ بٹن استعمال کریں۔</p></div>)}<div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
                         <div dir="rtl" className="text-right">
                           <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-[2]" style={nastaliq}>
                             {candidate.candidateName}
@@ -232,6 +230,12 @@ export default function RollNumberSlipsPage() {
                           </p>
                         </div>
                       </div>
+
+                      {candidate.slipUrl && (
+                        <div className="mt-6 overflow-hidden rounded-xl border-2 border-[#c9a227]/70 bg-slate-100">
+                          <iframe src={`${candidate.slipUrl}#toolbar=0&navpanes=0&view=FitH`} title={`Roll number slip ${candidate.rollNumber}`} className="h-[520px] w-full sm:h-[720px]" loading="lazy" />
+                        </div>
+                      )}
 
                       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                         {candidate.slipUrl ? (

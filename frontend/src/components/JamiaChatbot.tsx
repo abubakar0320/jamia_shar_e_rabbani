@@ -1398,21 +1398,21 @@ function slipInfoText(lang: SlipLang = 'roman'): string {
   if (lang === 'urdu') return (
     '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپس**\n' +
     `${BOARD_FULL_URDU} کے سالانہ امتحان 2027 کے لیے جامعہ شیرِ ربانی کے ${wafaqGazette2027.length} طلبہ کا ریکارڈ (${classes} کلاسیں) ویب سائٹ پر درج ہے۔\n` +
-    'عالیہ، عامہ اور عالمیہ اول و دوم کی 68 سلپس جاری ہو گئی ہیں اور یہیں سے ڈاؤن لوڈ ہو سکتی ہیں۔ باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔\n' +
+    '148 سلپس جاری ہو گئی ہیں، 68 طلبہ اور 80 طالبات، اور یہیں سے ڈاؤن لوڈ ہو سکتی ہیں۔ باقی 73 طلبہ کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔\n' +
     'اپنا ریکارڈ لینے کے لیے پورا نام اردو میں یا رول نمبر لکھ دیں، مثلاً "ابو بکر صدیق" یا "1-6010183"، میں نام، والد کا نام، کلاس اور رول نمبر بتا دوں گا۔\n' +
     `خود تلاش کرنا ہو تو یہاں کریں: ${SLIPS_LINK}`
   );
   if (lang === 'english') return (
     '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slips**\n' +
     `Records of ${wafaqGazette2027.length} Jamia Sher-e-Rabbani students (${classes} classes) for the ${BOARD_FULL} annual examination 2027 are on the website.\n` +
-    '68 slips of Aaliya, Aamma and Almiya Awwal o Dom have been issued and can be downloaded here. Slips of the remaining classes are currently withheld on the Wafaq portal.\n' +
+    '148 slips have been issued, 68 male and 80 female, and can be downloaded here. Slips of the remaining 73 male students are currently withheld on the Wafaq portal.\n' +
     'Write your full name or roll number, for example "1-6010183", and I will tell you the name, father name, class and roll number.\n' +
     `Search yourself here: ${SLIPS_LINK}`
   );
   return (
     '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips**\n' +
     `${BOARD_FULL} saalana imtihan 2027 ke liye Jamia Sher-e-Rabbani ke ${wafaqGazette2027.length} talba ka record (${classes} classes) website par darj hai.\n` +
-    'Aaliya, Aamma aur Almiya Awwal o Dom ki 68 slips jaari ho gayi hain aur yahin se download ho sakti hain. Baqi classes ki slips abhi Wafaq portal par roki hui hain.\n' +
+    '148 slips jaari ho gayi hain, 68 talba aur 80 talibaat, aur yahin se download ho sakti hain. Baqi 73 talba ki slips abhi Wafaq portal par roki hui hain.\n' +
     'Apna record lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", main naam, walid ka naam, class aur roll number bata dunga.\n' +
     `Khud search karna ho to yahan karein: ${SLIPS_LINK}`
   );
@@ -1423,7 +1423,7 @@ function slipInfoText(lang: SlipLang = 'roman'): string {
 function slipFaqText(q: string, lang: SlipLang): string | null {
   const topics: string[] = [];
   const add = (key: string, words: string[]) => { if (has(q, words)) topics.push(key); };
-  add('when', ['kab aayegi', 'kab ayegi', 'kab aayengi', 'kab ayengi', 'kab milegi', 'kab milengi', 'kab jaari', 'kab jari', 'when will', 'when are', 'issue kab', 'آئے گی', 'آئیں گی', 'کب آئے', 'کب آئیں', 'کب جاری', 'کب ملے', 'کب ملیں']);
+  add('when', ['kab aayegi', 'kab ayegi', 'kab aayengi', 'kab ayengi', 'kab milegi', 'kab milengi', 'kab jaari', 'kab jari', 'when will', 'when are', 'issue kab', 'آئے گی', 'کب آئے', 'کب جاری', 'کب ملے']);
   add('where', ['kahan se download', 'kahan se milegi', 'download kahan', 'download kaise', 'download kesy', 'kaise download', 'kesy download', 'download karoon', 'download karun', 'download karna', 'where can i download', 'how to download', 'کہاں سے ڈاؤن لوڈ', 'ڈاؤن لوڈ کیسے', 'ڈاؤن لوڈ کہاں', 'کیسے ڈاؤن لوڈ', 'ڈاؤن لوڈ کروں', 'ڈاؤن لوڈ کریں', 'ڈاؤن لوڈ کرنا', 'کہاں سے ملے گی', 'کیسے ملے گی']);
   // Download sawal lafzon ke order par munhasir nahi: "کیسے ڈاؤن لوڈ کروں"
   // aur "ڈاؤن لوڈ کیسے کروں" dono ek hi aam sawal hain, naam search nahi.
