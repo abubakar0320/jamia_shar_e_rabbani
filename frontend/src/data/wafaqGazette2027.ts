@@ -1,9 +1,9 @@
 // Wafaq-ul-Madaris Gazette 2027 candidates (affiliation 01224).
 // Source: portal.wafaq.edu.pk gazette list, year 2027, extracted 17 Dec 2026.
-// Slips issued 20 Dec 2026: 148 slips (68 male + 80 female)
+// Slips issued 20 Dec 2026: 156 slips (76 male + 80 female)
 // downloaded from the portal and hosted at /slips-2027/<roll>.pdf.
-// The remaining 73 slips are withheld on the Wafaq portal
-// (Khasa, Takhassus, Qadeem Fuzala, Khususi Almiya classes), slipUrl null.
+// The remaining 65 slips are withheld on the Wafaq portal
+// (Khasa, Takhassus, Khususi Almiya classes and 1 Qadeem Fuzala), slipUrl null.
 
 export interface WafaqCandidate {
   rollNumber: string;
@@ -72,14 +72,14 @@ export const wafaqGazette2027: WafaqCandidate[] = [
   { rollNumber: "1-11010216", candidateName: "حافظ بابر شبیر", fatherName: "غلام شبیر", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "تخصص فی الفقہ سال اول", slipUrl: null },
   { rollNumber: "1-11010215", candidateName: "محمدمزمل", fatherName: "محمد بوٹا", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "تخصص فی الفقہ سال اول", slipUrl: null },
   { rollNumber: "1-30010500", candidateName: "محمدعثمان علی", fatherName: "غلام مجتبیٰ", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010258", candidateName: "حافظ محمد ظفر اقبال", fatherName: "گل محمد", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010257", candidateName: "عبداللہ", fatherName: "نصراللہ خاں", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010256", candidateName: "محمد شہزاد", fatherName: "محمد سلیم", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010254", candidateName: "سید نثار حیدر شاہ", fatherName: "میر مقصود شاہ", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010253", candidateName: "باسط علی", fatherName: "محمد یوسف", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010252", candidateName: "اظہر فرید", fatherName: "محمد فرید", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010248", candidateName: "محمد عثمان علی", fatherName: "غلام مجتبٰی", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
-  { rollNumber: "1-30010247", candidateName: "محمد عمر فاروق", fatherName: "غلام مجتبٰی", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: null },
+  { rollNumber: "1-30010258", candidateName: "حافظ محمد ظفر اقبال", fatherName: "گل محمد", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010258.pdf" },
+  { rollNumber: "1-30010257", candidateName: "عبداللہ", fatherName: "نصراللہ خاں", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010257.pdf" },
+  { rollNumber: "1-30010256", candidateName: "محمد شہزاد", fatherName: "محمد سلیم", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010256.pdf" },
+  { rollNumber: "1-30010254", candidateName: "سید نثار حیدر شاہ", fatherName: "میر مقصود شاہ", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010254.pdf" },
+  { rollNumber: "1-30010253", candidateName: "باسط علی", fatherName: "محمد یوسف", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010253.pdf" },
+  { rollNumber: "1-30010252", candidateName: "اظہر فرید", fatherName: "محمد فرید", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010252.pdf" },
+  { rollNumber: "1-30010248", candidateName: "محمد عثمان علی", fatherName: "غلام مجتبٰی", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010248.pdf" },
+  { rollNumber: "1-30010247", candidateName: "محمد عمر فاروق", fatherName: "غلام مجتبٰی", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء)", slipUrl: "https://jamiashererabbani.com/slips-2027/1-30010247.pdf" },
   { rollNumber: "1-20410437", candidateName: "محمد وقا ص", fatherName: "محمد اسلم", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی الشہادۃ العالمیۃ سال دوم", slipUrl: null },
   { rollNumber: "1-20410208", candidateName: "سعید احمد", fatherName: "غلام سرور", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی الشہادۃ العالمیۃ سال دوم", slipUrl: null },
   { rollNumber: "1-20410207", candidateName: "زین العابدین", fatherName: "محمد رفیق", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی الشہادۃ العالمیۃ سال دوم", slipUrl: null },
