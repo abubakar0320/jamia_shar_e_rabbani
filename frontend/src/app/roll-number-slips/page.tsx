@@ -12,16 +12,12 @@ import {
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { wafaqGazette2027, wafaqClasses2027 } from '@/data/wafaqGazette2027';
+import { wafaqGazette2027 } from '@/data/wafaqGazette2027';
 import { jamiaOfficialStamp } from '@/data/jamiaOfficialStamp';
 
 type Candidate = (typeof wafaqGazette2027)[number];
 
-const normalizeText = (value: string) =>
-  value
-    .replace(/[\u064b-\u065f\u0670]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+ 
 
 /* Slips are stored as absolute URLs on the apex domain while the site is served from www. In an iframe that is cross-origin and blocked by frame-src 'self', so the preview never appeared. Use the same-origin path: only the one selected slip is fetched, lazily. */
 const slipPath = (candidate: Candidate) =>
@@ -37,12 +33,12 @@ const primaryButtonClass =
   'inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532d] px-6 py-3 text-base font-bold text-white transition hover:bg-[#0e3b20] disabled:cursor-not-allowed disabled:opacity-40';
 
 export default function RollNumberSlipsPage() {
-  /* Option 1 (priority): class select, then student name select, then search. */
+  /* Class, gender and name (priority): class select, then student name select, then search. */
   const [selectedClass, setSelectedClass] = useState('');
-  const [selectedStudent, setSelectedStudent] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState(''); const [selectedGender, setSelectedGender] = useState('');
   /* Option 2 (secondary): search by name when the class is not known. */
-  const [nameQuery, setNameQuery] = useState('');
-  const [nameSearched, setNameSearched] = useState(false);
+   
+   
   /* The slip PDF is only loaded after a search, for the shown student. */
   const [shown, setShown] = useState<Candidate | null>(null);
   const [previewLoaded, setPreviewLoaded] = useState(false);
@@ -54,31 +50,13 @@ export default function RollNumberSlipsPage() {
   );
   const withheldCount = wafaqGazette2027.length - readyCount;
 
-  const classStudents = useMemo(
-    () =>
-      selectedClass
-        ? wafaqGazette2027
-            .filter((c) => c.program === selectedClass)
-            .sort((a, b) =>
-              a.candidateName.localeCompare(b.candidateName, 'ur'),
-            )
-        : [],
-    [selectedClass],
-  );
+  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const baseClasses = useMemo(() => [...new Set(wafaqGazette2027.map((c) => baseClassOf(c.program)))], []); const gendersInClass = useMemo(() => [...new Set(wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طالب' ? -1 : b === 'طالب' ? 1 : 0)), [selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [selectedClass, selectedGender]);
   const classCandidate = useMemo(
     () => classStudents.find((c) => c.rollNumber === selectedStudent) ?? null,
     [classStudents, selectedStudent],
   );
 
-  const nameResults = useMemo(() => {
-    const q = normalizeText(nameQuery);
-    if (!nameSearched || q.length < 2) return [];
-    return wafaqGazette2027.filter(
-      (c) =>
-        normalizeText(c.candidateName).includes(q) ||
-        normalizeText(c.fatherName).includes(q),
-    );
-  }, [nameQuery, nameSearched]);
+   
 
   const showCandidate = (candidate: Candidate) => {
     setShown(candidate);
@@ -146,9 +124,9 @@ export default function RollNumberSlipsPage() {
               style={nastaliq}
               dir="rtl"
             >
-              پہلے اپنی کلاس منتخب کریں، پھر اس کلاس کی فہرست سے طالب علم کا نام
-              چن کر تلاش کریں — سلپ فوراً نظر آئے گی اور ڈاؤن لوڈ بھی ہو سکے گی۔
-              اگر کلاس معلوم نہ ہو تو نام سے بھی تلاش کر سکتے ہیں۔
+              پہلے اپنی کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام
+              چنیں — سلپ فوراً نظر آئے گی اور ڈاؤن لوڈ بھی ہو سکے گی۔
+               
             </p>
             <div
               className="mt-6 flex flex-wrap justify-center gap-2 text-xs sm:text-sm"
@@ -159,7 +137,7 @@ export default function RollNumberSlipsPage() {
                 کل طلبہ: {wafaqGazette2027.length}
               </span>
               <span className="rounded-full bg-[#14532d]/10 px-3 py-1 text-[#14532d]">
-                کلاسز: {wafaqClasses2027.length}
+                کلاسز: {baseClasses.length}
               </span>
               <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-800">
                 سلپس تیار: {readyCount}
@@ -170,10 +148,10 @@ export default function RollNumberSlipsPage() {
             </div>
           </div>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2" dir="rtl">
+        <div className="mx-auto mt-8 grid max-w-2xl gap-5" dir="rtl">
           <section
             className="rounded-2xl border border-[#c9a227]/50 bg-white p-5 shadow-sm sm:p-6"
-            aria-label="کلاس اور نام منتخب کر کے سلپ دیکھیں"
+            aria-label="کلاس، طلبہ یا طالبات اور نام منتخب کر کے سلپ دیکھیں"
           >
             <h2
               className="flex items-center gap-2 text-xl font-bold leading-[1.9] text-[#14532d]"
@@ -186,8 +164,8 @@ export default function RollNumberSlipsPage() {
               className="mb-5 text-sm leading-[2] text-slate-600"
               style={nastaliq}
             >
-              یہ آسان اور تیز طریقہ ہے: کلاس چنیں، پھر اسی کلاس کے بچوں کے ناموں
-              میں سے نام چنیں۔
+              پہلے کلاس چنیں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد
+              نام چنیں — سلپ فوراً نظر آئے گی۔
             </p>
             <div className="space-y-4">
               <div>
@@ -202,7 +180,7 @@ export default function RollNumberSlipsPage() {
                   id="slip-class"
                   value={selectedClass}
                   onChange={(e) => {
-                    setSelectedClass(e.target.value);
+                    setSelectedClass(e.target.value); setSelectedGender('');
                     setSelectedStudent('');
                     setShown(null);
                   }}
@@ -210,21 +188,14 @@ export default function RollNumberSlipsPage() {
                   style={nastaliq}
                 >
                   <option value="">— کلاس چنیں —</option>
-                  {wafaqClasses2027.map((program) => (
+                  {baseClasses.map((program) => (
                     <option key={program} value={program}>
                       {program}
                     </option>
                   ))}
                 </select>
               </div>
-              <div>
-                <label
-                  htmlFor="slip-student"
-                  className={labelClass}
-                  style={nastaliq}
-                >
-                  ۲۔ طالب علم کا نام منتخب کریں
-                </label>
+              <div><label htmlFor="slip-gender" className={labelClass} style={nastaliq}>۲۔ طلبہ یا طالبات منتخب کریں</label><select id="slip-gender" className={inputClass} style={nastaliq} value={selectedGender} disabled={!selectedClass} onChange={(e) => { setSelectedGender(e.target.value); setSelectedStudent(''); setShown(null); }}><option value="">{selectedClass ? '— طلبہ / طالبات چنیں —' : '— پہلے کلاس چنیں —'}</option>{gendersInClass.map((g) => (<option key={g} value={g}>{g === 'طالب' ? 'طلبہ' : 'طالبات'}</option>))}</select></div><div><label htmlFor="slip-student" className={labelClass} style={nastaliq}>۳۔ نام منتخب کریں</label>
                 <select
                   id="slip-student"
                   value={selectedStudent}
@@ -232,14 +203,12 @@ export default function RollNumberSlipsPage() {
                     setSelectedStudent(e.target.value);
                     setShown(null);
                   }}
-                  disabled={!selectedClass}
+                  disabled={!selectedGender}
                   className={inputClass}
                   style={nastaliq}
                 >
                   <option value="">
-                    {selectedClass
-                      ? `— نام چنیں (${classStudents.length} طلبہ) —`
-                      : '— پہلے کلاس چنیں —'}
+                    {selectedGender ? '— نام چنیں —' : selectedClass ? '— پہلے طلبہ / طالبات چنیں —' : '— پہلے کلاس چنیں —'}
                   </option>
                   {classStudents.map((candidate) => (
                     <option
@@ -260,131 +229,11 @@ export default function RollNumberSlipsPage() {
                 style={nastaliq}
               >
                 <Search className="h-5 w-5" aria-hidden="true" />
-                ۳۔ سلپ تلاش کریں
+                ۴۔ سلپ دکھائیں
               </button>
             </div>
           </section>
-          <section
-            className="rounded-2xl border border-[#c9a227]/50 bg-white p-5 shadow-sm sm:p-6"
-            aria-label="نام سے سلپ تلاش کریں"
-          >
-            <h2
-              className="flex items-center gap-2 text-xl font-bold leading-[1.9] text-[#14532d]"
-              style={nastaliq}
-            >
-              <Users className="h-6 w-6 shrink-0" aria-hidden="true" />
-              نام سے تلاش کریں
-            </h2>
-            <p
-              className="mb-5 text-sm leading-[2] text-slate-600"
-              style={nastaliq}
-            >
-              اگر کلاس معلوم نہ ہو تو طالب علم یا والد کا نام لکھ کر تلاش کریں،
-              پھر نتیجے میں سے نام چنیں۔
-            </p>
-            <div className="space-y-4">
-              <div>
-                <label
-                  htmlFor="slip-name"
-                  className={labelClass}
-                  style={nastaliq}
-                >
-                  طالب علم یا والد کا نام
-                </label>
-                <input
-                  id="slip-name"
-                  type="search"
-                  value={nameQuery}
-                  onChange={(e) => {
-                    setNameQuery(e.target.value);
-                    setNameSearched(false);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') setNameSearched(true);
-                  }}
-                  placeholder="مثلاً ابو بکر صدیق"
-                  className={inputClass}
-                  style={nastaliq}
-                  dir="rtl"
-                />
-              </div>
-              <button
-                type="button"
-                disabled={normalizeText(nameQuery).length < 2}
-                onClick={() => setNameSearched(true)}
-                className={primaryButtonClass}
-                style={nastaliq}
-              >
-                <Search className="h-5 w-5" aria-hidden="true" />
-                نام سے تلاش کریں
-              </button>
-              <div
-                className="flex flex-wrap items-center gap-2 text-sm"
-                style={nastaliq}
-              >
-                <span className="text-slate-500">مثالیں:</span>
-                {['ابو بکر صدیق'].map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    onClick={() => {
-                      setNameQuery(example);
-                      setNameSearched(true);
-                    }}
-                    className="rounded-full bg-[#14532d]/10 px-3 py-1 text-[#14532d] hover:bg-[#14532d]/20"
-                  >
-                    {example}
-                  </button>
-                ))}
-              </div>
-              {nameSearched && nameResults.length === 0 && (
-                <p
-                  className="rounded-xl bg-amber-50 px-4 py-3 text-sm leading-[2] text-amber-800"
-                  style={nastaliq}
-                >
-                  اس نام کا کوئی طالب علم نہیں ملا۔ نام کی املا دیکھ کر دوبارہ
-                  کوشش کریں، یا کلاس منتخب کر کے فہرست سے نام چنیں۔
-                </p>
-              )}
-              {nameResults.length > 0 && (
-                <div>
-                  <p
-                    className="mb-2 text-sm font-bold text-[#14532d]"
-                    style={nastaliq}
-                  >
-                    {nameResults.length} نتیجے ملے — اپنی سلپ کے لیے نام چنیں:
-                  </p>
-                  <ul className="max-h-80 space-y-2 overflow-y-auto pe-1">
-                    {nameResults.slice(0, 20).map((candidate) => (
-                      <li key={candidate.rollNumber}>
-                        <button
-                          type="button"
-                          onClick={() => showCandidate(candidate)}
-                          className="w-full rounded-xl border border-[#14532d]/20 bg-[#fdf8ec] px-4 py-2.5 text-start transition hover:border-[#14532d] hover:bg-[#14532d]/5"
-                          style={nastaliq}
-                        >
-                          <span className="block text-base font-bold leading-[1.9] text-slate-900">
-                            {candidate.candidateName}
-                          </span>
-                          <span className="block text-sm leading-[1.9] text-slate-600">
-                            {candidate.fatherName} · {candidate.program} ·{' '}
-                            {candidate.slipUrl
-                              ? 'سلپ تیار ہے'
-                              : 'سلپ روکی گئی ہے'}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  {nameResults.length > 20 && (
-                    <p className="mt-2 text-sm text-slate-500" style={nastaliq}>
-                      مزید نتائج کے لیے پورا نام لکھیں۔
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          </section>
+           
         </div>
         {shown && (
           <section
