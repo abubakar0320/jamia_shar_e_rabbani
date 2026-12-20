@@ -100,7 +100,7 @@ export default function RollNumberSlipsPage() {
               style={nastaliq}
               dir="rtl"
             >
-              جامعہ شیرِ ربانی رضویہ
+              جامعہ شیرربانی
             </h1>
             <p
               className="text-lg sm:text-2xl font-bold text-[#14532d] leading-[1.9]"
@@ -114,7 +114,7 @@ export default function RollNumberSlipsPage() {
               style={nastaliq}
               dir="rtl"
             >
-              رول نمبر سلپس — وفاق المدارس رضویہ پاکستان
+              رول نمبر سلپس — وفاق المدارس الاسلامیہ الرضویہ
             </h2>
             <p className="mt-1 text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-[#8a6d1f]">
               Wafaq-ul-Madaris Annual Examination 2027
@@ -369,7 +369,7 @@ export default function RollNumberSlipsPage() {
               className="h-10 w-10 rounded-full object-contain"
               loading="lazy"
             />
-            دفتر جامعہ شیرِ ربانی، مانانوالہ — کسی مسئلے کی صورت میں دفتر سے
+            دفتر جامعہ شیرربانی، مانانوالہ — کسی مسئلے کی صورت میں دفتر سے
             رابطہ کریں۔
           </p>
         </div>
