@@ -209,7 +209,7 @@ export default function RollNumberSlipsPage() {
                         <span className="h-px w-20 bg-gradient-to-r from-[#c9a227] to-transparent" />
                       </div>
 
-                      <div className="flex flex-wrap items-start justify-between gap-4">
+                      {candidate.slipUrl && (<div className="mb-6 overflow-hidden rounded-xl border-2 border-[#c9a227]/60 bg-white"><iframe src={candidate.slipUrl + '#toolbar=0&navpanes=0'} title={'رول نمبر سلپ ' + candidate.rollNumber} className="h-[60vh] min-h-[360px] w-full sm:h-[75vh]" loading="lazy" /><p className="px-3 py-2 text-center text-sm text-slate-600" dir="rtl">اگر سلپ اوپر نظر نہ آئے تو نیچے ڈاؤن لوڈ بٹن استعمال کریں۔</p></div>)}<div className="flex flex-wrap items-start justify-between gap-4">
                         <div dir="rtl" className="text-right">
                           <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-[2]" style={nastaliq}>
                             {candidate.candidateName}
