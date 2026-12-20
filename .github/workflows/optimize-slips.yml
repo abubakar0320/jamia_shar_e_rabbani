@@ -1,1 +1,130 @@
-{"name": "Optimize roll number slips", "on": {"pull_request": {"paths": ["frontend/public/slips-2027/**", "frontend/src/app/roll-number-slips/page.tsx", "frontend/next.config.ts", ".github/workflows/optimize-slips.yml"]}, "workflow_dispatch": {}}, "permissions": {"contents": "write"}, "concurrency": {"group": "optimize-slips-${{ github.head_ref || github.ref }}", "cancel-in-progress": false}, "jobs": {"optimize": {"name": "Compress slip PDFs", "if": "github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository", "runs-on": "ubuntu-latest", "steps": [{"uses": "actions/checkout@v4", "with": {"ref": "${{ github.head_ref || github.ref_name }}", "fetch-depth": 0}}, {"name": "Install Ghostscript and Prettier", "run": "sudo apt-get update -qq && sudo apt-get install -y -qq ghostscript poppler-utils && npm install --no-save --prefix /tmp/prettier prettier@3"}, {"name": "Format slips page and config", "run": "/tmp/prettier/node_modules/.bin/prettier --single-quote --trailing-comma all --write frontend/src/app/roll-number-slips/page.tsx frontend/next.config.ts"}, {"name": "Compress and linearize slip PDFs", "run": "before=$(du -sb frontend/public/slips-2027 | cut -f1); changed=0; for f in frontend/public/slips-2027/*.pdf; do out=\"$f.optimised.pdf\"; if gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dNOPAUSE -dQUIET -dBATCH -dDetectDuplicateImages=true -dCompressFonts=true -dSubsetFonts=true -dDownsampleColorImages=true -dColorImageResolution=200 -dColorImageFilter=/DCTEncode -dJPEGQ=80 -dDownsampleGrayImages=true -dGrayImageResolution=200 -dGrayImageFilter=/DCTEncode -dDownsampleMonoImages=true -dMonoImageResolution=400 -dFastWebView=true -sOutputFile=\"$out\" \"$f\"; then old=$(stat -c%s \"$f\"); new=$(stat -c%s \"$out\"); if [ \"$new\" -lt $((old * 95 / 100)) ] && [ \"$new\" -gt 10000 ]; then mv \"$out\" \"$f\"; changed=$((changed + 1)); else rm -f \"$out\"; fi; else rm -f \"$out\"; echo \"Ghostscript failed for $f, keeping original\"; fi; done; after=$(du -sb frontend/public/slips-2027 | cut -f1); mkdir -p frontend/public/slips-2027/preview; for f in frontend/public/slips-2027/*.pdf; do base=$(basename \"$f\" .pdf); pdftoppm -jpeg -jpegopt quality=72 -r 140 -f 1 -l 1 -singlefile \"$f\" \"frontend/public/slips-2027/preview/$base\" || echo \"Preview failed for $f\"; done; echo \"Optimised $changed PDFs: $before bytes -> $after bytes\"; echo \"### Slip PDF optimisation\" >> \"$GITHUB_STEP_SUMMARY\"; echo \"Optimised $changed PDFs: $before bytes -> $after bytes.\" >> \"$GITHUB_STEP_SUMMARY\""}, {"name": "Commit optimised files", "run": "git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; git add frontend/public/slips-2027 frontend/src/app/roll-number-slips/page.tsx frontend/next.config.ts; if git diff --cached --quiet; then echo 'Nothing to optimise'; else git commit -m 'perf(slips): compress slip PDFs and format slips page [skip ci]'; git push; fi"}]}}}
+name: Optimize roll number slips
+
+on:
+  pull_request:
+    paths:
+      - "frontend/public/slips-2027/**"
+      - "frontend/src/app/roll-number-slips/page.tsx"
+      - "frontend/next.config.ts"
+      - ".github/workflows/optimize-slips.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Repair female slip PDF image streams
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils qpdf imagemagick ghostscript
+          pip install -q pikepdf pillow
+          python3 <<'PY'
+          import base64, glob, io, os, sys
+          import pikepdf
+          from PIL import Image
+          files = sorted(glob.glob('frontend/public/slips-2027/2-*.pdf'))
+          print('Female slip PDFs:', len(files))
+          assert len(files) == 80, len(files)
+          repaired = 0
+          for path in files:
+              pdf = pikepdf.open(path)
+              changed = False
+              for page in pdf.pages:
+                  res = page.get('/Resources')
+                  if not res or '/XObject' not in res:
+                      continue
+                  for name, obj in list(res.XObject.items()):
+                      filters = [str(f) for f in obj.get('/Filter', [])] if isinstance(obj.get('/Filter'), pikepdf.Array) else [str(obj.get('/Filter'))]
+                      print(path, name, 'filters', filters, 'length', obj.get('/Length'), 'size', obj.get('/Width'), obj.get('/Height'))
+                      if '/ASCII85Decode' not in filters:
+                          continue
+                      raw = obj.read_raw_bytes()
+                      print(' raw bytes', len(raw), 'head', raw[:40], 'tail', raw[-40:])
+                      invalid = [(i, c) for i, c in enumerate(raw) if not (33 <= c <= 117 or c in b' \t\r\n\f\0<>~z')]
+                      print(' invalid ascii85 chars', len(invalid), invalid[:20])
+                      decoded = None
+                      errors = []
+                      candidates = []
+                      candidates.append(('adobe', lambda: base64.a85decode(raw, adobe=True)))
+                      body = raw.strip()
+                      if body.startswith(b'<~'):
+                          body = body[2:]
+                      if body.endswith(b'~>'):
+                          body = body[:-2]
+                      candidates.append(('body', lambda: base64.a85decode(body, adobe=False)))
+                      candidates.append(('body-ignore', lambda: base64.a85decode(body, adobe=False, ignore_chars=b' \t\r\n\f\0')))
+                      for label, fn in candidates:
+                          try:
+                              decoded = fn()
+                              print(' decoded via', label, len(decoded), decoded[:20])
+                              break
+                          except Exception as e:
+                              errors.append((label, repr(e)))
+                      print(' decode errors', errors)
+                      if decoded is None:
+                          sys.exit(f'Could not ASCII85-decode {path}')
+                      assert decoded[:2] == b'\xff\xd8', decoded[:20]
+                      im = Image.open(io.BytesIO(decoded))
+                      im.load()
+                      print(' jpeg', im.size, im.mode, im.convert('L').getextrema())
+                      assert im.convert('L').getextrema()[0] < 250
+                      if '/DecodeParms' in obj:
+                          del obj.DecodeParms
+                      obj.write(decoded, filter=pikepdf.Name('/DCTDecode'))
+                      changed = True
+              if changed:
+                  tmp = path + '.tmp'
+                  pdf.save(tmp)
+                  pdf.close()
+                  os.replace(tmp, path)
+                  repaired += 1
+              else:
+                  pdf.close()
+          print('Repaired female slip PDFs:', repaired)
+          PY
+      - name: Strip blank first page from slip PDFs
+        run: |
+          stripped=0
+          for f in frontend/public/slips-2027/*.pdf; do
+            pages=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
+            if [ "$pages" -gt 1 ]; then
+              pdftoppm -jpeg -jpegopt quality=80 -r 40 -f 1 -l 1 -singlefile "$f" /tmp/page1
+              mean=$(convert /tmp/page1.jpg -colorspace Gray -format "%[fx:mean]" info:)
+              echo "$f pages=$pages first-page-mean=$mean"
+              if awk -v m="$mean" 'BEGIN { exit !(m > 0.995) }'; then
+                qpdf --pages "$f" 2-z -- /tmp/stripped.pdf || test -s /tmp/stripped.pdf
+                mv /tmp/stripped.pdf "$f"; stripped=$((stripped + 1)); echo "Stripped blank first page: $f"
+              fi
+            fi
+          done
+          echo "Stripped blank first pages: $stripped"
+      - name: Compress PDFs with Ghostscript
+        run: |
+          for f in frontend/public/slips-2027/*.pdf; do
+            gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/printer -dNOPAUSE -dQUIET -dBATCH -sOutputFile=/tmp/out.pdf "$f" && mv /tmp/out.pdf "$f"
+          done
+          ls -lh frontend/public/slips-2027/*.pdf | head
+      - name: Regenerate preview JPGs
+        run: |
+          mkdir -p frontend/public/slips-2027/preview
+          for f in frontend/public/slips-2027/*.pdf; do
+            base=$(basename "$f" .pdf)
+            pdftoppm -jpeg -jpegopt quality=72 -r 140 -f 1 -l 1 -singlefile "$f" "frontend/public/slips-2027/preview/$base"
+          done
+          for img in frontend/public/slips-2027/preview/2-*.jpg; do
+            size=$(stat -c%s "$img"); mean=$(convert "$img" -colorspace Gray -format "%[fx:mean]" info:)
+            echo "$img size=$size mean=$mean"; test "$size" -gt 20000; awk -v m="$mean" 'BEGIN { exit !(m < 0.995) }'
+          done
+          female_previews=$(ls frontend/public/slips-2027/preview/2-*.jpg | wc -l); echo "Female preview JPGs: $female_previews"; test "$female_previews" -eq 80
+      - name: Commit optimized slips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/slips-2027
+          if git diff --cached --quiet; then echo "No slip changes to commit"; else git commit -m "chore(slips): repair female slip PDFs and regenerate previews [skip ci]"; git push origin HEAD:${{ github.head_ref || github.ref_name }}; fi
