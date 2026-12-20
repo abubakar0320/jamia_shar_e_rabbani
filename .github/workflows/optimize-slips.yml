@@ -23,55 +23,76 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils qpdf imagemagick ghostscript mupdf-tools
-          pip install -q pikepdf
+          pip install -q pikepdf pillow
+          mean() { convert "$1" -colorspace Gray -format "%[fx:mean]" info: 2>/dev/null || echo NA; }
           for f in frontend/public/slips-2027/2-5010358.pdf frontend/public/slips-2027/1-1010494.pdf; do
             echo "=== $f ==="
-            ls -lh "$f"
-            pdfinfo -box "$f" || true
-            echo "-- pdfimages -list --"
-            pdfimages -list "$f" || true
-            echo "-- pdftotext (first 500 chars) --"
-            pdftotext -layout "$f" - | head -c 500; echo
-            echo "-- qpdf check --"
-            qpdf --check "$f" || true
-            echo "-- mutool draw info --"
-            mutool show "$f" trailer || true
+            ls -lh "$f"; pdfinfo -box "$f" || true; pdfimages -list "$f" || true; qpdf --check "$f" || true
+            rm -rf /tmp/diag; mkdir -p /tmp/diag
+            pdfimages -j "$f" /tmp/diag/imgj || true
+            pdfimages -png "$f" /tmp/diag/imgp || true
+            pdftoppm -jpeg -r 72 -singlefile "$f" /tmp/diag/poppler || true
+            mutool draw -o /tmp/diag/mutool.jpg -r 72 "$f" 1 || true
+            gs -sDEVICE=jpeg -dNOPAUSE -dQUIET -dBATCH -r72 -sOutputFile=/tmp/diag/gs.jpg "$f" || true
+            qpdf --stream-data=uncompress "$f" /tmp/diag/qpdf-uncompress.pdf || true
+            qpdf --decode-level=all "$f" /tmp/diag/qpdf-decode.pdf || true
+            mutool clean -d "$f" /tmp/diag/mutool-clean.pdf || true
+            for p in /tmp/diag/qpdf-uncompress.pdf /tmp/diag/qpdf-decode.pdf /tmp/diag/mutool-clean.pdf; do
+              if [ -s "$p" ]; then pdftoppm -jpeg -r 72 -singlefile "$p" "$p.render" || true; fi
+            done
+            ls -lh /tmp/diag
+            for img in /tmp/diag/*.jpg /tmp/diag/*.png /tmp/diag/*.ppm /tmp/diag/*.render.jpg; do
+              if [ -f "$img" ]; then echo "$img size=$(stat -c%s "$img") mean=$(mean "$img")"; identify "$img" || true; fi
+            done
             python3 - "$f" <<'PY'
           import pikepdf, sys
+          from pikepdf import PdfImage
           pdf = pikepdf.open(sys.argv[1])
           print('pages', len(pdf.pages), 'docinfo', dict(pdf.docinfo))
           for i, page in enumerate(pdf.pages):
-              print('page', i, 'mediabox', list(page.mediabox), 'cropbox', list(page.cropbox), 'rotate', page.get('/Rotate'))
-              print('keys', list(page.keys()))
+              print('page', i, 'mediabox', list(page.mediabox), 'cropbox', list(page.cropbox), 'rotate', page.get('/Rotate'), 'keys', list(page.keys()))
               res = page.get('/Resources')
               print('resources', list(res.keys()) if res else None)
               if res and '/XObject' in res:
                   for name, obj in res.XObject.items():
-                      print('xobject', name, obj.get('/Subtype'), obj.get('/Width'), obj.get('/Height'), obj.get('/ColorSpace'), obj.get('/Filter'), obj.get('/SMask'), obj.get('/BBox'))
-              data = page.read_contents() if '/Contents' in page else b''
-              print('content bytes', len(data))
-              print(data[:2000].decode('latin1', 'replace'))
+                      print('xobject', name, dict(obj))
+                      try:
+                          im = PdfImage(obj)
+                          print('pdfimage', im.width, im.height, im.colorspace, im.bits_per_component, im.filters)
+                          pil = im.as_pil_image()
+                          print('pil', pil.size, pil.mode, pil.getextrema())
+                      except Exception as e:
+                          print('pdfimage error', repr(e))
+                      try:
+                          raw = obj.read_raw_bytes()
+                          print('raw stream bytes', len(raw), raw[:80])
+                      except Exception as e:
+                          print('raw error', repr(e))
+                      try:
+                          data = obj.read_bytes()
+                          print('decoded stream bytes', len(data), data[:80])
+                      except Exception as e:
+                          print('decoded error', repr(e))
+              try:
+                  data = page.Contents.read_bytes()
+                  print('content bytes', len(data), data[:2000].decode('latin1','replace'))
+              except Exception as e:
+                  print('content error', repr(e))
           PY
           done
-          identify frontend/public/slips-2027/preview/2-5010358.jpg frontend/public/slips-2027/preview/1-1010494.jpg || true
       - name: Strip blank first page from slip PDFs
         run: |
-          female=$(ls frontend/public/slips-2027/2-*.pdf | wc -l)
-          echo "Female slip PDFs: $female"
-          test "$female" -eq 80
+          female=$(ls frontend/public/slips-2027/2-*.pdf | wc -l); echo "Female slip PDFs: $female"; test "$female" -eq 80
           stripped=0
           for f in frontend/public/slips-2027/*.pdf; do
             pages=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
             if [ "$pages" -gt 1 ]; then
-              rm -f /tmp/page1.jpg
               pdftoppm -jpeg -jpegopt quality=80 -r 40 -f 1 -l 1 -singlefile "$f" /tmp/page1
               mean=$(convert /tmp/page1.jpg -colorspace Gray -format "%[fx:mean]" info:)
               echo "$f pages=$pages first-page-mean=$mean"
               if awk -v m="$mean" 'BEGIN { exit !(m > 0.995) }'; then
                 qpdf --pages "$f" 2-z -- /tmp/stripped.pdf || test -s /tmp/stripped.pdf
-                mv /tmp/stripped.pdf "$f"
-                stripped=$((stripped + 1))
-                echo "Stripped blank first page: $f"
+                mv /tmp/stripped.pdf "$f"; stripped=$((stripped + 1)); echo "Stripped blank first page: $f"
               fi
             fi
           done
@@ -81,7 +102,6 @@ jobs:
           for f in frontend/public/slips-2027/*.pdf; do
             gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/printer -dNOPAUSE -dQUIET -dBATCH -sOutputFile=/tmp/out.pdf "$f" && mv /tmp/out.pdf "$f"
           done
-          ls -lh frontend/public/slips-2027/*.pdf | head
       - name: Regenerate preview JPGs
         run: |
           mkdir -p frontend/public/slips-2027/preview
@@ -89,25 +109,14 @@ jobs:
             base=$(basename "$f" .pdf)
             pdftoppm -jpeg -jpegopt quality=72 -r 140 -f 1 -l 1 -singlefile "$f" "frontend/public/slips-2027/preview/$base"
           done
-          ls -lh frontend/public/slips-2027/preview | head
           for img in frontend/public/slips-2027/preview/2-*.jpg; do
-            size=$(stat -c%s "$img")
-            mean=$(convert "$img" -colorspace Gray -format "%[fx:mean]" info:)
-            echo "$img size=$size mean=$mean"
-            test "$size" -gt 20000
-            awk -v m="$mean" 'BEGIN { exit !(m < 0.995) }'
+            size=$(stat -c%s "$img"); mean=$(convert "$img" -colorspace Gray -format "%[fx:mean]" info:)
+            echo "$img size=$size mean=$mean"; test "$size" -gt 20000; awk -v m="$mean" 'BEGIN { exit !(m < 0.995) }'
           done
-          female_previews=$(ls frontend/public/slips-2027/preview/2-*.jpg | wc -l)
-          echo "Female preview JPGs: $female_previews"
-          test "$female_previews" -eq 80
+          female_previews=$(ls frontend/public/slips-2027/preview/2-*.jpg | wc -l); echo "Female preview JPGs: $female_previews"; test "$female_previews" -eq 80
       - name: Commit optimized slips
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add frontend/public/slips-2027
-          if git diff --cached --quiet; then
-            echo "No slip changes to commit"
-          else
-            git commit -m "chore(slips): strip blank first page and regenerate previews [skip ci]"
-            git push origin HEAD:${{ github.head_ref || github.ref_name }}
-          fi
+          if git diff --cached --quiet; then echo "No slip changes to commit"; else git commit -m "chore(slips): strip blank first page and regenerate previews [skip ci]"; git push origin HEAD:${{ github.head_ref || github.ref_name }}; fi
