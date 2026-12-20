@@ -50,7 +50,7 @@ export default function RollNumberSlipsPage() {
   );
   const withheldCount = wafaqGazette2027.length - readyCount;
 
-  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const baseClasses = useMemo(() => [...new Set(wafaqGazette2027.map((c) => baseClassOf(c.program)))], []); const gendersInClass = useMemo(() => [...new Set(wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طالب' ? -1 : b === 'طالب' ? 1 : 0)), [selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [selectedClass, selectedGender]);
+  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const baseClasses = useMemo(() => [...new Set(wafaqGazette2027.map((c) => baseClassOf(c.program)))], []); const gendersInClass = useMemo(() => [...new Set(wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [selectedClass, selectedGender]);
   const classCandidate = useMemo(
     () => classStudents.find((c) => c.rollNumber === selectedStudent) ?? null,
     [classStudents, selectedStudent],
@@ -195,7 +195,7 @@ export default function RollNumberSlipsPage() {
                   ))}
                 </select>
               </div>
-              <div><label htmlFor="slip-gender" className={labelClass} style={nastaliq}>۲۔ طلبہ یا طالبات منتخب کریں</label><select id="slip-gender" className={inputClass} style={nastaliq} value={selectedGender} disabled={!selectedClass} onChange={(e) => { setSelectedGender(e.target.value); setSelectedStudent(''); setShown(null); }}><option value="">{selectedClass ? '— طلبہ / طالبات چنیں —' : '— پہلے کلاس چنیں —'}</option>{gendersInClass.map((g) => (<option key={g} value={g}>{g === 'طالب' ? 'طلبہ' : 'طالبات'}</option>))}</select></div><div><label htmlFor="slip-student" className={labelClass} style={nastaliq}>۳۔ نام منتخب کریں</label>
+              <div><label htmlFor="slip-gender" className={labelClass} style={nastaliq}>۲۔ طلبہ یا طالبات منتخب کریں</label><select id="slip-gender" className={inputClass} style={nastaliq} value={selectedGender} disabled={!selectedClass} onChange={(e) => { setSelectedGender(e.target.value); setSelectedStudent(''); setShown(null); }}><option value="">{selectedClass ? '— طلبہ / طالبات چنیں —' : '— پہلے کلاس چنیں —'}</option>{gendersInClass.map((g) => (<option key={g} value={g}>{g}</option>))}</select></div><div><label htmlFor="slip-student" className={labelClass} style={nastaliq}>۳۔ نام منتخب کریں</label>
                 <select
                   id="slip-student"
                   value={selectedStudent}
