@@ -846,7 +846,7 @@ function conversationAnswer(raw: string, q: string, ctx: Ctx): ConvoReply | null
       'My favourite colour is green, the colour of the Jamia. What is yours?',
       'मेरा पसंदीदा रंग सब्ज़ है, जामिया का रंग जो है। आपका कौनसा है?'));
   }
-  if (has(q, ['dost banoge', 'dost bano', 'mere dost', 'دوست بنو', 'दोस्त बनोगे'])) {
+  if (has(q, ['dost banoge', 'dost bano', 'dost ban jao', 'دوست بنو', 'दोस्त बनोगे'])) {
     return reply(say('Bilkul, main aap ka dost aur madadgaar hoon. Jab chahen baat karein, sawal poochain.',
       'بالکل، میں آپ کا دوست اور مددگار ہوں۔ جب چاہیں بات کریں، سوال پوچھیں۔',
       'Of course, I am your friend and helper. Talk or ask whenever you like.',
@@ -1695,6 +1695,39 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     return { text: slip.text, chips: slip.chips, needsAi: false };
   }
   const words = q.split(' ').filter(Boolean);
+
+  // Creative likhna: message, kahani, sher, letter, application waghera
+  // likhne ki darkhwast local intent se nahi pakadni. Maslan "mere dost ko
+  // ek pyara sa message likh do" par pehle 'message' lafz 'mess' se match
+  // kar ke hostel ka jawab aa jata tha aur sawal Gemini tak jata hi nahi tha.
+  // Aise sawal seedha Gemini AI ko jate hain; AI na mile to neeche wala
+  // chhota sa tayar jawab fallback hai, chat kabhi nahi rukti.
+  const creativeNouns = ['message', 'msg', 'kahani', 'kahaani', 'story', 'sher', 'shair', 'ghazal', 'nazm',
+    'poem', 'poetry', 'letter', 'khat', 'application', 'darkhwast', 'essay', 'mazmoon', 'paragraph',
+    'speech', 'taqreer', 'dua', 'wish', 'mubarakbad', 'invitation', 'dawat nama', 'caption', 'bio',
+    'کہانی', 'شعر', 'غزل', 'نظم', 'خط', 'درخواست', 'مضمون', 'پیغام', 'دعا',
+    'कहानी', 'शेर', 'ग़ज़ल', 'नज़्म', 'पत्र', 'आवेदन', 'निबंध', 'संदेश', 'दुआ'];
+  const writeVerbs = ['likh do', 'likh dein', 'likh dena', 'likh kar do', 'likh kar dein', 'likh ke do',
+    'likho', 'likhna hai', 'likhna chahta', 'likhna chahti', 'likh dijiye', 'write', 'compose', 'draft',
+    'bana do', 'bana dein', 'tayar kar do', 'tayar kar dein', 'bhej do', 'bhej dein',
+    'لکھ دو', 'لکھ کر دو', 'لکھ دیں', 'لکھو', 'لکھنا ہے',
+    'लिख दो', 'लिख कर दो', 'लिख दीजिए', 'लिखो', 'लिखना है'];
+  const reciteVerbs = ['sunao', 'suna do', 'suna dein', 'سناؤ', 'سنا دو', 'सुनाओ', 'सुना दो'];
+  const wantsCreative =
+    (has(q, creativeNouns) && (has(q, writeVerbs) || has(q, reciteVerbs))) ||
+    has(q, ['message likh', 'kahani sunao', 'sher sunao', 'ghazal sunao', 'nazm sunao',
+      'write a', 'write me', 'write an', 'پیغام لکھ', 'کہانی سناؤ', 'شعر سناؤ',
+      'संदेश लिख', 'कहानी सुनाओ', 'शेर सुनाओ']);
+  if (wantsCreative) {
+    return {
+      text: 'Ji zaroor, hazir hai:\n\n' +
+        '"Assalam-o-Alaikum! Allah aap ko hamesha khush aur sehatmand rakhe, ' +
+        'aap ki har mushkil aasan farmaye aur dil ko sukoon ata farmaye. Aameen."\n\n' +
+        'Agar kisi khaas mauqe, naam ya andaaz mein chahiye to bata dein, usi hisaab se likh dunga.',
+      chips: QUICK,
+      needsAi: true,
+    };
+  }
   const parts: { key: string; pos: number; text: string }[] = [];
   const push = (key: string, pos: number, text: string) => {
     if (!parts.some((p) => p.key === key)) parts.push({ key, pos, text });
@@ -1726,7 +1759,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
   const listWords = ['list', 'kon kon', 'kaun kaun', 'tamam', 'sab ki', 'sab ke', 'all', 'کون کون', 'تمام', 'سب کی', 'ہر کلاس', 'सभी क्लास', 'कौन कौन', 'सभी'];
 
   const wantsHostel = has(q, hostelWords);
-  const wantsFood = has(q, ['khana', 'taam', 'mess', 'کھانا', 'खाना']);
+  const wantsFood = has(q, ['khana', 'taam', 'کھانا', 'खाना']) || words.includes('mess');
   const wantsAdmission = has(q, admissionWords);
   const wantsDocs = has(q, docsWords);
   const wantsFemale = has(q, femaleWords);
