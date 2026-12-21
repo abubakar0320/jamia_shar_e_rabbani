@@ -335,7 +335,7 @@ export default function RollNumberSlipsPage() {
                 </div>
               </div>
             ) : (
-              <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-4 text-amber-900">
+              <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-4 text-amber-900"><p className="mt-1 text-lg" style={nastaliq}>آپ کا رول نمبر: <span dir="ltr" className="inline-block rounded-lg bg-white px-3 py-1 text-2xl font-extrabold tracking-wide text-[#14532d]">{shown.rollNumber}</span></p><p className="mt-2 font-bold" style={nastaliq}>سلپ ابھی روکی ہوئی ہے۔</p>
                 <p
                   className="flex items-center gap-2 font-bold leading-[2]"
                   style={nastaliq}
