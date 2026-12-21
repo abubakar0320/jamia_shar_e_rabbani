@@ -1366,7 +1366,7 @@ function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
   if (lang === 'urdu') {
     const slipLine = c.slipUrl
       ? `• **رول نمبر سلپ ڈاؤن لوڈ:** ${c.slipUrl}`
-      : '• **رول نمبر سلپ:** اس کلاس کی سلپ ابھی وفاق پورٹل پر روکی ہوئی ہے۔ جاری ہوتے ہی اسی ریکارڈ پر ڈاؤن لوڈ مل جائے گا، ان شاء اللہ۔ جامعہ سے رابطہ کر کے وجہ معلوم کر لیں۔';
+      : '• **رول نمبر سلپ:** یہ سلپ ابھی روکی ہوئی ہے کیونکہ تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے۔ رول نمبر اوپر درج ہے اور ویب سائٹ پر بھی موجود ہے۔ تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی، ان شاء اللہ۔ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: 03144081516';
     return (
       '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپ ریکارڈ**\n' +
       `• **نام:** ${c.candidateName}\n• **والد کا نام:** ${c.fatherName}\n• **کلاس:** ${c.program}\n` +
@@ -1380,8 +1380,8 @@ function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
   const slipLine = c.slipUrl
     ? `• **${en ? 'Roll number slip download' : 'Roll number slip download'}:** ${c.slipUrl}`
     : en
-      ? '• **Roll number slip:** this class slip is currently withheld on the Wafaq portal. The download will appear on this same record once released, in shaa Allah. Please contact Jamia for the reason.'
-      : '• **Roll number slip:** is class ki slip abhi Wafaq portal par roki hui hai. Jaari hotay hi yehi record par download mil jayega, in shaa Allah. Jamia se rabta kar ke wajah maloom kar lein.';
+      ? '• **Roll number slip:** this slip is currently withheld because the photo is not in the Wafaq ul Madaris Al Islamiya Al Rizviya record. The roll number above is also shown on the website. The slip will be issued once the photo entry is complete, in shaa Allah. Please share your photo with Dr Farooq Ali Rabbani on WhatsApp: 03144081516'
+      : '• **Roll number slip:** ye slip abhi roki hui hai kyun ke tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai. Roll number oopar darj hai aur website par bhi maujood hai. Tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi, in shaa Allah. Apni tasveer Dr Farooq Ali Rabbani ko WhatsApp par share kar dein: 03144081516';
   return (
     `**${en ? 'Jamia Sher-e-Rabbani, Mananwala — Roll Number Slip Record' : 'جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slip Record'}**\n` +
     `• **${en ? 'Name' : 'Naam'}:** ${c.candidateName}\n` +
@@ -1399,21 +1399,21 @@ function slipInfoText(lang: SlipLang = 'roman'): string {
   if (lang === 'urdu') return (
     '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپس**\n' +
     `${BOARD_FULL_URDU} کے سالانہ امتحان 2027 کے لیے جامعہ شیرِ ربانی کے ${wafaqGazette2027.length} طلبہ کا ریکارڈ (${classes} کلاسیں) ویب سائٹ پر درج ہے۔\n` +
-    '156 سلپس تیار ہیں، 76 طلبہ اور 80 طالبات، اور یہیں سے ڈاؤن لوڈ ہو سکتی ہیں۔ باقی 65 سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔\n' +
+    '156 سلپس تیار ہیں، 76 طلبہ اور 80 طالبات، اور یہیں سے ڈاؤن لوڈ ہو سکتی ہیں۔ باقی 65 سلپس روکی ہوئی ہیں کیونکہ ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ تمام 221 طلبہ و طالبات کے رول نمبر ویب سائٹ پر موجود ہیں۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: 03144081516\n' +
     'سلپ ڈاؤن لوڈ کرنے کا طریقہ: پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ کریں۔ اپنا ریکارڈ یہیں سے بھی لینے کے لیے پورا نام اردو میں یا رول نمبر لکھ دیں، مثلاً "ابو بکر صدیق" یا "1-6010183"، میں نام، والد کا نام، کلاس اور رول نمبر بتا دوں گا۔\n' +
     `ویب سائٹ پر سلپ یہاں سے ڈاؤن لوڈ کریں: ${SLIPS_LINK}`
   );
   if (lang === 'english') return (
     '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slips**\n' +
     `Records of ${wafaqGazette2027.length} Jamia Sher-e-Rabbani students (${classes} classes) for the ${BOARD_FULL} annual examination 2027 are on the website.\n` +
-    '156 slips are ready, 76 male and 80 female, and can be downloaded here. 65 slips are currently withheld on the Wafaq portal.\n' +
+    '156 slips are ready, 76 male and 80 female, and can be downloaded here. 65 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record; each slip will be issued once the photo entry is complete. Roll numbers of all 221 students are shown on the website. Students whose slip is withheld should share their photo with Dr Farooq Ali Rabbani on WhatsApp: 03144081516\n' +
     'To download your slip: first select your class, then select Tulba or Talabat, then select your name and download the slip. You can also write your full name or roll number here, for example "1-6010183", and I will tell you the name, father name, class and roll number.\n' +
     `Download your slip on the website here: ${SLIPS_LINK}`
   );
   return (
     '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips**\n' +
     `${BOARD_FULL} saalana imtihan 2027 ke liye Jamia Sher-e-Rabbani ke ${wafaqGazette2027.length} talba ka record (${classes} classes) website par darj hai.\n` +
-    '156 slips ready hain, 76 talba aur 80 talibaat, aur yahin se download ho sakti hain. Baqi 65 slips abhi Wafaq portal par withheld (roki hui) hain.\n' +
+    '156 slips ready hain, 76 talba aur 80 talibaat, aur yahin se download ho sakti hain. Baqi 65 slips withheld (roki hui) hain kyun ke un talba o talibaat ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Tamam 221 talba o talibaat ke roll number website par maujood hain. Jin ki slip roki hui hai woh apni tasveer Dr Farooq Ali Rabbani ko WhatsApp par share kar dein: 03144081516\n' +
     'Slip download karne ka tareeqa: pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download karein. Apna record yahin se lene ke liye mujhe apna **pura naam** ya **roll number** likh dein, maslan "ابو بکر صدیق" ya "1-6010183", main naam, walid ka naam, class aur roll number bata dunga.\n' +
     `Website par slip yahan se download karein: ${SLIPS_LINK}`
   );
@@ -1433,6 +1433,12 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
     && has(q, ['kaise', 'kesy', 'kese', 'kahan', 'karoon', 'karun', 'karna', 'how', 'where',
       'کیسے', 'کہاں', 'کروں', 'کریں', 'کرنا', 'کدھر'])) {
     topics.push('where');
+  }
+  add('why', ['kyun roki', 'kyon roki', 'kyun withheld', 'withheld kyun', 'slip kyun nahi', 'slips kyun nahi', 'wajah kia hai', 'wajah kya hai', 'why withheld', 'why is my slip', 'why are slips', 'why is the slip', 'کیوں روکی', 'سلپ کیوں', 'وجہ کیا', 'کیوں نہیں ملی']);
+  if (!topics.includes('why')
+    && has(q, ['kyun', 'kyon', 'why', 'کیوں', 'wajah', 'وجہ', 'reason'])
+    && has(q, ['roki', 'withheld', 'nahi mili', 'nahi aya', 'nahi aayi', 'روکی', 'نہیں ملی', 'wajah', 'وجہ', 'reason'])) {
+    topics.push('why');
   }
   add('print', ['print', 'پرنٹ']);
   add('bring', ['saath lana', 'sath lana', 'saath le kar', 'exam din', 'imtihan ke din', 'bring', 'ساتھ لانا', 'ساتھ لے کر', 'امتحان کے دن']);
@@ -1455,16 +1461,20 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
   const out: string[] = [];
   for (const t of topics) {
     if (t === 'when') out.push(anySlip
-      ? L('156 سلپس تیار ہیں (76 طلبہ، 80 طالبات) اور 65 سلپس روکی ہوئی ہیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس جاری ہو چکی ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی جاری ہو گئی ہیں، اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔',
-          '156 slips ready hain (76 talba, 80 talibaat), baqi 65 slips withheld hain. Aaliya, Aamma aur Almiya Awwal o Dom ki slips jaari ho chuki hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain, apna naam ya roll number likhein to download link de dunga. Baqi classes ki slips abhi Wafaq portal par roki hui hain.',
-          '156 slips are ready (76 male, 80 female) and 65 slips are withheld. Slips of Aaliya, Aamma and Almiya Awwal o Dom have been issued, and slips of 8 Shahada Aalmiya Qadeem Fuzala students have also been issued. Write your name or roll number and I will give the download link. Slips of the remaining classes are currently withheld on the Wafaq portal.')
+      ? L('156 سلپس تیار ہیں (76 طلبہ، 80 طالبات) اور 65 سلپس روکی ہوئی ہیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس جاری ہو چکی ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی جاری ہو گئی ہیں، اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ باقی 65 سلپس اس لیے روکی ہوئی ہیں کیونکہ ان کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ تمام 221 کے رول نمبر ویب سائٹ پر موجود ہیں۔',
+          '156 slips ready hain (76 talba, 80 talibaat), baqi 65 slips withheld hain. Aaliya, Aamma aur Almiya Awwal o Dom ki slips jaari ho chuki hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain, apna naam ya roll number likhein to download link de dunga. Baqi 65 slips is liye roki hui hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Tamam 221 ke roll number website par maujood hain.',
+          '156 slips are ready (76 male, 80 female) and 65 slips are withheld. Slips of Aaliya, Aamma and Almiya Awwal o Dom have been issued, and slips of 8 Shahada Aalmiya Qadeem Fuzala students have also been issued. Write your name or roll number and I will give the download link. The remaining 65 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record; each slip will be issued once the photo entry is complete. Roll numbers of all 221 students are shown on the website.')
       : L('رول نمبر سلپس ابھی جاری نہیں ہوئیں، ان شاء اللہ چند دنوں میں آ رہی ہیں (Coming Soon)۔ کوئی پکی تاریخ ابھی نہیں دی گئی، جاری ہوتے ہی اسی ویب سائٹ پر ڈاؤن لوڈ ہو سکیں گی۔',
           'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon). Koi pakki date abhi nahi di gayi, jaari hotay hi isi website par download ho sakengi.',
           'Roll number slips are not issued yet, coming soon in shaa Allah. No confirmed date has been given yet; once issued they will be downloadable from this website.'));
     if (t === 'where') out.push(L(
-      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ بٹن دبائیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس تیار ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی تیار ہیں، باقی کلاسوں کی سلپس ابھی وفاق پورٹل پر روکی ہوئی ہیں۔`,
-      `Slip yahan se milegi: ${SLIPS_LINK} — pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download, phir download button dabayein. Aaliya, Aamma aur Almiya Awwal o Dom ki slips tayyar hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi tayyar hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.`,
-      `Get your slip here: ${SLIPS_LINK} — first select your class, then select Tulba or Talabat, then select your name and press the download button. 156 slips are ready (76 male, 80 female) and can be downloaded; 65 slips are currently withheld on the Wafaq portal.`));
+      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ بٹن دبائیں۔ عالیہ، عامہ اور عالمیہ اول و دوم کی سلپس تیار ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی تیار ہیں، باقی 65 سلپس اس لیے روکی ہوئی ہیں کیونکہ ان کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تمام 221 کے رول نمبر ویب سائٹ پر موجود ہیں۔`,
+      `Slip yahan se milegi: ${SLIPS_LINK} — pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download, phir download button dabayein. Aaliya, Aamma aur Almiya Awwal o Dom ki slips tayyar hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi tayyar hain, baqi 65 slips is liye roki hui hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tamam 221 ke roll number website par maujood hain.`,
+      `Get your slip here: ${SLIPS_LINK} — first select your class, then select Tulba or Talabat, then select your name and press the download button. 156 slips are ready (76 male, 80 female) and can be downloaded; 65 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record, and roll numbers of all 221 students are shown on the website.`));
+    if (t === 'why') out.push(L(
+      '65 سلپس اس لیے روکی ہوئی ہیں کیونکہ ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے۔ تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ تمام 221 طلبہ و طالبات کے رول نمبر ویب سائٹ پر موجود ہیں، 156 سلپس تیار ہیں اور ڈاؤن لوڈ ہو سکتی ہیں۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: 03144081516۔ سلپ کے لیے پہلے کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں: ' + SLIPS_LINK,
+      '65 slips is liye roki hui hain kyun ke un talba o talibaat ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai. Tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Tamam 221 talba o talibaat ke roll number website par maujood hain, 156 slips ready hain aur download ho sakti hain. Jin ki slip roki hui hai woh apni tasveer Dr Farooq Ali Rabbani ko WhatsApp par share kar dein: 03144081516. Slip ke liye pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein: ' + SLIPS_LINK,
+      '65 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record. Each slip will be issued once the photo entry is complete. Roll numbers of all 221 students are shown on the website, and 156 slips are ready to download. Students whose slip is withheld should share their photo with Dr Farooq Ali Rabbani on WhatsApp: 03144081516. To get a slip, first select your class, then select Tulba or Talabat, then select your name and press the download button: ' + SLIPS_LINK));
     if (t === 'print') out.push(L(
       'سلپ ڈاؤن لوڈ کر کے پرنٹ نکال لیں اور امتحان کے دن ساتھ لے کر آئیں۔',
       'Slip download kar ke print nikal lein aur imtihan ke din saath le kar aayein.',
@@ -1650,7 +1660,7 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
         (found.length > shown.length
           ? `\nMazeed ${found.length - shown.length} records bhi hain, pura naam ya roll number likhne se exact record mil jayega.`
           : '') +
-        '\n156 slips ready hain (76 talba, 80 talibaat), baqi 65 slips withheld hain, baqi classes ki slips abhi Wafaq portal par roki hui hain.\n' +
+        '\n156 slips ready hain (76 talba, 80 talibaat), baqi 65 slips withheld hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tamam 221 ke roll number website par maujood hain.\n' +
         `Website par class, Tulba/Talabat aur naam select kar ke slip download karein: ${SLIPS_LINK}` + (faq ? '\n\n' + faq : ''),
       chips: SLIP_CHIPS,
     };
@@ -2033,7 +2043,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     push('result', posOf(q, ['result', 'roll']),
       '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai. ' +
       'Jamia Sher-e-Rabbani ke Wafaq ul Madaris Al Islamiya Al Rizviya Gazette 2027 ki slip download karne ke liye pehle class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download karein: ' + SLIPS_LINK + ' ' +
-      '156 slips ready hain (76 talba, 80 talibaat) aur download ho sakti hain, baqi 65 slips abhi Wafaq portal par withheld (roki hui) hain. Mujhe apna naam ya roll number likh dein to main yahin record aur download link bata deta hoon.');
+      '156 slips ready hain (76 talba, 80 talibaat) aur download ho sakti hain, baqi 65 slips withheld (roki hui) hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tamam 221 ke roll number website par maujood hain. Mujhe apna naam ya roll number likh dein to main yahin record aur download link bata deta hoon.');
   }
   if (wantsNews) {
     push('news', posOf(q, ['news', 'khabar', 'event']),
