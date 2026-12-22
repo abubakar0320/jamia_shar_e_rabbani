@@ -16,8 +16,8 @@ export default function Page() {
   (async () => {
    try {
     // @ts-ignore - loaded from CDN at runtime
-    const pdfjs = await import(/* webpackIgnore: true */ "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.mjs");
-    pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.mjs";
+    const pdfjs = await import("pdfjs-dist");
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
     const doc = await pdfjs.getDocument({ data: bytes.slice() }).promise;
     const out: string[] = [];
     for (let p = 1; p <= doc.numPages; p++) {
