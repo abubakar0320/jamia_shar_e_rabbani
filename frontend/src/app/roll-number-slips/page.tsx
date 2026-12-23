@@ -242,7 +242,6 @@ export default function RollNumberSlipsPage() {
             </div>
           </section>
            
-        </div>
         {shown && (
           <section
             id="slip-result"
