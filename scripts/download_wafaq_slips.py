@@ -38,7 +38,7 @@ def patch_page():
     p.write_text(s); print('Page patched with year filter.')
 
 def main():
-    user = input('Wafaq affiliation / username [01224]: ').strip() or '01224'
+    user = input('Wafaq email or username: ').strip() 
     pw = getpass.getpass('Wafaq password (hidden, not saved): ')
     all_rows, api_log = [], []
     with sync_playwright() as p:
