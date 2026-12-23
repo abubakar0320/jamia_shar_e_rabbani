@@ -13,6 +13,7 @@ import {
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { wafaqGazette2027 } from '@/data/wafaqGazette2027';
+import { wafaqGazette2026 } from '@/data/wafaqGazette2026';
 import { jamiaOfficialStamp } from '@/data/jamiaOfficialStamp';
 
 type Candidate = (typeof wafaqGazette2027)[number];
@@ -34,6 +35,8 @@ const primaryButtonClass =
 
 export default function RollNumberSlipsPage() {
   /* Class, gender and name (priority): class select, then student name select, then search. */
+  const [selectedYear, setSelectedYear] = useState<'2027' | '2026'>('2027');
+  const candidates = selectedYear === '2026' ? wafaqGazette2026 : wafaqGazette2027;
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedStudent, setSelectedStudent] = useState(''); const [selectedGender, setSelectedGender] = useState('');
   /* Option 2 (secondary): search by name when the class is not known. */
@@ -45,12 +48,12 @@ export default function RollNumberSlipsPage() {
   const [previewError, setPreviewError] = useState(false);
 
   const readyCount = useMemo(
-    () => wafaqGazette2027.filter((c) => c.slipUrl).length,
-    [],
+    () => candidates.filter((c) => c.slipUrl).length,
+    [candidates],
   );
-  const withheldCount = wafaqGazette2027.length - readyCount;
+  const withheldCount = candidates.length - readyCount;
 
-  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const CLASS_ORDER = ['عامہ اول','عامہ دوم','خاصہ اول','خاصہ دوم','عالیہ اول','عالیہ دوم','عالمیہ اول','عالمیہ دوم','خصوصی عالمیہ اول','خصوصی عالمیہ دوم','الشھادۃ العالمیۃ (قدیم فضلاء)','تخصص فی الفقہ سال اول','تخصص فی الفقہ سال دوم','تخصص فی الحدیث سال دوم']; const baseClasses = useMemo(() => [...new Set(wafaqGazette2027.map((c) => baseClassOf(c.program)))].sort((a, b) => { const ia = CLASS_ORDER.indexOf(a); const ib = CLASS_ORDER.indexOf(b); return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib); }), []); const gendersInClass = useMemo(() => [...new Set(wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? wafaqGazette2027.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [selectedClass, selectedGender]);
+  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const CLASS_ORDER = ['عامہ اول','عامہ دوم','خصوصی عامہ دوم','خاصہ اول','خاصہ دوم','خصوصی خاصہ دوم','عالیہ اول','عالیہ دوم','عالمیہ اول','عالمیہ دوم','خصوصی عالمیہ اول','خصوصی عالمیہ دوم','الشھادۃ العالمیۃ (قدیم فضلاء)','تخصص فی الحدیث سال اول','تخصص فی الحدیث سال دوم','تخصص فی الفقہ سال اول','تخصص فی الفقہ سال دوم','تخصص فی الاقتصاد الاسلامی (سال اول)','تخصص فی الاقتصاد الاسلامی (سال دوم)']; const baseClasses = useMemo(() => [...new Set(candidates.map((c) => baseClassOf(c.program)))].sort((a, b) => { const ia = CLASS_ORDER.indexOf(a); const ib = CLASS_ORDER.indexOf(b); return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib); }), [candidates]); const gendersInClass = useMemo(() => [...new Set(candidates.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [candidates, selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? candidates.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [candidates, selectedClass, selectedGender]);
   const classCandidate = useMemo(
     () => classStudents.find((c) => c.rollNumber === selectedStudent) ?? null,
     [classStudents, selectedStudent],
@@ -117,15 +120,14 @@ export default function RollNumberSlipsPage() {
               رول نمبر سلپس — وفاق المدارس الاسلامیہ الرضویہ
             </h2>
             <p className="mt-1 text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-[#8a6d1f]">
-              Wafaq-ul-Madaris Annual Examination 2027
+              Wafaq-ul-Madaris Annual Examination {selectedYear}
             </p>
             <p
               className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-[2.1] text-slate-700"
               style={nastaliq}
               dir="rtl"
             >
-              پہلے اپنی کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام
-              چنیں — سلپ فوراً نظر آئے گی اور ڈاؤن لوڈ بھی ہو سکے گی۔
+              پہلے سال منتخب کریں، پھر اپنی کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام چنیں — سلپ فوراً نظر آئے گی اور ڈاؤن لوڈ بھی ہو سکے گی۔
                
             </p>
             <div
@@ -134,7 +136,7 @@ export default function RollNumberSlipsPage() {
               style={nastaliq}
             >
               <span className="rounded-full bg-[#14532d]/10 px-3 py-1 text-[#14532d]">
-                کل طلبہ: {wafaqGazette2027.length}
+                کل طلبہ: {candidates.length}
               </span>
               <span className="rounded-full bg-[#14532d]/10 px-3 py-1 text-[#14532d]">
                 کلاسز: {baseClasses.length}
@@ -148,7 +150,7 @@ export default function RollNumberSlipsPage() {
             </div>
           </div>
         </div>
-        <div className="mx-auto mt-8 grid max-w-2xl gap-5" dir="rtl"><div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900 shadow-sm" style={nastaliq}><p className="mb-1 font-bold leading-[2.1]">جن طلبہ و طالبات کی سلپ روکی ہوئی ہے، وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: <a href="https://wa.me/923144081516" target="_blank" rel="noreferrer" dir="ltr" className="inline-block rounded-lg bg-[#14532d] px-3 py-1 font-extrabold text-white">03144081516</a> کسی بھی مسئلے کی صورت میں اسی نمبر پر رابطہ کریں۔</p><p className="text-lg font-bold leading-[2]">اہم اطلاع: 32 طلبہ و طالبات کی رول نمبر سلپس روکی ہوئی ہیں۔</p><p className="mt-1 leading-[2.1]">ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، اسی لیے ان کی سلپ ابھی روکی ہوئی ہے۔ تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔</p></div>
+        <div className="mx-auto mt-8 grid max-w-2xl gap-5" dir="rtl"><div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900 shadow-sm" style={nastaliq}><p className="mb-1 font-bold leading-[2.1]">اہم اطلاع: {withheldCount} طلبہ و طالبات کی رول نمبر سلپس {selectedYear === '2027' ? 'روکی ہوئی ہیں' : 'ابھی جاری نہیں ہوئیں'}۔</p><p className="text-lg font-bold leading-[2]">{selectedYear === '2027' ? 'ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: ' : 'ان طلبہ و طالبات کی سلپ وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئی، پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے۔ جیسے ہی پورٹل سے سلپ جاری ہوگی، یہیں شامل کر دی جائے گی، ان شاء اللہ۔ کسی بھی مسئلے کی صورت میں ڈاکٹر فاروق علی ربانی سے واٹس ایپ پر رابطہ کریں: '}<a href="https://wa.me/923144081516" target="_blank" rel="noreferrer" dir="ltr" className="inline-block rounded-lg bg-[#14532d] px-3 py-1 font-extrabold text-white">03144081516</a></p></div></div>
           <section
             className="rounded-2xl border border-[#c9a227]/50 bg-white p-5 shadow-sm sm:p-6"
             aria-label="کلاس، طلبہ یا طالبات اور نام منتخب کر کے سلپ دیکھیں"
@@ -164,17 +166,23 @@ export default function RollNumberSlipsPage() {
               className="mb-5 text-sm leading-[2] text-slate-600"
               style={nastaliq}
             >
-              پہلے کلاس چنیں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد
-              نام چنیں — سلپ فوراً نظر آئے گی۔
+              پہلے سال چنیں، پھر کلاس چنیں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام چنیں — سلپ فوراً نظر آئے گی۔
             </p>
             <div className="space-y-4">
+              <div>
+                <label htmlFor="slip-year" className={labelClass} style={nastaliq}>۱۔ سال منتخب کریں</label>
+                <select id="slip-year" value={selectedYear} onChange={(e) => { setSelectedYear(e.target.value as '2027' | '2026'); setSelectedClass(''); setSelectedGender(''); setSelectedStudent(''); setShown(null); }} className={inputClass} style={nastaliq}>
+                  <option value="2027">2027</option>
+                  <option value="2026">2026</option>
+                </select>
+              </div>
               <div>
                 <label
                   htmlFor="slip-class"
                   className={labelClass}
                   style={nastaliq}
                 >
-                  ۱۔ کلاس منتخب کریں
+                  ۲۔ کلاس منتخب کریں
                 </label>
                 <select
                   id="slip-class"
@@ -195,7 +203,7 @@ export default function RollNumberSlipsPage() {
                   ))}
                 </select>
               </div>
-              <div><label htmlFor="slip-gender" className={labelClass} style={nastaliq}>۲۔ طلبہ یا طالبات منتخب کریں</label><select id="slip-gender" className={inputClass} style={nastaliq} value={selectedGender} disabled={!selectedClass} onChange={(e) => { setSelectedGender(e.target.value); setSelectedStudent(''); setShown(null); }}><option value="">{selectedClass ? '— طلبہ / طالبات چنیں —' : '— پہلے کلاس چنیں —'}</option>{gendersInClass.map((g) => (<option key={g} value={g}>{g}</option>))}</select></div><div><label htmlFor="slip-student" className={labelClass} style={nastaliq}>۳۔ نام منتخب کریں</label>
+              <div><label htmlFor="slip-gender" className={labelClass} style={nastaliq}>۳۔ طلبہ یا طالبات منتخب کریں</label><select id="slip-gender" className={inputClass} style={nastaliq} value={selectedGender} disabled={!selectedClass} onChange={(e) => { setSelectedGender(e.target.value); setSelectedStudent(''); setShown(null); }}><option value="">{selectedClass ? '— طلبہ / طالبات چنیں —' : '— پہلے کلاس چنیں —'}</option>{gendersInClass.map((g) => (<option key={g} value={g}>{g}</option>))}</select></div><div><label htmlFor="slip-student" className={labelClass} style={nastaliq}>۴۔ نام منتخب کریں</label>
                 <select
                   id="slip-student"
                   value={selectedStudent}
@@ -212,7 +220,7 @@ export default function RollNumberSlipsPage() {
                   </option>
                   {classStudents.map((candidate) => (
                     <option
-                      key={candidate.rollNumber}
+                      key={`${selectedYear}-${candidate.rollNumber}`}
                       value={candidate.rollNumber}
                     >
                       {candidate.candidateName} — {candidate.fatherName}
@@ -229,12 +237,11 @@ export default function RollNumberSlipsPage() {
                 style={nastaliq}
               >
                 <Search className="h-5 w-5" aria-hidden="true" />
-                ۴۔ سلپ دکھائیں
+                ۵۔ سلپ دکھائیں
               </button>
             </div>
           </section>
            
-        </div>
         {shown && (
           <section
             id="slip-result"
@@ -324,8 +331,8 @@ export default function RollNumberSlipsPage() {
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}{' '}
                   <img
-                    key={shown.rollNumber}
-                    src={`/slips-2027/preview/${shown.rollNumber}.jpg`}
+                    key={`${selectedYear}-${shown.rollNumber}`}
+                    src={shownSlipPath.replace(/\/([^/]+)\.pdf$/, '/preview/$1.jpg')}
                     alt={`${shown.candidateName} — رول نمبر سلپ`}
                     loading="lazy"
                     onLoad={() => setPreviewLoaded(true)}
@@ -341,11 +348,10 @@ export default function RollNumberSlipsPage() {
                   style={nastaliq}
                 >
                   <FileText className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  اس طالب علم کی سلپ ابھی روکی گئی ہے۔
+                  {selectedYear === '2027' ? 'اس طالب علم کی سلپ ابھی روکی گئی ہے۔' : 'اس طالب علم کی سلپ وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئی۔'}
                 </p>
                 <p className="mt-1 text-sm leading-[2]" style={nastaliq}>
-                  براہ کرم جامعہ کے دفتر سے رابطہ کریں۔ بقایا جات یا کاغذات مکمل
-                  ہونے پر سلپ یہیں جاری کر دی جائے گی۔
+                  {selectedYear === '2027' ? 'براہ کرم جامعہ کے دفتر سے رابطہ کریں۔ تصویر کا اندراج مکمل ہونے پر سلپ یہیں جاری کر دی جائے گی۔' : 'پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے۔ جیسے ہی سلپ جاری ہوگی، یہیں شامل کر دی جائے گی، ان شاء اللہ۔'}
                 </p>
               </div>
             )}
