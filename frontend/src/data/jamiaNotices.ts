@@ -25,11 +25,3 @@ export const jamiaNotices = [
     note: "",
   },
 ];
-
-// Latest fee poster, shown first in the notice popup.
-jamiaNotices.unshift({
-  id: "fee-poster",
-  title: "اہم اطلاع: جامعہ فیس پوسٹر",
-  desc: "براہ کرم جامعہ کی فیس سے متعلق تازہ پوسٹر ملاحظہ فرمائیں۔",
-  note: "",
-});
