@@ -119,6 +119,13 @@ export default function RollNumberSlipsPage() {
             >
               رول نمبر سلپس — وفاق المدارس الاسلامیہ الرضویہ
             </h2>
+            <p
+              className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#14532d] leading-[1.9]"
+              style={nastaliq}
+              dir="rtl"
+            >
+              جامعہ کے کل 1006 طلبہ و طالبات
+            </p>
             <p className="mt-1 text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-[#8a6d1f]">
               Wafaq-ul-Madaris Annual Examination {selectedYear}
             </p>
