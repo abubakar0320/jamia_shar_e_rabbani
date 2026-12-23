@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Download ALL Wafaq slips 2024-2027. Password via getpass (hidden)."""
+"""Download ALL Wafaq slips 2024-2027. Run: xvfb-run -a python3 scripts/download_wafaq_slips.py
+Password via getpass (hidden)."""
 import getpass, json, re, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,12 +13,29 @@ except ImportError:
     from playwright.sync_api import sync_playwright
 
 def rows_data(page):
-    return page.evaluate("""() => {
-      let trs=[...document.querySelectorAll('tbody tr')];
-      if(!trs.length) trs=[...document.querySelectorAll('table tr')];
-      if(!trs.length) trs=[...document.querySelectorAll('[role=row]')];
-      return trs.map(tr=>[...tr.querySelectorAll('td,th,[role=cell],[role=gridcell]')].map(td=>td.innerText.trim()));
-    }""")
+    return page.evaluate("""() => {let t=[...document.querySelectorAll('tbody tr')]; if(!t.length)t=[...document.querySelectorAll('table tr')]; if(!t.length)t=[...document.querySelectorAll('[role=row]')]; return t.map(tr=>[...tr.querySelectorAll('td,th,[role=cell]')].map(td=>td.innerText.trim()));}""")
+
+def is_cf(page):
+    try:
+        body = page.locator('body').inner_text(timeout=3000)
+    except Exception:
+        body = ''
+    return 'Just a moment' in page.title() or 'Verify you are human' in body or 'needs to review the security' in body
+
+def wait_cf(page, label=''):
+    for i in range(60):
+        if not is_cf(page): return True
+        print(label, 'Cloudflare check, waiting', i, flush=True)
+        for fr in page.frames:
+            try:
+                cb = fr.locator("input[type='checkbox']")
+                if cb.count(): cb.first.click(timeout=2000)
+            except Exception: pass
+        try:
+            page.mouse.click(320, 300)
+        except Exception: pass
+        page.wait_for_timeout(5000)
+    return not is_cf(page)
 
 def patch_page():
     p = ROOT / 'frontend/src/app/roll-number-slips/page.tsx'
@@ -38,15 +56,16 @@ def patch_page():
     p.write_text(s); print('Page patched with year filter.')
 
 def main():
-    user = input('Wafaq email or username: ').strip() 
+    user = input('Wafaq email or username: ').strip()
     pw = getpass.getpass('Wafaq password (hidden, not saved): ')
     all_rows, api_log = [], []
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False, args=['--no-sandbox'])
-        page = browser.new_context(accept_downloads=True).new_page()
+        ctx = p.chromium.launch_persistent_context('/tmp/wafaq-profile', headless=False, args=['--no-sandbox'], accept_downloads=True)
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.on('response', lambda r: api_log.append(f'{r.status} {r.url}') if 'wafaq' in r.url else None)
         page.goto('https://portal.wafaq.edu.pk/', wait_until='domcontentloaded', timeout=120000)
-        for _ in range(60):
+        wait_cf(page, 'login')
+        for _ in range(20):
             if page.locator("input[type='password']").count() or 'gazette' in page.url: break
             page.wait_for_timeout(3000)
         print('Login page:', page.url, page.title())
@@ -54,18 +73,32 @@ def main():
             txt = page.locator("input:not([type='password']):not([type='hidden']):not([type='checkbox'])")
             if txt.count(): txt.first.fill(user)
             page.locator("input[type='password']").first.fill(pw); pw = ''
-            btn = page.locator("button[type='submit'], input[type='submit'], button:has-text('Login'), button:has-text('Sign')")
+            btn = page.locator("button[type='submit'], input[type='submit'], button:has-text('Sign in'), button:has-text('Login')")
             (btn.first if btn.count() else page.locator('button').last).click()
-            page.wait_for_timeout(8000)
+            page.wait_for_timeout(8000); wait_cf(page, 'after-login')
         print('After login:', page.url, page.title())
         if page.locator("input[type='password']").count():
-            print('LOGIN FAILED - check password and run again.'); return 1
+            print('LOGIN FAILED - check email/password and run again.'); return 1
         print('Logged in.')
+        page.goto('https://portal.wafaq.edu.pk/gazette/list', wait_until='domcontentloaded', timeout=120000)
+        wait_cf(page, 'gazette')
         for year, expected in EXPECTED.items():
-            page.goto(f'https://portal.wafaq.edu.pk/gazette/list?year={year}', wait_until='domcontentloaded', timeout=120000)
+            # Use session filter on the page instead of direct year URL
+            selected = False
+            for sel in page.locator('select').all():
+                try:
+                    opts = [o.strip() for o in sel.locator('option').all_inner_texts()]
+                    match = [o for o in opts if str(year) in o]
+                    if match:
+                        sel.select_option(label=match[0]); selected = True; page.wait_for_timeout(5000); break
+                except Exception: pass
+            if not selected:
+                page.goto(f'https://portal.wafaq.edu.pk/gazette/list?year={year}', wait_until='domcontentloaded', timeout=120000)
+            wait_cf(page, str(year))
             for _ in range(20):
                 page.wait_for_timeout(3000)
                 if len(rows_data(page)) > 1: break
+                if is_cf(page): wait_cf(page, str(year))
             print(year, 'url', page.url, 'title', page.title(), 'rows', len(rows_data(page)))
             try:
                 body = page.locator('body').inner_text(timeout=5000)
@@ -77,7 +110,7 @@ def main():
                 try:
                     opts = [o.strip() for o in sel.locator('option').all_inner_texts()]
                     big = [o for o in opts if o in ('100', '50')]
-                    if big: sel.select_option(label=big[0]); page.wait_for_timeout(4000)
+                    if big: sel.select_option(label=big[0]); page.wait_for_timeout(4000); wait_cf(page, str(year))
                 except Exception: pass
             outdir = ROOT / 'frontend' / 'public' / f'slips-{year}'
             outdir.mkdir(parents=True, exist_ok=True)
@@ -123,9 +156,9 @@ def main():
                 if len(seen) >= expected: break
                 nxt = page.locator("button:has-text('Next'), a:has-text('Next')")
                 if not nxt.count() or not nxt.first.is_enabled() or new == 0: break
-                nxt.first.click(); page.wait_for_timeout(4000)
+                nxt.first.click(); page.wait_for_timeout(4000); wait_cf(page, str(year))
             print(year, 'collected', len(seen), 'expected', expected)
-        browser.close()
+        ctx.close()
     (ROOT / 'scripts' / 'debug_api_log.txt').write_text('\n'.join(api_log[-200:]))
     counts = {y: sum(1 for r in all_rows if r['year'] == y) for y in EXPECTED}
     ready = {y: sum(1 for r in all_rows if r['year'] == y and r['slipUrl']) for y in EXPECTED}
