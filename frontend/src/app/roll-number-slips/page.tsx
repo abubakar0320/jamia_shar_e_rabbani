@@ -53,7 +53,7 @@ export default function RollNumberSlipsPage() {
   );
   const withheldCount = candidates.length - readyCount;
 
-  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const CLASS_ORDER = ['عامہ اول','عامہ دوم','خصوصی عامہ دوم','خاصہ اول','خاصہ دوم','خصوصی خاصہ دوم','عالیہ اول','عالیہ دوم','عالمیہ اول','عالمیہ دوم','خصوصی عالمیہ اول','خصوصی عالمیہ دوم','الشھادۃ العالمیۃ (قدیم فضلاء)','تخصص فی الحدیث سال اول','تخصص فی الحدیث سال دوم','تخصص فی الفقہ سال اول','تخصص فی الفقہ سال دوم','تخصص فی الاقتصاد الاسلامی (سال اول)','تخصص فی الاقتصاد الاسلامی (سال دوم)']; const baseClasses = useMemo(() => [...new Set(candidates.map((c) => baseClassOf(c.program)))].sort((a, b) => { const ia = CLASS_ORDER.indexOf(a); const ib = CLASS_ORDER.indexOf(b); return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib); }), [candidates]); const gendersInClass = useMemo(() => [...new Set(candidates.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [candidates, selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? candidates.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [candidates, selectedClass, selectedGender]);
+  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const CLASS_ORDER = ['عامہ اول','عامہ دوم','خاصہ اول','خاصہ دوم','عالیہ اول','عالیہ دوم','عالمیہ اول','عالمیہ دوم','خصوصی عامہ دوم','خصوصی خاصہ دوم','خصوصی عالمیہ اول','خصوصی عالمیہ دوم','الشھادۃ العالمیۃ (قدیم فضلاء)','تخصص فی الحدیث سال اول','تخصص فی الحدیث سال دوم','تخصص فی الفقہ سال اول','تخصص فی الفقہ سال دوم','تخصص فی الاقتصاد الاسلامی (سال اول)','تخصص فی الاقتصاد الاسلامی (سال دوم)']; const baseClasses = useMemo(() => [...new Set(candidates.map((c) => baseClassOf(c.program)))].sort((a, b) => { const ia = CLASS_ORDER.indexOf(a); const ib = CLASS_ORDER.indexOf(b); return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib); }), [candidates]); const gendersInClass = useMemo(() => [...new Set(candidates.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [candidates, selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? candidates.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [candidates, selectedClass, selectedGender]);
   const classCandidate = useMemo(
     () => classStudents.find((c) => c.rollNumber === selectedStudent) ?? null,
     [classStudents, selectedStudent],
@@ -119,6 +119,13 @@ export default function RollNumberSlipsPage() {
             >
               رول نمبر سلپس — وفاق المدارس الاسلامیہ الرضویہ
             </h2>
+            <p
+              className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#14532d] leading-[1.9]"
+              style={nastaliq}
+              dir="rtl"
+            >
+              جامعہ کے کل 1006 طلبہ و طالبات
+            </p>
             <p className="mt-1 text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-[#8a6d1f]">
               Wafaq-ul-Madaris Annual Examination {selectedYear}
             </p>
