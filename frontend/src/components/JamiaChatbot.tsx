@@ -1504,15 +1504,12 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
     lang === 'urdu' ? urdu : lang === 'english' ? english : roman;
   const out: string[] = [];
   for (const t of topics) {
-    if (t === 'when') out.push(slipYearsText(year, lang) + '
-' + L('اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ تمام طلبہ و طالبات کے رول نمبر ویب سائٹ پر موجود ہیں۔', 'Apna naam ya roll number likhein to download link de dunga. Tamam talba o talibaat ke roll number website par maujood hain.', 'Write your name or roll number and I will give the download link. Roll numbers of all students are shown on the website.'));
+    if (t === 'when') out.push(slipYearsText(year, lang) + '\n' + L('اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ تمام طلبہ و طالبات کے رول نمبر ویب سائٹ پر موجود ہیں۔', 'Apna naam ya roll number likhein to download link de dunga. Tamam talba o talibaat ke roll number website par maujood hain.', 'Write your name or roll number and I will give the download link. Roll numbers of all students are shown on the website.'));
     if (t === 'where') out.push(L(
       `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے سال${year ? ' ' + year : ''} منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں۔`,
       `Slip yahan se milegi: ${SLIPS_LINK} — pehle saal${year ? ' ' + year : ''} select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein.`,
-      `Get your slip here: ${SLIPS_LINK} — first select year${year ? ' ' + year : ''}, then select your class, then select Tulba or Talabat, then select your name and press the download button.`) + '
-' + slipYearsText(year, lang));
-    if (t === 'why') out.push(slipYearsText(year, lang) + '
-' + L('سلپ کے لیے پہلے سال منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں: ' + SLIPS_LINK, 'Slip ke liye pehle saal select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein: ' + SLIPS_LINK, 'To get a slip, first select your year, then select your class, then select Tulba or Talabat, then select your name and press the download button: ' + SLIPS_LINK));
+      `Get your slip here: ${SLIPS_LINK} — first select year${year ? ' ' + year : ''}, then select your class, then select Tulba or Talabat, then select your name and press the download button.`) + '\n' + slipYearsText(year, lang));
+    if (t === 'why') out.push(slipYearsText(year, lang) + '\n' + L('سلپ کے لیے پہلے سال منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں: ' + SLIPS_LINK, 'Slip ke liye pehle saal select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein: ' + SLIPS_LINK, 'To get a slip, first select your year, then select your class, then select Tulba or Talabat, then select your name and press the download button: ' + SLIPS_LINK));
     if (t === 'print') out.push(L(
       'سلپ ڈاؤن لوڈ کر کے پرنٹ نکال لیں اور امتحان کے دن ساتھ لے کر آئیں۔',
       'Slip download kar ke print nikal lein aur imtihan ke din saath le kar aayein.',
