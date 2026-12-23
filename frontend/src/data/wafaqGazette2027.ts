@@ -1,13 +1,12 @@
 // Wafaq-ul-Madaris Gazette 2027 candidates (affiliation 01224).
 // Source: portal.wafaq.edu.pk gazette list, year 2027, extracted 17 Dec 2026.
 // Slips issued 20 Dec 2026, Khasa Awwal 4 more released 21 Dec 2026,
-// Takhassus fil Fiqh Dom 14 more released 22 Dec 2026, Khasa Dom 1 and
-// Khususi Almiya Awwal 14 more released 23 Dec 2026:
-// 189 slips (109 male + 80 female)
+// Takhassus fil Fiqh Dom 14 more released 22 Dec 2026:
+// 174 slips (94 male + 80 female)
 // downloaded from the portal and hosted at /slips-2027/<roll>.pdf.
-// The remaining 32 slips are withheld on the Wafaq portal
-// (Takhassus fil Hadith Dom, Takhassus fil Fiqh Awwal,
-// Khususi Almiya Dom and 1 Qadeem Fuzala), slipUrl null.
+// The remaining 47 slips are withheld on the Wafaq portal
+// (Khasa Dom, Takhassus fil Hadith Dom, Takhassus fil Fiqh Awwal,
+// Khususi Almiya classes and 1 Qadeem Fuzala), slipUrl null.
 
 export interface WafaqCandidate {
   rollNumber: string;
@@ -18,6 +17,7 @@ export interface WafaqCandidate {
   affiliationNumber: string;
   program: string;
   slipUrl: string | null;
+  withheldReason?: 'photo' | 'generation' | 'unknown';
 }
 
 export const wafaqGazette2027: WafaqCandidate[] = [
