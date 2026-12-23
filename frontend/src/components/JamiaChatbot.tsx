@@ -1256,6 +1256,31 @@ const SLIPS_LINK = 'https://jamiashererabbani.com/roll-number-slips';
 const wafaqGazetteAllYears: WafaqCandidate[] = [...wafaqGazette2027, ...wafaqGazette2026];
 const ready2026 = wafaqGazette2026.filter((x) => x.slipUrl).length;
 const withheld2026 = wafaqGazette2026.length - ready2026;
+const ready2027 = wafaqGazette2027.filter((x) => x.slipUrl).length;
+const withheld2027 = wafaqGazette2027.length - ready2027;
+// Sawal mein saal likha ho to jawab sirf usi saal ka, warna dono saal ka.
+function slipYearOf(q: string): '2026' | '2027' | null {
+  const y26 = q.includes('2026') || q.includes('۲۰۲۶');
+  const y27 = q.includes('2027') || q.includes('۲۰۲۷');
+  if (y26 && !y27) return '2026';
+  if (y27 && !y26) return '2027';
+  return null;
+}
+function slipYearLine(year: '2026' | '2027', lang: SlipLang): string {
+  if (year === '2026') return lang === 'urdu'
+    ? `2026 میں کل ${wafaqGazette2026.length} طلبہ و طالبات ہیں، ${ready2026} سلپس تیار ہیں اور ${withheld2026} سلپس وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئیں کیونکہ پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے، تصویر والی وجہ نہیں ہے۔ جیسے ہی پورٹل سے سلپ جاری ہوگی یہیں شامل کر دی جائے گی، ان شاء اللہ۔ کسی مسئلے کی صورت میں ڈاکٹر فاروق علی ربانی سے واٹس ایپ پر رابطہ کریں: 03144081516`
+    : lang === 'english'
+    ? `In 2026 there are ${wafaqGazette2026.length} students, ${ready2026} slips are ready and ${withheld2026} slips have not been issued yet from the Wafaq ul Madaris Al Islamiya Al Rizviya portal because the portal shows an error while generating them; it is not a photo issue. Each slip will be added here as soon as the portal issues it, in shaa Allah. For any issue contact Dr Farooq Ali Rabbani on WhatsApp: 03144081516`
+    : `2026 mein kul ${wafaqGazette2026.length} talba o talibaat hain, ${ready2026} slips ready hain aur ${withheld2026} slips Wafaq ul Madaris Al Islamiya Al Rizviya portal se abhi jaari nahi hui kyun ke portal par slip banate waqt kharabi aa rahi hai, tasveer wali wajah nahi hai. Jaise hi portal se slip jaari hogi yahin shamil kar di jayegi, in shaa Allah. Kisi maslay ki surat mein Dr Farooq Ali Rabbani se WhatsApp par rabta karein: 03144081516`;
+  return lang === 'urdu'
+    ? `2027 میں کل ${wafaqGazette2027.length} طلبہ و طالبات ہیں، ${ready2027} سلپس تیار ہیں اور ${withheld2027} سلپس روکی ہوئی ہیں کیونکہ ان کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے۔ تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: 03144081516`
+    : lang === 'english'
+    ? `In 2027 there are ${wafaqGazette2027.length} students, ${ready2027} slips are ready and ${withheld2027} slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record. Each slip will be issued once the photo entry is complete. Students whose slip is withheld should share their photo with Dr Farooq Ali Rabbani on WhatsApp: 03144081516`
+    : `2027 mein kul ${wafaqGazette2027.length} talba o talibaat hain, ${ready2027} slips ready hain aur ${withheld2027} slips withheld hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai. Tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Jin ki slip roki hui hai woh apni tasveer Dr Farooq Ali Rabbani ko WhatsApp par share kar dein: 03144081516`;
+}
+function slipYearsText(year: '2026' | '2027' | null, lang: SlipLang): string {
+  return year ? slipYearLine(year, lang) : slipYearLine('2026', lang) + '\n' + slipYearLine('2027', lang);
+}
 const SLIP_CHIPS = ['Roll Number Slip', 'Fees', 'Admission', 'Contact'];
 
 // Urdu naam ki mukhtalif likhai ek jaisi kar do: ي/ی, ك/ک, ه/ہ, ة/ۃ, ى/ی,
@@ -1402,7 +1427,14 @@ function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
   );
 }
 
-function slipInfoText(lang: SlipLang = 'roman'): string {
+function slipInfoText(lang: SlipLang = 'roman', year: '2026' | '2027' | null = null): string {
+  if (year) {
+    const steps = lang === 'urdu' ? 'سلپ ڈاؤن لوڈ کرنے کا طریقہ: پہلے سال ' + year + ' منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ کریں۔'
+      : lang === 'english' ? 'To download your slip: first select year ' + year + ', then select your class, then select Tulba or Talabat, then select your name and download the slip.'
+      : 'Slip download karne ka tareeqa: pehle saal ' + year + ' select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download karein.';
+    const head = lang === 'english' ? '**Jamia Sher-e-Rabbani, Mananwala — Roll Number Slips ' + year + '**' : '**جامعہ شیرِ ربانی، مانانوالہ — Roll Number Slips ' + year + '**';
+    return head + '\n' + slipYearLine(year, lang) + '\n' + steps + '\n' + SLIPS_LINK;
+  }
   const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const classes = new Set(wafaqGazette2027.map((c) => baseClassOf(c.program))).size;
   if (lang === 'urdu') return (
     '**جامعہ شیرِ ربانی، مانانوالہ — رول نمبر سلپس**\n' +
@@ -1462,30 +1494,25 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
   add('stay', ['qayaam', 'qayam', 'muft qayaam', 'rehaish', 'khana', 'taam', 'stay', 'accommodation', 'قیام', 'رہائش', 'کھانا', 'طعام']);
   add('examdate', ['imtihan kab', 'exam kab', 'papers kab', 'paper kab', '2 january', 'january se', 'امتحان کب', 'پیپر کب', '2 جنوری', 'جنوری سے']);
   add('board', ['board ka naam', 'board name', 'wafaq ka pura', 'poora naam', 'pura naam board', 'بورڈ کا نام', 'وفاق کا پورا', 'پورا نام']);
-  add('counts', ['kitne students', 'kitne talba', 'total students', 'kul talba', 'class wise', 'class mein kitne', 'har class', 'how many students', 'کتنے طلبہ', 'کل طلبہ', 'کلاس میں کتنے', 'ہر کلاس']);
+  add('counts', ['kitni slips', 'kitne slips', 'kitni ready', 'kitne ready', 'total slips', 'how many slips', 'کتنی سلپس', 'کتنی تیار', 'kitne students', 'kitne talba', 'total students', 'kul talba', 'class wise', 'class mein kitne', 'har class', 'how many students', 'کتنے طلبہ', 'کل طلبہ', 'کلاس میں کتنے', 'ہر کلاس']);
   add('without', ['slip ke baghair', 'baghair slip', 'without slip', 'slip na ho', 'سلپ کے بغیر', 'بغیر سلپ']);
   add('lost', ['slip gum', 'gum ho gayi', 'kho gayi', 'lost my slip', 'duplicate', 'گم ہو گئی', 'کھو گئی']);
+  const year = slipYearOf(q);
   if (!topics.length) return null;
   const anySlip = wafaqGazette2027.some((c) => c.slipUrl);
   const L = (urdu: string, roman: string, english: string) =>
     lang === 'urdu' ? urdu : lang === 'english' ? english : roman;
   const out: string[] = [];
   for (const t of topics) {
-    if (t === 'when') out.push(anySlip
-      ? L('189 سلپس تیار ہیں (109 طلبہ، 80 طالبات) اور 32 سلپس روکی ہوئی ہیں۔ عالیہ، عامہ، خاصہ اول، عالمیہ اول و دوم اور تخصص فی الفقہ سال دوم کی سلپس جاری ہو چکی ہیں، الشھادۃ العالمیۃ (قدیم فضلاء) کے 8 طلبہ کی سلپس بھی جاری ہو گئی ہیں، اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ باقی 32 سلپس اس لیے روکی ہوئی ہیں کیونکہ ان کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ تمام 221 کے رول نمبر ویب سائٹ پر موجود ہیں۔',
-          '189 slips ready hain (109 talba, 80 talibaat), baqi 32 slips withheld hain. Aaliya, Aamma, Khasa Awwal, Almiya Awwal o Dom aur Takhassus fil Fiqh Dom ki slips jaari ho chuki hain, Shahada Aalmiya Qadeem Fuzala ke 8 talba ki slips bhi jaari ho gayi hain, apna naam ya roll number likhein to download link de dunga. Baqi 32 slips is liye roki hui hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Tamam 221 ke roll number website par maujood hain.',
-          '189 slips are ready (109 male, 80 female) and 32 slips are withheld. Slips of Aaliya, Aamma, Khasa Awwal, Almiya Awwal o Dom and Takhassus fil Fiqh Dom have been issued, and slips of 8 Shahada Aalmiya Qadeem Fuzala students have also been issued. Write your name or roll number and I will give the download link. The remaining 32 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record; each slip will be issued once the photo entry is complete. Roll numbers of all 221 students are shown on the website.')
-      : L('رول نمبر سلپس ابھی جاری نہیں ہوئیں، ان شاء اللہ چند دنوں میں آ رہی ہیں (Coming Soon)۔ کوئی پکی تاریخ ابھی نہیں دی گئی، جاری ہوتے ہی اسی ویب سائٹ پر ڈاؤن لوڈ ہو سکیں گی۔',
-          'Roll number slips abhi jaari nahi hui, in shaa Allah kuch dinon mein aa rahi hain (Coming Soon). Koi pakki date abhi nahi di gayi, jaari hotay hi isi website par download ho sakengi.',
-          'Roll number slips are not issued yet, coming soon in shaa Allah. No confirmed date has been given yet; once issued they will be downloadable from this website.'));
+    if (t === 'when') out.push(slipYearsText(year, lang) + '
+' + L('اپنا نام یا رول نمبر لکھیں تو ڈاؤن لوڈ لنک دے دوں گا۔ تمام طلبہ و طالبات کے رول نمبر ویب سائٹ پر موجود ہیں۔', 'Apna naam ya roll number likhein to download link de dunga. Tamam talba o talibaat ke roll number website par maujood hain.', 'Write your name or roll number and I will give the download link. Roll numbers of all students are shown on the website.'));
     if (t === 'where') out.push(L(
-      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے سال منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں۔ 2027 کی 189 سلپس تیار ہیں (109 طلبہ، 80 طالبات) اور ڈاؤن لوڈ ہو سکتی ہیں، باقی 32 سلپس اس لیے روکی ہوئی ہیں کیونکہ ان کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تمام 221 کے رول نمبر ویب سائٹ پر موجود ہیں۔`,
-      `Slip yahan se milegi: ${SLIPS_LINK} — pehle saal select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein. 2027 ki 189 slips ready hain (109 talba, 80 talibaat) aur download ho sakti hain, baqi 32 slips is liye roki hui hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai, tamam 221 ke roll number website par maujood hain.`,
-      `Get your slip here: ${SLIPS_LINK} — first select your year, then select your class, then select Tulba or Talabat, then select your name and press the download button. For 2027, 189 slips are ready (109 male, 80 female) and can be downloaded; 32 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record, and roll numbers of all 221 students are shown on the website.`));
-    if (t === 'why') out.push(L(
-      '32 سلپس اس لیے روکی ہوئی ہیں کیونکہ ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے۔ تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ تمام 221 طلبہ و طالبات کے رول نمبر ویب سائٹ پر موجود ہیں، 189 سلپس تیار ہیں اور ڈاؤن لوڈ ہو سکتی ہیں۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: 03144081516۔ سلپ کے لیے پہلے سال منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں: ' + SLIPS_LINK,
-      '32 slips is liye roki hui hain kyun ke un talba o talibaat ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai. Tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Tamam 221 talba o talibaat ke roll number website par maujood hain, 189 slips ready hain aur download ho sakti hain. Jin ki slip roki hui hai woh apni tasveer Dr Farooq Ali Rabbani ko WhatsApp par share kar dein: 03144081516. Slip ke liye pehle saal select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein: ' + SLIPS_LINK,
-      '32 slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record. Each slip will be issued once the photo entry is complete. Roll numbers of all 221 students are shown on the website, and 189 slips are ready to download. Students whose slip is withheld should share their photo with Dr Farooq Ali Rabbani on WhatsApp: 03144081516. To get a slip, first select your year, then select your class, then select Tulba or Talabat, then select your name and press the download button: ' + SLIPS_LINK));
+      `سلپ یہاں سے ملے گی: ${SLIPS_LINK} — پہلے سال${year ? ' ' + year : ''} منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں۔`,
+      `Slip yahan se milegi: ${SLIPS_LINK} — pehle saal${year ? ' ' + year : ''} select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein.`,
+      `Get your slip here: ${SLIPS_LINK} — first select year${year ? ' ' + year : ''}, then select your class, then select Tulba or Talabat, then select your name and press the download button.`) + '
+' + slipYearsText(year, lang));
+    if (t === 'why') out.push(slipYearsText(year, lang) + '
+' + L('سلپ کے لیے پہلے سال منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور ڈاؤن لوڈ بٹن دبائیں: ' + SLIPS_LINK, 'Slip ke liye pehle saal select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur download button dabayein: ' + SLIPS_LINK, 'To get a slip, first select your year, then select your class, then select Tulba or Talabat, then select your name and press the download button: ' + SLIPS_LINK));
     if (t === 'print') out.push(L(
       'سلپ ڈاؤن لوڈ کر کے پرنٹ نکال لیں اور امتحان کے دن ساتھ لے کر آئیں۔',
       'Slip download kar ke print nikal lein aur imtihan ke din saath le kar aayein.',
@@ -1535,9 +1562,9 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
       for (const c of wafaqGazette2027) byClass.set(c.program, (byClass.get(c.program) || 0) + 1);
       const lines = [...byClass.entries()].map(([k, v]) => `• ${k}: ${v}`);
       out.push(L(
-        `2027 میں کل ${wafaqGazette2027.length} طلبہ ہیں، ${byClass.size} کلاسوں میں، 189 سلپس تیار اور 47 روکی ہوئی ہیں۔ 2026 میں کل ${wafaqGazette2026.length} طلبہ و طالبات ہیں، ${ready2026} سلپس تیار اور ${withheld2026} ابھی جاری نہیں ہوئیں۔\n` + lines.join('\n'),
-        `2027 mein kul ${wafaqGazette2027.length} talba hain, ${byClass.size} classes mein, 189 slips ready aur 47 withheld hain. 2026 mein kul ${wafaqGazette2026.length} talba o talibaat hain, ${ready2026} slips ready aur ${withheld2026} abhi jaari nahi hui.\n` + lines.join('\n'),
-        `In 2027 there are ${wafaqGazette2027.length} students in ${byClass.size} classes, 189 slips ready and 47 withheld. In 2026 there are ${wafaqGazette2026.length} students, ${ready2026} slips ready and ${withheld2026} not issued yet.\n` + lines.join('\n')));
+        `2027 میں کل ${wafaqGazette2027.length} طلبہ ہیں، ${byClass.size} کلاسوں میں، ${ready2027} سلپس تیار اور ${withheld2027} روکی ہوئی ہیں۔ 2026 میں کل ${wafaqGazette2026.length} طلبہ و طالبات ہیں، ${ready2026} سلپس تیار اور ${withheld2026} ابھی جاری نہیں ہوئیں۔\n` + lines.join('\n'),
+        `2027 mein kul ${wafaqGazette2027.length} talba hain, ${byClass.size} classes mein, ${ready2027} slips ready aur ${withheld2027} withheld hain. 2026 mein kul ${wafaqGazette2026.length} talba o talibaat hain, ${ready2026} slips ready aur ${withheld2026} abhi jaari nahi hui.\n` + lines.join('\n'),
+        `In 2027 there are ${wafaqGazette2027.length} students in ${byClass.size} classes, ${ready2027} slips ready and ${withheld2027} withheld. In 2026 there are ${wafaqGazette2026.length} students, ${ready2026} slips ready and ${withheld2026} not issued yet.\n` + lines.join('\n')));
     }
     if (t === 'without') out.push(L(
       'سلپ کے بغیر امتحان کے بارے میں میں اندازہ نہیں لگا سکتا، جامعہ سے رابطہ کر کے تصدیق کر لیں۔ ' + CONTACT_LINE,
@@ -1704,7 +1731,7 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
   }
 
   // Sirf slip ki maloomat poochi, naam nahi diya.
-  return { text: faq || slipInfoText(lang), chips: SLIP_CHIPS };
+  return { text: faq || slipInfoText(lang, slipYearOf(q)), chips: SLIP_CHIPS };
 }
 
 function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
