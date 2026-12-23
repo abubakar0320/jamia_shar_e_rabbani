@@ -42,7 +42,7 @@ def main():
     pw = getpass.getpass('Wafaq password (hidden, not saved): ')
     all_rows, api_log = [], []
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=['--no-sandbox'])
+        browser = p.chromium.launch(headless=False, args=['--no-sandbox'])
         page = browser.new_context(accept_downloads=True).new_page()
         page.on('response', lambda r: api_log.append(f'{r.status} {r.url}') if 'wafaq' in r.url else None)
         page.goto('https://portal.wafaq.edu.pk/', wait_until='domcontentloaded', timeout=120000)
