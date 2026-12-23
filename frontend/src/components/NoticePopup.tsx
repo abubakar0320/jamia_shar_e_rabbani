@@ -16,7 +16,7 @@ export default function NoticePopup() {
 
   useEffect(() => {
     if (pathname?.startsWith("/admin")) setOpen(false);
-    else if (sessionStorage.getItem("jamia-notice-popup-seen-v3")) setOpen(false);
+    else if (sessionStorage.getItem("jamia-notice-popup-seen-v4")) setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function NoticePopup() {
   }, [open, index]);
 
   const close = () => {
-    sessionStorage.setItem("jamia-notice-popup-seen-v3", "1");
+    sessionStorage.setItem("jamia-notice-popup-seen-v4", "1");
     setOpen(false);
   };
   const next = () => setIndex((i) => (i + 1) % jamiaNotices.length);
@@ -99,12 +99,6 @@ export default function NoticePopup() {
             {notice.title}
           </div>
         )}
-
-        {notice.note ? (
-          <div dir="rtl" className="mt-3 w-full rounded-2xl bg-amber-100 px-4 py-3 text-center text-base font-bold leading-8 text-amber-950 shadow-xl ring-2 ring-amber-400 sm:text-lg">
-            {notice.note}
-          </div>
-        ) : null}
 
         <div className="mt-3 flex w-full items-center justify-between gap-2 rounded-2xl bg-white/95 px-3 py-2 shadow-xl" dir="rtl">
           <button

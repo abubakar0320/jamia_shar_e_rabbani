@@ -2,7 +2,6 @@
 // downloads a picture when it is actually needed, instead of loading
 // all four with the first page paint.
 export const noticeImageLoaders: Record<string, () => Promise<string>> = {
-  "fee-poster": () => Promise.resolve("/images/media-generation-make-a4-size-poster-same-jamia-0-d93db4ca-3f32-42da-8355-509f4f8e574b.webp"),
   "roll-number-slip": () => import("./noticeImages/rollSlip").then((m) => m.default),
   "exams-kambal": () => import("./noticeImages/examsKambal").then((m) => m.default),
   "exams-mobile": () => import("./noticeImages/examsMobile").then((m) => m.default),
