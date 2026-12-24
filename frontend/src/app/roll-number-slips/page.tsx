@@ -14,6 +14,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { wafaqGazette2027 } from '@/data/wafaqGazette2027';
 import { wafaqGazette2026 } from '@/data/wafaqGazette2026';
+import { wafaqGazette2025 } from '@/data/wafaqGazette2025';
 import { jamiaOfficialStamp } from '@/data/jamiaOfficialStamp';
 
 type Candidate = (typeof wafaqGazette2027)[number];
@@ -35,8 +36,8 @@ const primaryButtonClass =
 
 export default function RollNumberSlipsPage() {
   /* Class, gender and name (priority): class select, then student name select, then search. */
-  const [selectedYear, setSelectedYear] = useState<'2027' | '2026'>('2027');
-  const candidates = selectedYear === '2026' ? wafaqGazette2026 : wafaqGazette2027;
+  const [selectedYear, setSelectedYear] = useState<'2027' | '2026' | '2025'>('2027');
+  const candidates = selectedYear === '2026' ? wafaqGazette2026 : selectedYear === '2025' ? wafaqGazette2025 : wafaqGazette2027;
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedStudent, setSelectedStudent] = useState(''); const [selectedGender, setSelectedGender] = useState('');
   /* Option 2 (secondary): search by name when the class is not known. */
@@ -53,9 +54,9 @@ export default function RollNumberSlipsPage() {
   );
   const withheldCount = candidates.length - readyCount;
 
-  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const CLASS_ORDER = ['عامہ اول','عامہ دوم','خاصہ اول','خاصہ دوم','عالیہ اول','عالیہ دوم','عالمیہ اول','عالمیہ دوم','خصوصی عامہ دوم','خصوصی خاصہ دوم','خصوصی عالمیہ اول','خصوصی عالمیہ دوم','الشھادۃ العالمیۃ (قدیم فضلاء)','تخصص فی الحدیث سال اول','تخصص فی الحدیث سال دوم','تخصص فی الفقہ سال اول','تخصص فی الفقہ سال دوم','تخصص فی الاقتصاد الاسلامی (سال اول)','تخصص فی الاقتصاد الاسلامی (سال دوم)']; const baseClasses = useMemo(() => [...new Set(candidates.map((c) => baseClassOf(c.program)))].sort((a, b) => { const ia = CLASS_ORDER.indexOf(a); const ib = CLASS_ORDER.indexOf(b); return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib); }), [candidates]); const gendersInClass = useMemo(() => [...new Set(candidates.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [candidates, selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? candidates.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [candidates, selectedClass, selectedGender]);
+  const baseClassOf = (program: string) => program.replace(' طالبات', '').replace('خصوصی الشہادۃ العالمیۃ سال دوم', 'خصوصی عالمیہ دوم').replace('خصوصی الشہادۃ العالمیۃ سال اول', 'خصوصی عالمیہ اول'); const CLASS_ORDER = ['متوسطہ','عامہ اول','عامہ دوم','خاصہ اول','خاصہ دوم','عالیہ اول','عالیہ دوم','عالمیہ اول','عالمیہ دوم','خصوصی عامہ دوم','خصوصی خاصہ دوم','خصوصی عالمیہ اول','خصوصی عالمیہ دوم','الشھادۃ العالمیۃ (قدیم فضلاء)','تخصص فی الحدیث سال اول','تخصص فی الحدیث سال دوم','تخصص فی الفقہ سال اول','تخصص فی الفقہ سال دوم','تخصص فی الاقتصاد الاسلامی (سال اول)','تخصص فی الاقتصاد الاسلامی (سال دوم)']; const baseClasses = useMemo(() => [...new Set(candidates.map((c) => baseClassOf(c.program)))].sort((a, b) => { const ia = CLASS_ORDER.indexOf(a); const ib = CLASS_ORDER.indexOf(b); return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib); }), [candidates]); const gendersInClass = useMemo(() => [...new Set(candidates.filter((c) => baseClassOf(c.program) === selectedClass).map((c) => c.gender))].sort((a, b) => (a === 'طلبہ' ? -1 : b === 'طلبہ' ? 1 : 0)), [candidates, selectedClass]); const classStudents = useMemo(() => selectedClass && selectedGender ? candidates.filter((c) => baseClassOf(c.program) === selectedClass && c.gender === selectedGender).sort((a, b) => a.candidateName.localeCompare(b.candidateName, 'ur')) : [], [candidates, selectedClass, selectedGender]);
   const classCandidate = useMemo(
-    () => classStudents.find((c) => c.rollNumber === selectedStudent) ?? null,
+    () => classStudents.find((c) => `${c.rollNumber}|${c.candidateName}` === selectedStudent) ?? null,
     [classStudents, selectedStudent],
   );
 
@@ -178,9 +179,10 @@ export default function RollNumberSlipsPage() {
             <div className="space-y-4">
               <div>
                 <label htmlFor="slip-year" className={labelClass} style={nastaliq}>۱۔ سال منتخب کریں</label>
-                <select id="slip-year" value={selectedYear} onChange={(e) => { setSelectedYear(e.target.value as '2027' | '2026'); setSelectedClass(''); setSelectedGender(''); setSelectedStudent(''); setShown(null); }} className={inputClass} style={nastaliq}>
+                <select id="slip-year" value={selectedYear} onChange={(e) => { setSelectedYear(e.target.value as '2027' | '2026' | '2025'); setSelectedClass(''); setSelectedGender(''); setSelectedStudent(''); setShown(null); }} className={inputClass} style={nastaliq}>
                   <option value="2027">2027</option>
                   <option value="2026">2026</option>
+                  <option value="2025">2025</option>
                 </select>
               </div>
               <div>
@@ -227,8 +229,8 @@ export default function RollNumberSlipsPage() {
                   </option>
                   {classStudents.map((candidate) => (
                     <option
-                      key={`${selectedYear}-${candidate.rollNumber}`}
-                      value={candidate.rollNumber}
+                      key={`${selectedYear}-${candidate.rollNumber}-${candidate.candidateName}`}
+                      value={`${candidate.rollNumber}|${candidate.candidateName}`}
                     >
                       {candidate.candidateName} — {candidate.fatherName}
                       {candidate.slipUrl ? '' : ' (سلپ روکی گئی)'}

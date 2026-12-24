@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-for (const year of ["2026", "2027"]) {
+for (const year of ["2025", "2026", "2027"]) {
   const src = path.join(process.cwd(), "public", `slips-${year}-src`);
   const out = path.join(process.cwd(), "public", `slips-${year}`);
   if (!fs.existsSync(src)) continue;
