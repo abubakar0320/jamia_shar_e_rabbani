@@ -1,4 +1,4 @@
-// Wafaq 2024, affiliation 01224, verified 24 Dec 2026. Portal total 207, 0 ready, 207 withheld, photo missing, live.
+// Wafaq 2024, affiliation 01224, verified 24 Dec 2026. Portal total 207, 0 ready, 207 withheld, photo missing.
 import type { WafaqCandidate } from './wafaqGazette2027';
 export const wafaqGazette2024: WafaqCandidate[] = [
   { rollNumber: "2-20220018", candidateName: "زینب ظفر", fatherName: "ظفر اقبال", gender: "طالبات", academicSession: "1445ھ2024ء", affiliationNumber: "01224", program: "خصوصی الشہادۃ العالمیۃ سال اول", slipUrl: "" },
