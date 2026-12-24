@@ -6,6 +6,7 @@ import { Send, X, RotateCcw } from 'lucide-react';
 import { ALL_COURSES } from '@/data/coursesData';
 import { wafaqGazette2027, type WafaqCandidate } from '@/data/wafaqGazette2027';
 import { wafaqGazette2026 } from '@/data/wafaqGazette2026';
+import { wafaqGazette2025 } from '@/data/wafaqGazette2025';
 
 /**
  * Jamia Sher-e-Rabbani expert assistant.
@@ -1253,20 +1254,24 @@ function generalAnswer(raw: string, q: string): string | null {
 // koi ghalat record na ban sakay.
 // ---------------------------------------------------------------------------
 const SLIPS_LINK = 'https://jamiashererabbani.com/roll-number-slips';
-const wafaqGazetteAllYears: WafaqCandidate[] = [...wafaqGazette2027, ...wafaqGazette2026];
+const wafaqGazetteAllYears: WafaqCandidate[] = [ ...wafaqGazette2027, ...wafaqGazette2026, ...wafaqGazette2025];
 const ready2026 = wafaqGazette2026.filter((x) => x.slipUrl).length;
 const withheld2026 = wafaqGazette2026.length - ready2026;
+const ready2025 = wafaqGazette2025.filter((x) => x.slipUrl).length;
 const ready2027 = wafaqGazette2027.filter((x) => x.slipUrl).length;
 const withheld2027 = wafaqGazette2027.length - ready2027;
 // Sawal mein saal likha ho to jawab sirf usi saal ka, warna dono saal ka.
-function slipYearOf(q: string): '2026' | '2027' | null {
+function slipYearOf(q: string): '2025' | '2026' | '2027' | null {
   const y26 = q.includes('2026') || q.includes('۲۰۲۶');
   const y27 = q.includes('2027') || q.includes('۲۰۲۷');
+  const y25 = q.includes('2025') || q.includes('۲۰۲۵');
+  if (y25 && !y26 && !y27) return '2025';
   if (y26 && !y27) return '2026';
   if (y27 && !y26) return '2027';
   return null;
 }
-function slipYearLine(year: '2026' | '2027', lang: SlipLang): string {
+function slipYearLine(year: '2025' | '2026' | '2027', lang: SlipLang): string {
+  if (year === '2025') return lang === 'urdu' ? `2025 میں کل 212 طلبہ و طالبات ہیں، ${ready2025} سلپس تیار ہیں اور 39 سلپس وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئیں کیونکہ پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے۔ رابطہ ڈاکٹر فاروق علی ربانی واٹس ایپ: 03144081516` : `2025 mein kul 212 talba o talibaat hain, ${ready2025} slips ready hain aur 39 slips portal se abhi jaari nahi hui kyun ke portal par slip banate waqt kharabi aa rahi hai. Rabta Dr Farooq Ali Rabbani WhatsApp: 03144081516`;
   if (year === '2026') return lang === 'urdu'
     ? `2026 میں کل ${wafaqGazette2026.length} طلبہ و طالبات ہیں، ${ready2026} سلپس تیار ہیں اور ${withheld2026} سلپس وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئیں کیونکہ پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے، تصویر والی وجہ نہیں ہے۔ جیسے ہی پورٹل سے سلپ جاری ہوگی یہیں شامل کر دی جائے گی، ان شاء اللہ۔ کسی مسئلے کی صورت میں ڈاکٹر فاروق علی ربانی سے واٹس ایپ پر رابطہ کریں: 03144081516`
     : lang === 'english'
@@ -1278,7 +1283,7 @@ function slipYearLine(year: '2026' | '2027', lang: SlipLang): string {
     ? `In 2027 there are ${wafaqGazette2027.length} students, ${ready2027} slips are ready and ${withheld2027} slips are withheld because those students’ photos are not in the Wafaq ul Madaris Al Islamiya Al Rizviya record. Each slip will be issued once the photo entry is complete. Students whose slip is withheld should share their photo with Dr Farooq Ali Rabbani on WhatsApp: 03144081516`
     : `2027 mein kul ${wafaqGazette2027.length} talba o talibaat hain, ${ready2027} slips ready hain aur ${withheld2027} slips withheld hain kyun ke un ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai. Tasveer ka indraj mukammal hotay hi slip jaari kar di jayegi. Jin ki slip roki hui hai woh apni tasveer Dr Farooq Ali Rabbani ko WhatsApp par share kar dein: 03144081516`;
 }
-function slipYearsText(year: '2026' | '2027' | null, lang: SlipLang): string {
+function slipYearsText(year: '2025' | '2026' | '2027' | null, lang: SlipLang): string {
   return year ? slipYearLine(year, lang) : slipYearLine('2026', lang) + '\n' + slipYearLine('2027', lang);
 }
 const SLIP_CHIPS = ['Roll Number Slip', 'Fees', 'Admission', 'Contact'];
@@ -1427,7 +1432,7 @@ function slipRecordText(c: WafaqCandidate, lang: SlipLang = 'roman'): string {
   );
 }
 
-function slipInfoText(lang: SlipLang = 'roman', year: '2026' | '2027' | null = null): string {
+function slipInfoText(lang: SlipLang = 'roman', year: '2025' | '2026' | '2027' | null = null): string {
   if (year) {
     const steps = lang === 'urdu' ? 'سلپ ڈاؤن لوڈ کرنے کا طریقہ: پہلے سال ' + year + ' منتخب کریں، پھر کلاس منتخب کریں، پھر طلبہ یا طالبات منتخب کریں، اس کے بعد نام منتخب کریں اور سلپ ڈاؤن لوڈ کریں۔'
       : lang === 'english' ? 'To download your slip: first select year ' + year + ', then select your class, then select Tulba or Talabat, then select your name and download the slip.'
@@ -1537,8 +1542,8 @@ function slipFaqText(q: string, lang: SlipLang): string | null {
       `The board full name is ${BOARD_FULL}.`));
     if (t === 'counts') out.push(slipYearsText(year, lang));
     if (t === 'classwise') {
-      const src = year === '2026' ? wafaqGazette2026 : wafaqGazette2027;
-      const yr = year === '2026' ? '2026' : '2027';
+      const src = year === '2026' ? wafaqGazette2026 : year === '2025' ? wafaqGazette2025 : wafaqGazette2027;
+      const yr = year ?? '2027';
       const byClass = new Map<string, number>();
       for (const c of src) byClass.set(c.program, (byClass.get(c.program) || 0) + 1);
       const lines = [...byClass.entries()].map(([k, v]) => `• ${k}: ${v}`);
