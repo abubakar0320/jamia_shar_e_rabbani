@@ -1,4 +1,4 @@
-// Wafaq 2025, affiliation 01224, verified 24 Dec 2026. Portal total 212, 173 ready, 39 withheld (38 talibaat portal generation error pages 1-4 + 1-7010054 wrong-roll mismatch).
+// Wafaq 2025, affiliation 01224, verified 24 Dec 2026. Portal total 212, 173 ready, 39 withheld shown on page (38 talibaat portal generation error pages 1-4 + 1-7010054 wrong-roll mismatch).
 import type { WafaqCandidate } from './wafaqGazette2027';
 export const wafaqGazette2025: WafaqCandidate[] = [
   { rollNumber: "2-41009", candidateName: "عدن عمران", fatherName: "محمد عمران", gender: "طالبات", academicSession: "1446ھ2025ء", affiliationNumber: "01224", program: "متوسطہ", slipUrl: "https://jamiashererabbani.com/slips-2025/2-41009.pdf" },
