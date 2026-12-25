@@ -28,6 +28,7 @@ const Header = () => {
   const navItems: NavItem[] = [
     { label: 'ہوم', href: '/', color: '#fbbf24' }, // Vibrant Amber Gold
     { label: 'رول نمبر سلپس', href: '/roll-number-slips', color: '#f59e0b', highlight: true }, // Highlighted gold pill - Roll Number Slips
+    { label: 'رزلٹ کارڈز', href: '/result-cards', color: '#f59e0b', highlight: true }, // Highlighted gold pill - Result Cards
     { label: 'ہمارے بارے میں', href: '/about', color: '#38bdf8' }, // Sky Blue
     { label: 'ڈاکٹر فاروق علی', href: '/dr-farooq-ali', color: '#14b8a6' }, // Royal Teal - Vice Chancellor
     { label: 'شعبہ جات و کورسز', href: '/courses', color: '#34d399' }, // Emerald Mint
