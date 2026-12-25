@@ -1726,6 +1726,11 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
 
 function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chips: string[]; needsAi?: boolean } {
   const q = norm(raw);
+  // Result Cards 2026: mukhtasar jawab, AI ko nahi.
+  if (has(q, ['result card', 'result cards', 'رزلٹ کارڈ', 'نتیجہ کارڈ', 'resultcard'])) {
+    ctx.topic = 'result-cards';
+    return { text: '2026 کے کل 366 طلبہ و طالبات میں سے 261 رزلٹ کارڈز تیار ہیں اور 105 ابھی روکے گئے ہیں یا نہیں ملے، اعتراضات کی وجہ سے۔ اپنا رزلٹ کارڈ یہاں سے کلاس اور نام منتخب کر کے ڈاؤن لوڈ کریں: https://jamiashererabbani.com/result-cards کسی مسئلے کی صورت میں ڈاکٹر فاروق علی ربانی سے واٹس ایپ پر رابطہ کریں: 03144081516', chips: SLIP_CHIPS, needsAi: false };
+  }
   // Roll number slip / apna record: jawab hamesha gazette data se, AI ko nahi.
   const slip = slipAnswer(raw, q, ctx);
   if (slip) {
