@@ -30,7 +30,7 @@ jobs:
           from PIL import Image
           files = sorted(glob.glob('frontend/public/slips-2027/2-*.pdf'))
           print('Female slip PDFs:', len(files))
-          assert len(files) == 80, len(files)
+          assert len(files) == 88, len(files)
           repaired = 0
           for path in files:
               pdf = pikepdf.open(path)
@@ -121,7 +121,7 @@ jobs:
             size=$(stat -c%s "$img"); mean=$(convert "$img" -colorspace Gray -format "%[fx:mean]" info:)
             echo "$img size=$size mean=$mean"; test "$size" -gt 20000; awk -v m="$mean" 'BEGIN { exit !(m < 0.995) }'
           done
-          female_previews=$(ls frontend/public/slips-2027/preview/2-*.jpg | wc -l); echo "Female preview JPGs: $female_previews"; test "$female_previews" -eq 80
+          female_previews=$(ls frontend/public/slips-2027/preview/2-*.jpg | wc -l); echo "Female preview JPGs: $female_previews"; test "$female_previews" -eq 88
       - name: Commit optimized slips
         run: |
           git config user.name "github-actions[bot]"

@@ -1,12 +1,10 @@
 // Wafaq-ul-Madaris Gazette 2027 candidates (affiliation 01224).
 // Source: portal.wafaq.edu.pk gazette list, year 2027, extracted 17 Dec 2026.
-// Slips issued 20 Dec 2026, Khasa Awwal 4 more released 21 Dec 2026,
-// Takhassus fil Fiqh Dom 14 more released 22 Dec 2026:
-// 174 slips (94 male + 80 female)
-// downloaded from the portal and hosted at /slips-2027/<roll>.pdf.
-// The remaining 47 slips are withheld on the Wafaq portal
-// (Khasa Dom, Takhassus fil Hadith Dom, Takhassus fil Fiqh Awwal,
-// Khususi Almiya classes and 1 Qadeem Fuzala), slipUrl null.
+// Updated 31 Dec 2026 night check: portal total 235 (147 tulba + 88 talabat),
+// 197 slips ready (109 tulba + 88 talabat) hosted at /slips-2027/<roll>.pdf.
+// Remaining 38 not issued: 30 photo missing, 8 photo pending Wafaq approval,
+// slipUrl null. 14 new students added 31 Dec (6 tulba withheld, 8 talabat ready);
+// 2-30110045 moved to Khususi Khasa Dom.
 
 export interface WafaqCandidate {
   rollNumber: string;
@@ -238,10 +236,24 @@ export const wafaqGazette2027: WafaqCandidate[] = [
   { rollNumber: "2-20410119", candidateName: "زکیہ ناز", fatherName: "قاری محمد حیات", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20410119.pdf" },
   { rollNumber: "2-20220131", candidateName: "آسیہ پروین", fatherName: "محمد سلیمان", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ اول طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20220131.pdf" },
   { rollNumber: "2-20410135", candidateName: "ناہید اختر", fatherName: "محمد علی", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20410135.pdf" },
-  { rollNumber: "2-30110045", candidateName: "علشبہ", fatherName: "خورشید احمد", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خاصہ اول طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-30110045.pdf" },
+  { rollNumber: "2-30110045", candidateName: "علشبہ", fatherName: "خورشید احمد", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی خاصہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-30110045.pdf" },
   { rollNumber: "2-20410129", candidateName: "مناہل ارشد", fatherName: "حافظ محمد ارشد", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20410129.pdf" },
   { rollNumber: "2-20410134", candidateName: "سمیرا انجم", fatherName: "محمد اقبال", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20410134.pdf" },
   { rollNumber: "2-20410118", candidateName: "صائمہ بشیر", fatherName: "بشیر احمد", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20410118.pdf" },
+  { rollNumber: "1-8010435", candidateName: "محمد عاصم", fatherName: "محمد قدیر", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "عالمیہ دوم", slipUrl: null },
+  { rollNumber: "1-8010434", candidateName: "عمر ارشد", fatherName: "ارشد محمود", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "عالمیہ دوم", slipUrl: null },
+  { rollNumber: "1-8010433", candidateName: "محمد ابرار", fatherName: "محمد منشاء", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "عالمیہ دوم", slipUrl: null },
+  { rollNumber: "1-7010264", candidateName: "امیر عثمان", fatherName: "محمد سلیم", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "عالمیہ اول", slipUrl: null },
+  { rollNumber: "1-20220459", candidateName: "آفتاب احمد", fatherName: "محمد صدیق", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی الشہادۃ العالمیۃ سال اول", slipUrl: null },
+  { rollNumber: "1-20410227", candidateName: "جنید سفیان", fatherName: "محمد منشاء ورک", gender: "طلبہ", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی الشہادۃ العالمیۃ سال دوم", slipUrl: null },
+  { rollNumber: "2-30010044", candidateName: "بلقیس اختر", fatherName: "محمد یوسف", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء) طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-30010044.pdf" },
+  { rollNumber: "2-30010043", candidateName: "نسرین اختر", fatherName: "علی اکبر", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "الشھادۃ العالمیۃ (قدیم فضلاء) طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-30010043.pdf" },
+  { rollNumber: "2-20410377", candidateName: "انیلہ ارشد", fatherName: "محمد ارشد", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20410377.pdf" },
+  { rollNumber: "2-20220315", candidateName: "گلناز بانو", fatherName: "محمد انور خان", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ اول طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20220315.pdf" },
+  { rollNumber: "2-20220314", candidateName: "عندلیب نذیر", fatherName: "نذیر احمد", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ اول طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20220314.pdf" },
+  { rollNumber: "2-20220313", candidateName: "تہمینہ لیاقت", fatherName: "لیاقت علی", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی عالمیہ اول طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-20220313.pdf" },
+  { rollNumber: "2-30110122", candidateName: "نہیا", fatherName: "شفیق علی", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خصوصی خاصہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-30110122.pdf" },
+  { rollNumber: "2-4010770", candidateName: "ساجدہ", fatherName: "عمر دین", gender: "طالبات", academicSession: "1448ھ2027ء", affiliationNumber: "01224", program: "خاصہ دوم طالبات", slipUrl: "https://jamiashererabbani.com/slips-2027/2-4010770.pdf" },
 ];
 
 export const wafaqClasses2027: string[] = Array.from(
