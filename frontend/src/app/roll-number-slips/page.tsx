@@ -126,7 +126,7 @@ export default function RollNumberSlipsPage() {
               style={nastaliq}
               dir="rtl"
             >
-              جامعہ کے کل 1006 طلبہ و طالبات
+              جامعہ کے کل 1020 طلبہ و طالبات
             </p>
             <p className="mt-1 text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-[#8a6d1f]">
               Wafaq-ul-Madaris Annual Examination {selectedYear}
@@ -159,7 +159,7 @@ export default function RollNumberSlipsPage() {
             </div>
           </div>
         </div>
-        <div className="mx-auto mt-8 grid max-w-2xl gap-5" dir="rtl"><div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900 shadow-sm" style={nastaliq}><p className="mb-1 font-bold leading-[2.1]">اہم اطلاع: {withheldCount} طلبہ و طالبات کی رول نمبر سلپس {(selectedYear === '2027' || selectedYear === '2024') ? 'روکی ہوئی ہیں' : 'ابھی جاری نہیں ہوئیں'}۔</p><p className="text-lg font-bold leading-[2]">{(selectedYear === '2027' || selectedYear === '2024') ? 'ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: ' : 'ان طلبہ و طالبات کی سلپ وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئی، پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے۔ جیسے ہی پورٹل سے سلپ جاری ہوگی، یہیں شامل کر دی جائے گی، ان شاء اللہ۔ کسی بھی مسئلے کی صورت میں ڈاکٹر فاروق علی ربانی سے واٹس ایپ پر رابطہ کریں: '}<a href="https://wa.me/923144081516" target="_blank" rel="noreferrer" dir="ltr" className="inline-block rounded-lg bg-[#14532d] px-3 py-1 font-extrabold text-white">03144081516</a></p></div></div>
+        <div className="mx-auto mt-8 grid max-w-2xl gap-5" dir="rtl"><div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-900 shadow-sm" style={nastaliq}><p className="mb-1 font-bold leading-[2.1]">اہم اطلاع: {withheldCount} طلبہ و طالبات کی رول نمبر سلپس {(selectedYear === '2027' || selectedYear === '2024') ? 'روکی ہوئی ہیں' : 'ابھی جاری نہیں ہوئیں'}۔</p><p className="text-lg font-bold leading-[2]">{(selectedYear === '2027' || selectedYear === '2024') ? selectedYear === '2027' ? 'ان میں سے 30 طلبہ کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے اور 8 طلبہ کی تصویر منظوری کے منتظر ہے، تصویر کا اندراج یا منظوری مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: ' : 'ان طلبہ و طالبات کی تصویر وفاق المدارس الاسلامیہ الرضویہ کے ریکارڈ میں موجود نہیں ہے، تصویر کا اندراج مکمل ہوتے ہی سلپ جاری کر دی جائے گی۔ جن کی سلپ روکی ہوئی ہے وہ اپنی تصویر ڈاکٹر فاروق علی ربانی کو واٹس ایپ پر شیئر کر دیں: ' : 'ان طلبہ و طالبات کی سلپ وفاق المدارس الاسلامیہ الرضویہ کے پورٹل سے ابھی جاری نہیں ہوئی، پورٹل پر سلپ بناتے وقت خرابی آ رہی ہے۔ جیسے ہی پورٹل سے سلپ جاری ہوگی، یہیں شامل کر دی جائے گی، ان شاء اللہ۔ کسی بھی مسئلے کی صورت میں ڈاکٹر فاروق علی ربانی سے واٹس ایپ پر رابطہ کریں: '}<a href="https://wa.me/923144081516" target="_blank" rel="noreferrer" dir="ltr" className="inline-block rounded-lg bg-[#14532d] px-3 py-1 font-extrabold text-white">03144081516</a></p></div></div>
           <section
             className="rounded-2xl border border-[#c9a227]/50 bg-white p-5 shadow-sm sm:p-6"
             aria-label="کلاس، طلبہ یا طالبات اور نام منتخب کر کے سلپ دیکھیں"
