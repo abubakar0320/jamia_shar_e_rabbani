@@ -1,4 +1,5 @@
 'use client';
+/* 2027 slips preview regenerated 1 Jan 2027 (206 ready). */
 
 import React, { useMemo, useState } from 'react';
 import {
