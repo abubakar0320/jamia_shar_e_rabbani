@@ -1246,7 +1246,7 @@ function generalAnswer(raw: string, q: string): string | null {
 // ---------------------------------------------------------------------------
 // Roll Number Slips: Wafaq Gazette 2027 ke 235 records bot ke paas bhi hain.
 // User naam (Urdu ya Roman) ya roll number bata kar apna record le sakta hai.
-// 1 Jan 2027: 205 slips ready hain (117 talba, 88 talibaat;
+// 1 Jan 2027: 206 slips ready hain (118 talba, 88 talibaat;
 // Aaliya/Aamma/Almiya Awwal o Dom aur Qadeem Fuzala ke 8, slipUrl maujood
 // hai, download link jawab mein aa jata hai). Baqi 30 slips Wafaq portal
 // par roki hui hain, un ke liye yehi sach bataya
@@ -1688,7 +1688,7 @@ function slipAnswer(raw: string, q: string, ctx: Ctx): { text: string; chips: st
         (found.length > shown.length
           ? `\nMazeed ${found.length - shown.length} records bhi hain, pura naam ya roll number likhne se exact record mil jayega.`
           : '') +
-        `\n2027 mein 205 slips ready hain (117 talba, 88 talibaat), baqi 30 slips abhi jaari nahi hui (in ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai), tamam 235 ke roll number website par maujood hain. 2026 mein ${ready2026} slips ready hain aur ${withheld2026} slips portal se abhi jaari nahi hui.\n` +
+        `\n2027 mein 206 slips ready hain (118 talba, 88 talibaat), baqi 29 slips abhi jaari nahi hui (in ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai), tamam 235 ke roll number website par maujood hain. 2026 mein ${ready2026} slips ready hain aur ${withheld2026} slips portal se abhi jaari nahi hui.\n` +
         `Website par saal, class, Tulba/Talabat aur naam select kar ke slip download karein: ${SLIPS_LINK}` + (faq ? '\n\n' + faq : ''),
       chips: SLIP_CHIPS,
     };
@@ -2076,7 +2076,7 @@ function answerInner(raw: string, data: BotData, ctx: Ctx): { text: string; chip
     push('result', posOf(q, ['result', 'roll']),
       '**Result aur roll number slip**\nResult website ke Records aur Wafaq Results page par dekha ja sakta hai. ' +
       'Jamia Sher-e-Rabbani ke Wafaq ul Madaris Al Islamiya Al Rizviya Gazette 2026 aur 2027 ki slip download karne ke liye pehle saal select karein, phir class select karein, phir Tulba ya Talabat select karein, phir naam select karein aur slip download karein: ' + SLIPS_LINK + ' ' +
-      `2027 mein 205 slips ready hain (117 talba, 88 talibaat) aur download ho sakti hain, baqi 30 slips abhi jaari nahi hui (in ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai), tamam 235 ke roll number website par maujood hain. 2026 mein ${ready2026} slips ready hain aur ${withheld2026} slips portal se abhi jaari nahi hui. Mujhe apna naam ya roll number likh dein to main yahin record aur download link bata deta hoon.`);
+      `2027 mein 206 slips ready hain (118 talba, 88 talibaat) aur download ho sakti hain, baqi 29 slips abhi jaari nahi hui (in ki tasveer Wafaq ul Madaris Al Islamiya Al Rizviya ke record mein maujood nahi hai), tamam 235 ke roll number website par maujood hain. 2026 mein ${ready2026} slips ready hain aur ${withheld2026} slips portal se abhi jaari nahi hui. Mujhe apna naam ya roll number likh dein to main yahin record aur download link bata deta hoon.`);
   }
   if (wantsNews) {
     push('news', posOf(q, ['news', 'khabar', 'event']),
